@@ -353,11 +353,11 @@ function drawPage(p){
     ${!p.hgroup && p.snd && p.snd.length ? `
     <div class="phon star">
       <h3><span class="n">1</span>소리 하나씩 듣고 합치기 <small>Sound it out &amp; blend</small></h3>
-      <details class="howd"><summary>📖 학부모님 설명 보기</summary><ol class="how">
+      <ol class="how">
         <li><b>소리 칸</b>을 왼쪽부터 하나씩 눌러 소리를 듣고, 아이가 <b>따라 말해요</b>.</li>
         <li><b>▶ 같이 해 보기</b>를 누르면 소리 → 아이 차례 → 합치기가 차례로 나와요.</li>
         <li>소리를 <b>천천히 길게 → 빠르게</b> 이어 말하면 단어가 돼요: <span class="ex">${p.snd.map(s=>esc(s.g)).join(" · ")} → <b>${esc(p.words[0].w)}</b></span></li>
-      </ol></details>
+      </ol>
       <div class="cliptext" id="ct">소리 칸을 눌러 보세요 👇</div>
       <div class="sbx">${p.snd.map((s,k)=>`<div class="sb${s.h?' h':''}${s.clip?' song':''}" data-k="${k}">${esc(s.g)}</div>`).join("")}</div>
       <div class="pbtns"><button class="btn guide" id="guide">▶ 같이 해 보기</button></div>
