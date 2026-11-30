@@ -308,7 +308,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
     </div>
     <p class="sec">학습 콘텐츠</p>
     <div class="rows">
-      <a class="rowlink" href="wtk/"><span class="rt"><b>Wonders Words to Know</b><span>디지털 버전 · Grade 1.1 Week 1 샘플</span></span><span class="go">열기</span></a>
+      <a class="rowlink" href="./?from=portal"><span class="rt"><b>Wonders Words to Know</b><span>디지털 버전 · Grade 1.1 Week 1 샘플</span></span><span class="go">열기</span></a>
     </div>
     <p class="sec">학습자료 · 교재별 폴더</p>
     <div class="rows">
@@ -429,7 +429,7 @@ function render() {
   if (d.hw.items.length) h += `<ol class="hw">${d.hw.items.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
   else if (d.hw.plain) h += `<p class="plain">${esc(d.hw.plain)}</p>`;
   else h += `<p class="hint" style="text-align:left">등록된 과제가 없습니다.</p>`;
-  if (d.hw.items.length || d.hw.plain) h += `<a class="hw-go" href="wtk/"><span><b>Wonders Words to Know</b><small>온라인 과제 바로 하기</small></span><span class="go">열기</span></a>`;
+  if (d.hw.items.length || d.hw.plain) h += `<a class="hw-go" href="./?from=portal"><span><b>Wonders Words to Know</b><small>온라인 과제 바로 하기</small></span><span class="go">열기</span></a>`;
   $("hw-card").innerHTML = h;
   const qs = wk.filter(x => x.quizzes.length);
   $("quiz").hidden = !qs.length;
