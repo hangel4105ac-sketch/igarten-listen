@@ -230,6 +230,9 @@
   .card,.phon,.rep,.week{border:2px solid var(--line)}
   .phon.star{border:3px solid var(--honey)}
   .party{cursor:pointer}
+  .rdots{display:flex;justify-content:center;gap:14px;margin:8px 0 12px}
+  .rdots i{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font:700 17px Fredoka,system-ui,sans-serif;font-style:normal;color:#A9B3C8;background:#fff;transition:all .25s}
+  .rdots i.on{border-color:var(--ikb);background:var(--ikb);color:#fff;transform:scale(1.08)}
 </style>
 </head>
 <body>
@@ -358,6 +361,7 @@ function inlineBlocks(w,k){
   return `<div class="rep inl" data-w="${k}">
       <h3><span class="n">🔁</span>3번 따라 말하기 · <span class="iw">${esc(w.w)}</span><small>Listen and repeat</small></h3>
       <button class="btn primary go">▶ Start</button>
+      <div class="rdots"><i></i><i></i><i></i></div>
       <div class="pnote">👍 아이가 3번 다 따라 말하면 학부모님이 눌러 주세요</div>
       <div class="turn"><div class="small">Tap Start. Listen, then say the word.</div></div>
       <div class="ok"><button class="again">🔁 다시 하기</button><button class="yes">👍 잘했어요!</button></div>
@@ -387,6 +391,7 @@ function inlineHfw(w,k){
   return blend + `<div class="rep inl" data-w="${k}">
       <h3><span class="n">🔁</span>3번 따라 말하기 · <span class="iw">${esc(w.w)}</span><small>Listen and repeat</small></h3>
       <button class="btn primary go">▶ Start</button>
+      <div class="rdots"><i></i><i></i><i></i></div>
       <div class="pnote">👍 아이가 3번 다 따라 말하면 학부모님이 눌러 주세요</div>
       <div class="turn"><div class="small">Tap Start. Listen, then say the word.</div></div>
       <div class="ok"><button class="again">🔁 다시 하기</button><button class="yes">👍 잘했어요!</button></div>
@@ -427,11 +432,11 @@ function setupBlend(box, word, snd){
   };
 }
 function setupRep(box, w){
-  const stars=[...box.querySelectorAll(".rstar")], turn=box.querySelector(".turn"), ok=box.querySelector(".ok"), go=box.querySelector(".go");
+  const stars=[...box.querySelectorAll(".rstar")], dots=[...box.querySelectorAll(".rdots i")], turn=box.querySelector(".turn"), ok=box.querySelector(".ok"), go=box.querySelector(".go");
   const setTurn=(big,small,cd)=>{ turn.innerHTML=(big?`<div class="big">${big}</div>`:"")+(small?`<div class="small">${small}</div>`:"")+(cd?`<div class="cd">${cd}</div>`:""); };
   const waitParent=()=>new Promise(res=>{ ok.style.display="flex"; box.querySelector(".yes").onclick=()=>{ ok.style.display="none"; res("yes"); }; box.querySelector(".again").onclick=()=>{ ok.style.display="none"; res("again"); }; });
   go.onclick=async ()=>{
-    stopAll(); const t=queueToken; stars.forEach(s=>s.classList.remove("on")); go.style.display="none";
+    stopAll(); const t=queueToken; stars.forEach(s=>s.classList.remove("on")); dots.forEach(d=>d.classList.remove("on")); go.style.display="none";
     let i=0;
     while(i<3){
       if(t!==queueToken){ go.style.display=""; return; }
@@ -439,12 +444,12 @@ function setupRep(box, w){
       await say(w, slow?0.6:0.78); if(t!==queueToken){ go.style.display=""; return; }
       await wait(250);
       for(let c=3;c>0;c--){ if(t!==queueToken){ go.style.display=""; return; } setTurn("Your turn! 🐝", `Say “${esc(w)}”`, c); await wait(slow?1400:1000); }
-      i++;
-        await wait(300);
+      if(dots[i]) dots[i].classList.add("on"); i++;
+        await wait(400);
       if(i===3){
         setTurn("3번 다 했어요!", "잘 따라 했으면 학부모님이 👍를 눌러 주세요");
         const r=await waitParent(); if(t!==queueToken){ go.style.display=""; return; }
-        if(r==="again"){ i=0; stars.forEach(s=>s.classList.remove("on")); }
+        if(r==="again"){ i=0; stars.forEach(s=>s.classList.remove("on")); dots.forEach(d=>d.classList.remove("on")); }
       }
     }
     
@@ -487,6 +492,7 @@ function drawPage(p){
     <div class="rep">
       <h3><span class="n">🔁</span>3번 따라 말하기 <small>Listen and repeat</small></h3>
       <button class="btn primary go" id="go">▶ Start</button>
+      <div class="rdots"><i></i><i></i><i></i></div>
       <div class="pnote">👍 아이가 3번 다 따라 말하면 학부모님이 눌러 주세요</div>
       <div class="turn" id="turn"><div class="small">Tap Start. Listen, then say the word.</div></div>
       <div class="ok" id="ok"><button class="again" id="again">🔁 다시 하기</button><button class="yes" id="yes">👍 잘했어요!</button></div>
@@ -514,12 +520,12 @@ function drawPage(p){
     stopAll(); const t=queueToken; playWord(p.words[+c.dataset.k], c, t);
   }));
   if(p.practice){
-    const stars=[...m.querySelectorAll(".rstar")], turn=document.getElementById("turn"), ok=document.getElementById("ok"), go=document.getElementById("go");
+    const stars=[...m.querySelectorAll(".rstar")], dots=[...m.querySelectorAll(".rdots i")], turn=document.getElementById("turn"), ok=document.getElementById("ok"), go=document.getElementById("go");
     const w=p.words[0].w;
     const setTurn=(big,small,cd)=>{ turn.innerHTML=(big?`<div class="big">${big}</div>`:"")+(small?`<div class="small">${small}</div>`:"")+(cd?`<div class="cd">${cd}</div>`:""); };
     const waitParent=()=>new Promise(res=>{ ok.style.display="flex"; document.getElementById("yes").onclick=()=>{ ok.style.display="none"; res("yes"); }; document.getElementById("again").onclick=()=>{ ok.style.display="none"; res("again"); }; });
     go.onclick=async ()=>{
-      stopAll(); const t=queueToken; stars.forEach(s=>s.classList.remove("on")); go.style.display="none";
+      stopAll(); const t=queueToken; stars.forEach(s=>s.classList.remove("on")); dots.forEach(d=>d.classList.remove("on")); go.style.display="none";
       let i=0;
       while(i<3){
         if(t!==queueToken) return;
@@ -527,12 +533,12 @@ function drawPage(p){
         await say(w, slow?0.6:0.78); if(t!==queueToken) return;
         await wait(250);
         for(let c=3;c>0;c--){ if(t!==queueToken) return; setTurn("Your turn! 🐝", `Say “${esc(w)}”`, c); await wait(slow?1400:1000); }
-        i++;
-        await wait(300);
+        if(dots[i]) dots[i].classList.add("on"); i++;
+        await wait(400);
         if(i===3 && repMode==="parent"){
           setTurn("3번 다 했어요!", "잘 따라 했으면 학부모님이 👍를 눌러 주세요");
           const r=await waitParent(); if(t!==queueToken) return;
-          if(r==="again"){ i=0; stars.forEach(s=>s.classList.remove("on")); }
+          if(r==="again"){ i=0; stars.forEach(s=>s.classList.remove("on")); dots.forEach(d=>d.classList.remove("on")); }
         }
       }
       if(t!==queueToken) return;
