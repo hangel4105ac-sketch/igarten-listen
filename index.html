@@ -358,8 +358,7 @@ function inlineBlocks(w,k){
   return `<div class="rep inl" data-w="${k}">
       <h3><span class="n">🔁</span>3번 따라 말하기 · <span class="iw">${esc(w.w)}</span><small>Listen and repeat</small></h3>
       <button class="btn primary go">▶ Start</button>
-      <div class="rstars"><svg class="rstar" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/></svg><svg class="rstar" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/></svg><svg class="rstar" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/></svg></div>
-      <div class="pnote">👍 학부모님이 확인해 주시면 별이 채워져요</div>
+      <div class="pnote">👍 아이가 3번 다 따라 말하면 학부모님이 눌러 주세요</div>
       <div class="turn"><div class="small">Tap Start. Listen, then say the word.</div></div>
       <div class="ok"><button class="again">🔁 다시 하기</button><button class="yes">👍 잘했어요!</button></div>
     </div>${w.q?`<div class="rep qsec inl">
@@ -388,8 +387,7 @@ function inlineHfw(w,k){
   return blend + `<div class="rep inl" data-w="${k}">
       <h3><span class="n">🔁</span>3번 따라 말하기 · <span class="iw">${esc(w.w)}</span><small>Listen and repeat</small></h3>
       <button class="btn primary go">▶ Start</button>
-      <div class="rstars"><svg class="rstar" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/></svg><svg class="rstar" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/></svg><svg class="rstar" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/></svg></div>
-      <div class="pnote">👍 학부모님이 확인해 주시면 별이 채워져요</div>
+      <div class="pnote">👍 아이가 3번 다 따라 말하면 학부모님이 눌러 주세요</div>
       <div class="turn"><div class="small">Tap Start. Listen, then say the word.</div></div>
       <div class="ok"><button class="again">🔁 다시 하기</button><button class="yes">👍 잘했어요!</button></div>
     </div>`;
@@ -442,15 +440,14 @@ function setupRep(box, w){
       await wait(250);
       for(let c=3;c>0;c--){ if(t!==queueToken){ go.style.display=""; return; } setTurn("Your turn! 🐝", `Say “${esc(w)}”`, c); await wait(slow?1400:1000); }
       i++;
-      setTurn(["Good!","Great!","Super!"][i-1], `${i} / 3`);
-      await wait(700);
+        await wait(300);
       if(i===3){
-        setTurn("3번 다 했어요!", "학부모님, 아이가 잘 따라 했으면 👍를 눌러 주세요. 그때 별이 채워져요.");
+        setTurn("3번 다 했어요!", "잘 따라 했으면 학부모님이 👍를 눌러 주세요");
         const r=await waitParent(); if(t!==queueToken){ go.style.display=""; return; }
         if(r==="again"){ i=0; stars.forEach(s=>s.classList.remove("on")); }
       }
     }
-    for(let s=0;s<3;s++){ stars[s].classList.add("on"); await wait(280); }
+    
     celebrate(w); go.style.display=""; go.textContent="🔁 Again"; setTurn("", "Tap to practice again.");
   };
 }
@@ -490,8 +487,7 @@ function drawPage(p){
     <div class="rep">
       <h3><span class="n">🔁</span>3번 따라 말하기 <small>Listen and repeat</small></h3>
       <button class="btn primary go" id="go">▶ Start</button>
-      <div class="rstars"><svg class="rstar" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/></svg><svg class="rstar" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/></svg><svg class="rstar" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/></svg></div>
-      <div class="pnote">👍 학부모님이 확인해 주시면 별이 채워져요</div>
+      <div class="pnote">👍 아이가 3번 다 따라 말하면 학부모님이 눌러 주세요</div>
       <div class="turn" id="turn"><div class="small">Tap Start. Listen, then say the word.</div></div>
       <div class="ok" id="ok"><button class="again" id="again">🔁 다시 하기</button><button class="yes" id="yes">👍 잘했어요!</button></div>
     </div>` : ""}
@@ -532,16 +528,15 @@ function drawPage(p){
         await wait(250);
         for(let c=3;c>0;c--){ if(t!==queueToken) return; setTurn("Your turn! 🐝", `Say “${esc(w)}”`, c); await wait(slow?1400:1000); }
         i++;
-        setTurn(["Good!","Great!","Super!"][i-1], `${i} / 3`);
-        await wait(700);
+        await wait(300);
         if(i===3 && repMode==="parent"){
-          setTurn("3번 다 했어요!", "학부모님, 아이가 잘 따라 했으면 👍를 눌러 주세요. 그때 별이 채워져요.");
+          setTurn("3번 다 했어요!", "잘 따라 했으면 학부모님이 👍를 눌러 주세요");
           const r=await waitParent(); if(t!==queueToken) return;
           if(r==="again"){ i=0; stars.forEach(s=>s.classList.remove("on")); }
         }
       }
       if(t!==queueToken) return;
-      for(let s=0;s<3;s++){ stars[s].classList.add("on"); await wait(280); }
+      
       celebrate(w); go.style.display=""; go.textContent="🔁 Again"; setTurn("", "Tap to practice again.");
     };
   }
