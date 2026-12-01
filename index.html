@@ -413,7 +413,7 @@ function setupBlend(box, word, snd){
       show(`👂 ${k+1} / ${n}`, s.note?`<b>${esc(s.note)}</b>`:"듣고");
       lightOnly(k); if(s.clip) await playClips(s.clip); else await say(s.say, 0.6);
       if(t!==queueToken) return;
-      show("🗣 따라 말해요!", `“${esc(s.g)}” 소리`); await wait(slow?2700:1700);
+      show("🗣 따라 말해요!", `“${esc(s.g)}” 소리`); await wait(slow?1700:1000);
     }
     if(t!==queueToken) return;
     show("🔗 이제 합쳐요!", "천천히 길게 → 빠르게"); lightOnly(-1); await wait(700);
@@ -425,7 +425,7 @@ function setupBlend(box, word, snd){
     boxes.forEach(b=>b.classList.add("on")); bw.classList.add("show");
     show(`✨ ${esc(word)}`, ""); await say(word, slow?0.6:0.8);
     if(t!==queueToken) return;
-    show("🗣 이번엔 혼자 말해 봐요!", `“${esc(word)}”`); await wait(slow?3200:2200);
+    show("🗣 이번엔 혼자 말해 봐요!", `“${esc(word)}”`); await wait(slow?2200:1400);
     if(t!==queueToken) return; lightOnly(-1);
     show("👍 잘했어요!", "아래에서 단어를 3번 따라 말해 봐요");
     celebrate(word, `소리를 합쳐서 “${esc(word)}”를 만들었어요! 🔗`);
@@ -565,7 +565,7 @@ function drawPage(p){
         show(`👂 ${k+1} / ${n}`, s.note?`<b>${esc(s.note)}</b>`:"듣고");
         lightOnly(k); if(s.clip) await playClips(s.clip); else await say(s.say, 0.6);
         if(t!==queueToken) return;
-        show("🗣 따라 말해요!", `“${esc(s.g)}” 소리`); await wait(slow?2700:1700);
+        show("🗣 따라 말해요!", `“${esc(s.g)}” 소리`); await wait(slow?1700:1000);
       }
       if(t!==queueToken) return;
       show("🔗 이제 합쳐요!", "천천히 길게 → 빠르게"); lightOnly(-1); await wait(700);
@@ -577,7 +577,7 @@ function drawPage(p){
       boxes.forEach(b=>b.classList.add("on")); bw.classList.add("show");
       show(`✨ ${esc(word)}`, ""); await say(word, slow?0.6:0.8);
       if(t!==queueToken) return;
-      show("🗣 이번엔 혼자 말해 봐요!", `“${esc(word)}”`); await wait(slow?3200:2200);
+      show("🗣 이번엔 혼자 말해 봐요!", `“${esc(word)}”`); await wait(slow?2200:1400);
       if(t!==queueToken) return; lightOnly(-1);
       show("👍 잘했어요!", "아래에서 단어를 3번 따라 말해 봐요");
       celebrate(word, `소리를 합쳐서 “${esc(word)}”를 만들었어요! 🔗`);
@@ -705,7 +705,7 @@ function renderSong(p){
       if(t!==queueToken) return; const s=w.snd[k];
       show(`👂 ${k+1} / ${n}`, s.note?`<b>${esc(s.note)}</b>`:"듣고"); lightOnly(k); await playS(s, 0.6);
       if(t!==queueToken) return;
-      show("🗣 따라 말해요!", `“${esc(s.g)}” 소리`); await wait(slow?2700:1700);
+      show("🗣 따라 말해요!", `“${esc(s.g)}” 소리`); await wait(slow?1700:1000);
     }
     if(t!==queueToken) return;
     show("🔗 이제 합쳐요!", "천천히 길게 → 빠르게"); lightOnly(-1); await wait(700);
@@ -717,7 +717,7 @@ function renderSong(p){
     boxes.forEach(b=>b.classList.add("on")); bw.classList.add("show");
     show(`✨ ${esc(word)}`, ""); await say(word, slow?0.6:0.8);
     if(t!==queueToken) return;
-    show("🗣 이번엔 혼자 말해 봐요!", `“${esc(word)}”`); await wait(slow?3200:2200);
+    show("🗣 이번엔 혼자 말해 봐요!", `“${esc(word)}”`); await wait(slow?2200:1400);
     if(t!==queueToken) return; lightOnly(-1);
     show("👂 잘 들어 볼게요!", "");
     const r = await parentCheck(pc, `아이가 <b>“${esc(word)}”</b>를 잘 말했나요?`);
