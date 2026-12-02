@@ -830,7 +830,7 @@ route();
 </script>
 <script>
 /* 학부모 포털에서 들어온 경우에만 '포털로 돌아가기' 버튼을 보여 준다. QR로 들어오면 나타나지 않는다. */
-(function(){try{var f=/[?&]from=portal/.test(location.search)||/portal\.html/.test(document.referrer);if(f)sessionStorage.setItem("ig-from-portal","1");if(sessionStorage.getItem("ig-from-portal")!=="1")return;var a=document.createElement("a");a.href="portal.html";a.textContent="\u2039 포털로 돌아가기";a.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99;background:#03328D;color:#fff;font:700 15px/1 'Noto Sans KR',sans-serif;padding:14px 18px;border-radius:999px;text-decoration:none";document.body.appendChild(a)}catch(e){}})();
+(function(){try{var m=/(portal(?:-demo)?\.html)/.exec(document.referrer||"");if(m)sessionStorage.setItem("ig-from-portal",m[1]);else if(/[?&]from=portal/.test(location.search)&&!sessionStorage.getItem("ig-from-portal"))sessionStorage.setItem("ig-from-portal","portal.html");var b=sessionStorage.getItem("ig-from-portal");if(!b)return;if(b==="1")b="portal.html";var a=document.createElement("a");a.href=b;a.textContent="\u2039 포털로 돌아가기";a.style.cssText="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99;background:#03328D;color:#fff;font:700 15px/1 'Noto Sans KR',sans-serif;padding:14px 18px;border-radius:999px;text-decoration:none";document.body.appendChild(a)}catch(e){}})();
 </script>
 </body>
 </html>
