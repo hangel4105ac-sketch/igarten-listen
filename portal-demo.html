@@ -198,6 +198,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .cal button small{font-family:var(--ui)}
 .tile{border:1px solid var(--line)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:60;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:12px 18px;border-radius:999px;max-width:88%;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.lg{font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px}
+.lg.h,.sitem.h .sd{background:var(--line);color:var(--ink)}
+.lg.e,.sitem.e .sd{background:var(--paper);color:var(--blue);border:1px solid var(--blue)}
+.lg.g,.sitem.g .sd{background:var(--blue);color:#fff}
+#cal-body{display:flex;flex-direction:column;gap:14px}
+.smonth{background:var(--paper);border-radius:20px;overflow:hidden;scroll-margin-top:76px}
+.smonth.now{outline:2px solid var(--blue);outline-offset:-2px}
+.smonth h4{margin:0;padding:12px 16px;display:flex;align-items:baseline;gap:8px;font-size:16px;color:var(--blue)}
+.smonth h4 span{font-family:var(--en);font-weight:500;font-size:13px;color:var(--muted)}
+.smonth h4 em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:3px 10px}
+.sitem{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--line);font-size:14.5px}
+.sitem .sd{flex:none;min-width:96px;text-align:center;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.sitem .stx{min-width:0;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -323,6 +337,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
       <a class="rowlink" href="#" data-k="k8" target="_blank" rel="noopener"><span class="rt"><b>Phonics Monster ASAP</b></span><span class="go">열기</span></a>
     </div>
   </div>
+  <div class="body view" id="v-cal">
+    <div class="legend"><span class="lg h">휴강</span><span class="lg e">행사 · 생일파티 · 체험학습</span><span class="lg g">입학 · 졸업 · 수료</span></div>
+    <div id="cal-body"></div>
+    <div class="info">대체휴일과 임시공휴일을 포함한 공휴일은 휴강합니다. 일정이 바뀌면 알림장으로 안내드립니다.</div>
+  </div>
   <div class="body view" id="v-class">
     <p class="sec">앨범</p>
     <div class="rows">
@@ -337,7 +356,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
     </div>
     <p class="sec">안내문</p>
     <div class="rows">
-      <a class="rowlink" href="#" data-k="k14" target="_blank" rel="noopener"><span class="rt"><b>연간 학사일정표</b></span><span class="go">보기</span></a>
+      <a class="rowlink" href="#" id="cal-open"><span class="rt"><b>학사일정</b><span>2026 2학기 · 2027 1학기</span></span><span class="go">보기</span></a>
       <a class="rowlink" href="#" data-k="k15" target="_blank" rel="noopener"><span class="rt"><b>Homework 안내문</b></span><span class="go">보기</span></a>
       <a class="rowlink" href="#" data-k="k16" target="_blank" rel="noopener"><span class="rt"><b>Quiz &amp; Test 안내문</b></span><span class="go">보기</span></a>
     </div>
@@ -509,12 +528,13 @@ $("meal-past").onclick = e => { const b = e.target.closest("button[data-iso]"); 
 $("meal-day").onclick = e => { const b = e.target.closest("[data-zoom]"); if (!b) return; const z = document.createElement("button"); z.type = "button"; z.className = "zoom"; z.innerHTML = `<span>닫기</span><img src="${b.dataset.zoom}" alt="급식 사진 크게 보기">`; z.onclick = () => z.remove(); document.body.appendChild(z); z.focus(); };
 $("meal-cal").onclick = e => { const b = e.target.closest("button[data-iso]"); if (!b) return; mealIso = b.dataset.iso; renderMeal(); window.scrollTo(0, 0); };
 /* ----- 화면 이동: 로그인 직후에는 과제 · 진도만 보이고, 나머지는 "전체 메뉴"에서 고른다 ----- */
-const TITLES = { "v-staff": "교직원", "v-plan": "과제 · 진도", "v-menu": "전체 메뉴", "v-notes": "알림장", "v-med": "투약의뢰서", "v-meal": "식단", "v-learn": "학습", "v-class": "우리 반" };
+const TITLES = { "v-cal": "학사일정", "v-staff": "교직원", "v-plan": "과제 · 진도", "v-menu": "전체 메뉴", "v-notes": "알림장", "v-med": "투약의뢰서", "v-meal": "식단", "v-learn": "학습", "v-class": "우리 반" };
 let userCode = "";
 const SK = CONFIG.PUBLIC_DEMO ? "demo-" : "";
 function keep(k, v) { try { if (v == null) return sessionStorage.getItem(SK + k); sessionStorage.setItem(SK + k, v); } catch (e) { return null; } }
 function goto(v) {
   keep("ig-view", v);
+  if (v === "v-cal") renderCal();
   document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === v));
   $("view-title").textContent = TITLES[v] || "";
   $("menu-btn").hidden = v === "v-menu" || v === "v-staff";
@@ -525,6 +545,15 @@ function goto(v) {
   window.scrollTo(0, 0);
 }
 $("menu-btn").onclick = () => goto("v-menu");
+const SCHED = [{"term": "2026 2학기", "months": [{"y": 2026, "m": 9, "items": [["9/8", "9월 생일파티", "e"], ["9/22", "추석 이벤트", "e"], ["9/24 – 9/25", "추석 휴강", "h"]]}, {"y": 2026, "m": 10, "items": [["10/5 · 10/9", "개천절 대체휴일 · 한글날 휴강", "h"], ["10/13", "10월 생일파티", "e"], ["10/20", "i-Olympic (체육대회)", "e"], ["10/27", "할로윈 이벤트", "e"]]}, {"y": 2026, "m": 11, "items": [["11/10", "11월 생일파티", "e"], ["11/24", "Speech Contest", "e"], ["", "학부모 개별 간담회", "e"]]}, {"y": 2026, "m": 12, "items": [["12/1", "12월 생일파티", "e"], ["12/1", "예비5세 프렙반 개강", "g"], ["12/2", "예비6세 프렙반 개강", "g"], ["", "연령/연차별 간담회", "e"], ["12/8 · 12/15", "수료 · 졸업앨범 촬영", "g"], ["12/22", "산타 이벤트", "e"], ["12/25", "성탄절 휴강", "h"]]}, {"y": 2027, "m": 1, "items": [["1/1", "신정 휴강", "h"], ["1/5", "1월 생일파티", "e"], ["1/26", "체험학습", "e"], ["1/28", "신입생 오리엔테이션", "g"]]}, {"y": 2027, "m": 2, "items": [["2/2", "2월 생일파티", "e"], ["2/8 – 2/12", "설 연휴 · 겨울방학 휴강", "h"], ["2/23", "마켓데이", "e"], ["2/24 – 2/25", "졸업발표회 · 수료식", "g"], ["2/26", "봄방학 (신학기 준비)", "h"]]}]}, {"term": "2027 1학기", "months": [{"y": 2027, "m": 3, "items": [["3/1", "삼일절 휴강", "h"], ["3/2", "입학식", "g"], ["3/9", "3월 생일파티", "e"], ["3/16", "소방연습", "e"]]}, {"y": 2027, "m": 4, "items": [["4월 첫째 주", "식목일 행사", "e"], ["4/13", "4월 생일파티", "e"], ["4/27", "어린이날 이벤트 & 피크닉", "e"]]}, {"y": 2027, "m": 5, "items": [["5/5 · 5/13", "어린이날 · 석가탄신일 휴강", "h"], ["5/11", "5월 생일파티", "e"], ["5/25", "체험학습", "e"], ["", "학부모 개별 간담회", "e"]]}, {"y": 2027, "m": 6, "items": [["6/8", "6월 생일파티", "e"], ["6/22", "체험학습", "e"]]}, {"y": 2027, "m": 7, "items": [["7/6", "7월 생일파티", "e"], ["7/21", "체험학습", "e"], ["7/26 – 7/30", "여름방학 휴강", "h"]]}, {"y": 2027, "m": 8, "items": [["8/10", "8월 생일파티", "e"], ["8/16", "광복절 대체휴일 휴강", "h"], ["8/31", "마켓데이", "e"]]}]}];
+function renderCal() {
+  const t = todayIso(), ty = Number(t.slice(0, 4)), tm = Number(t.slice(5, 7));
+  $("cal-body").innerHTML = SCHED.map(s => `<p class="sec">${esc(s.term)} 학사일정</p>` + s.months.map(mo => {
+    const now = mo.y === ty && mo.m === tm;
+    return `<section class="smonth${now ? " now" : ""}"${now ? ' id="cal-now"' : ""}><h4><b>${mo.m}월</b><span>${mo.y}</span>${now ? "<em>이번 달</em>" : ""}</h4>` + mo.items.map(it => `<div class="sitem ${it[2]}"><span class="sd">${esc(it[0]) || "기간 중"}</span><span class="stx">${esc(it[1])}</span></div>`).join("") + `</section>`;
+  }).join("")).join("");
+}
+$("cal-open").onclick = e => { e.preventDefault(); renderCal(); goto("v-cal"); const n = document.getElementById("cal-now"); if (n) n.scrollIntoView({ block: "start" }); };
 $("tiles").onclick = e => { const b = e.target.closest(".tile"); if (b) goto(b.dataset.v); };
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) goto(b.dataset.go); });
 async function api(payload) {
