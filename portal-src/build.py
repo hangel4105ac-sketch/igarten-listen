@@ -19,7 +19,7 @@ live = t.replace('__LINKS__', '{}').replace('API_URL: ""', 'API_URL: "%s"' % API
 i = live.index('const DEMO = '); j = live.index('\nconst MEAL = ')
 live = live[:i] + 'const DEMO = {"ok":true,"className":CONFIG.CLASS_NAME,"month":12,"baseYear":2026,"weeks":[]};' + live[j:]
 os.makedirs('site', exist_ok=True)
-pub = t.replace('__LINKS__', '{}').replace('DEMO_TODAY: "", PUBLIC_DEMO: false', 'DEMO_TODAY: "2026-12-08", PUBLIC_DEMO: true').replace('<title>iGarten 학부모 포털 시험판</title>','<title>아이가르텐 학부모 포털 시연</title>')
+pub = t.replace('__LINKS__', '{}').replace('DEMO_TODAY: "", PUBLIC_DEMO: false', 'DEMO_TODAY: "2026-12-08", PUBLIC_DEMO: true').replace('<title>iGarten 학부모 포털 시험판</title>','<title>아이가르텐 학부모 포털 시연</title>').replace('<link rel="manifest" href="portal.webmanifest">\n','')
 assert 'photos.app' not in pub and 'drive.google' not in pub and 'PUBLIC_DEMO: true' in pub
 open('site/portal-demo.html','w',encoding='utf-8').write(pub)
 open('site/index.html', 'w', encoding='utf-8').write(live)
