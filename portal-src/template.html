@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iGarten 학부모 포털 시험판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{
+  /* 아이가르텐 디자인 매뉴얼(2026-11-29) 토큰. 낮의 세계: paper 바탕, brand-blue 제목. 등록된 색만 쓴다. */
+  --blue:#03328D; --surface:#F5F7FB; --ink:#231F20; --muted:#71757B; --paper:#FFFFFF; --ground:#F5F7FB; --line:#D2D2D2;
+  --blue-soft:#F5F7FB; --age:#03328D;
+  --night-100:#2B2646; --night-200:#49346F; --night-300:#344281; --lav:#B1ABD9;
+  --ui:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --en:"Poppins","Noto Sans KR",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.screen{max-width:480px;margin:0 auto;min-height:100vh;display:none;flex-direction:column}
+.screen.on{display:flex}
+/* login: 밤의 세계 (첫 화면) */
+#s-login{background:linear-gradient(180deg,var(--night-100) 0%,var(--night-200) 58%,var(--night-300) 100%);color:#fff}
+.login-form{padding:32px 28px 0;display:flex;flex-direction:column;gap:16px}
+.login-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:8px}
+.login-head img{width:148px;height:auto;display:block;margin-bottom:14px}
+.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:999px;display:block}
+.login-head .slogan{margin:0;font-family:var(--en);font-weight:500;font-size:14px;color:var(--lav)}
+.login-head h1{margin:0;font-size:28px;line-height:1.25;color:#fff}
+.login-head p{margin:0;color:#fff;font-size:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:700;color:var(--ink)}
+#s-login .field label{color:#fff}
+.field input{height:52px;border:1.5px solid var(--line);border-radius:8px;padding:0 16px;font-size:16px;background:#fff;color:var(--ink)}
+.field .fixed{height:52px;border-radius:8px;padding:0 16px;display:flex;align-items:center;background:var(--ground);font-weight:700}
+#s-login .field .fixed{background:none;border:1.5px solid var(--lav);color:#fff;font-family:var(--en);font-weight:600}
+.primary{height:54px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-size:16px;font-weight:700}
+#s-login .primary{background:#fff;color:var(--blue)}
+.primary:disabled{opacity:.5}
+.msg{min-height:22px;font-size:13px;font-weight:700;color:var(--ink);text-align:center}
+.hint{font-size:13px;color:var(--ink);text-align:center;margin:0}
+#s-login .msg,#s-login .hint,#s-login .link{color:#fff}
+#s-login input:focus-visible,#s-login button:focus-visible{outline-color:#fff}
+.login-scene{margin-top:auto;padding-bottom:8vh;background:linear-gradient(180deg,transparent 0,var(--night-300) 70%)}
+.login-scene img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%),linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 24%),linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+/* home */
+.head{background:var(--paper);padding:18px 20px 16px;display:flex;flex-direction:column;gap:14px}
+.head img.hlogo{width:132px;height:auto;display:block}
+.head .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.head h2{margin:0;font-family:var(--en);font-weight:600;font-size:24px;line-height:1.2;color:var(--blue)}
+.head .age{font-size:13px;font-weight:700;color:#fff;background:var(--age);border-radius:999px;padding:4px 12px}
+.head .sub{font-size:13px;color:var(--muted)}
+.body{padding:16px 20px 32px;display:flex;flex-direction:column;gap:16px}
+.mode{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.mode.live{background:var(--paper);color:var(--blue)}
+.next{background:var(--paper);border-radius:20px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+.weeks{display:flex;gap:6px;flex-wrap:wrap}
+.weeks button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:500}
+.weeks button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.days button{border:0;border-radius:8px;background:var(--paper);min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.days button .dow{font-size:12px;color:var(--muted)}
+.days button .dt{font-size:15px;font-weight:700}
+.days button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.days button[aria-pressed="true"] .dow{color:#fff}
+.days button.today{outline:2px solid var(--blue);outline-offset:-2px}
+.when{font-size:14px;font-weight:700;color:var(--blue);margin:0}
+.card{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h3{margin:0;font-size:16px}
+.chip{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--blue);color:#fff}
+.hw{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.plain{margin:0;font-size:15px;font-weight:700;color:var(--blue)}
+.quiz{background:var(--paper);border:1.5px solid var(--blue);border-radius:20px;padding:12px 14px;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.quiz b{color:var(--blue)}
+.sec{font-size:14px;font-weight:700;color:var(--blue);margin:0}
+.periods{background:var(--paper);border-radius:20px;display:flex;flex-direction:column}
+.period{padding:12px 16px;display:flex;gap:12px;border-top:1px solid var(--line)}
+.period:first-child{border-top:0}
+.period .n{flex:none;width:20px;font-weight:700;color:var(--blue)}
+.period .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.period .subj{font-weight:700;font-size:14.5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.period .line{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.period .line.q{color:var(--blue);font-weight:700}
+.tag{font-size:11px;font-weight:700;border-radius:8px;padding:1px 7px;background:var(--blue);color:#fff}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 16px;font-size:13px;line-height:1.6;color:var(--ink);white-space:pre-line}
+.foot{font-size:12px;color:var(--ink);text-align:center;margin:0}
+.body.view{display:none}
+.body.view.on{display:flex}
+.nav{position:sticky;bottom:0;margin-top:auto;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav button{border:0;background:none;min-height:50px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted)}
+.nav button[aria-current="page"]{background:var(--blue-soft);color:var(--blue);font-weight:700}
+.rows{background:var(--paper);border-radius:20px;display:flex;flex-direction:column}
+.hw-go{margin-top:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:8px;background:var(--surface);color:inherit;text-decoration:none;min-height:52px}
+.hw-go b{display:block;font-size:14.5px}.hw-go small{display:block;font-size:12.5px;opacity:.7;margin-top:2px}
+.rowlink{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);color:inherit;text-decoration:none;min-height:52px}
+.rowlink:first-child{border-top:0}
+.rowlink .rt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rowlink .rt b{font-size:15px}
+.rowlink .rt span{font-size:12.5px;color:var(--muted)}
+.rowlink .go,.hw-go .go{flex:none;color:var(--blue);font-weight:700;font-size:13px}
+.rowlink:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.info{background:var(--paper);border-radius:20px;padding:14px 16px;font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+.info b{font-size:15px}
+.mrow{padding:14px 16px;display:flex;gap:12px;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow .ml{flex:none;width:62px;display:flex;flex-direction:column;gap:2px}
+.mrow .ml b{font-size:13px;color:var(--blue)}
+.mrow .ml span{font-size:12px;color:var(--muted)}
+.mrow .mi{display:flex;flex-direction:column;gap:6px;font-size:14.5px;min-width:0}
+.al{font-size:12px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1px 6px;margin-left:4px;white-space:normal}
+.mweeks{display:flex;flex-direction:column;gap:14px}
+.mweek{background:var(--paper);border-radius:20px;overflow:hidden}
+.mweek h4{margin:0;padding:12px 16px;display:flex;align-items:baseline;gap:10px;background:var(--blue);color:#fff;font-size:15px}
+.mweek h4 span{font-size:12.5px;font-weight:500;opacity:.85}
+.mday{width:100%;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit}
+.mday .md{flex:none;width:44px;height:52px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.mday .md b{font-size:18px}.mday .md i{font-style:normal;font-size:11.5px;font-weight:700}
+.mday .mt{min-width:0;word-break:keep-all;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.5;color:var(--muted)}
+.mday .mt strong{font-size:14.5px;color:var(--ink);font-weight:700}
+.mday .mt small{font-size:12px;margin-top:3px}
+.mday .mt u{text-decoration:none;font-weight:700;color:var(--blue);margin:0 5px 0 0}.mday .mt u+u,.mday .mt small u:nth-of-type(2){margin-left:10px}
+.mday .spb{align-self:flex-start;background:var(--blue);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.mday.now .md,.mday[aria-pressed="true"] .md{background:var(--blue);color:#fff}
+.mday.sp{background:var(--surface)}
+.mday.off .md{background:var(--ground);color:var(--muted)}.mday.off em{font-style:normal;align-self:center;margin-top:14px}
+.mphs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mph{margin:0;background:var(--paper);border-radius:8px;overflow:hidden}
+.mph button{display:block;width:100%;border:0;padding:0;background:none}
+.mph img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.mph .none{aspect-ratio:1/1;background:var(--paper);border:1px solid var(--line);border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.4;color:var(--muted)}
+.mph figcaption{padding:7px 4px;text-align:center;font-size:12.5px;font-weight:700;color:var(--muted)}
+.mlist{background:var(--paper);border-radius:20px;overflow:hidden}
+.mlist .mi{word-break:keep-all}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(43,38,70,.94);display:flex;align-items:center;justify-content:center;padding:16px;border:0}
+.zoom img{max-width:min(100%,560px);max-height:86vh;border-radius:20px;display:block}
+.zoom span{position:absolute;top:14px;right:16px;color:#fff;font-size:15px;font-weight:700}
+.mcards{display:flex;flex-direction:column;gap:12px}
+.past{align-self:flex-start;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:500}
+.past[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:700}
+.cal{background:var(--paper);border-radius:20px;padding:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+.cal .h{font-size:12px;color:var(--muted);padding:4px 0}
+.cal button{border:0;border-radius:8px;background:var(--ground);min-height:46px;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.cal button small{font-size:10px;font-weight:700;color:var(--blue)}
+.cal button.sp{outline:1.5px solid var(--blue);outline-offset:-1.5px}
+.cal button[aria-pressed="true"]{background:var(--blue);color:#fff;font-weight:700}
+.cal button[aria-pressed="true"] small{color:#fff}
+.cal button:disabled{background:none;color:var(--muted);cursor:default}
+.cal .e{min-height:46px}
+.orig{background:var(--paper);border-radius:20px;padding:8px;overflow:auto;max-height:70vh}
+.orig img{width:820px;max-width:none;display:block}
+.bar{background:var(--blue);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:2;min-height:64px}
+.bar .bt{display:flex;align-items:center;gap:12px;min-width:0}
+.bar .bt::before{content:"";flex:none;width:22px;height:4px;border-radius:999px;background:#fff}
+.bar b{font-size:18px;color:#fff}
+.bar button{border:0;border-radius:999px;background:#fff;color:var(--blue);font-weight:700;padding:8px 16px;min-height:42px}
+.bar button:focus-visible{outline-color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:0;background:var(--paper);border-radius:20px;padding:16px;min-height:132px;text-align:left;display:flex;flex-direction:column;gap:6px;justify-content:flex-start}
+.tile .ti{width:48px;height:48px;border-radius:20px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.tile b{font-size:17px;color:var(--ink)}
+.tile span{font-size:12.5px;color:var(--muted)}
+.notecard{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.notecard .meta{font-size:12.5px;color:var(--muted)}
+.notecard h3{margin:0;font-size:16px}
+.notecard p{margin:0;font-size:14.5px;white-space:pre-line;overflow-wrap:anywhere}
+.form{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.form .field input,.form .field select,.form .field textarea{height:48px;border:1.5px solid var(--line);border-radius:8px;padding:0 14px;font-size:16px;background:#fff;font-family:inherit;color:inherit;width:100%}
+.form .field textarea{height:84px;padding:10px 14px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.agree input{width:22px;height:22px;flex:none;margin-top:1px}
+.okbox{background:var(--paper);border:1.5px solid var(--blue);color:var(--ink);border-radius:20px;padding:14px 16px;font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--paper);border-radius:20px;padding:6px}
+.seg button{border:0;border-radius:8px;background:none;min-height:44px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--paper);border-radius:20px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.req{background:var(--paper);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.req .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.req .top b{font-size:15.5px}
+.req p{margin:0;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.st.s0{background:var(--blue);color:#fff}.st.s1{background:var(--paper);border:1px solid var(--blue);color:var(--blue)}.st.s2{background:var(--line);color:var(--ink)}
+.req .acts{display:flex;gap:8px;flex-wrap:wrap}
+.req .acts button{border:0;border-radius:8px;min-height:42px;padding:0 14px;font-weight:700;background:var(--blue);color:#fff}
+.req .acts button.ghost{background:var(--blue-soft);color:var(--blue)}
+.link{background:none;border:0;color:var(--blue);font-weight:700;text-decoration:underline;padding:8px;align-self:center}
+.days button .dt,.mday .md b,.cal button,.stat b{font-family:var(--en);font-weight:600}
+.cal button small{font-family:var(--ui)}
+.tile{border:1px solid var(--line)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:60;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:12px 18px;border-radius:999px;max-width:88%;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.lg{font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px}
+.lg.h,.sitem.h .sd{background:var(--line);color:var(--ink)}
+.lg.e,.sitem.e .sd{background:var(--paper);color:var(--blue);border:1px solid var(--blue)}
+.lg.g,.sitem.g .sd{background:var(--blue);color:#fff}
+#cal-body{display:flex;flex-direction:column;gap:14px}
+.smonth{background:var(--paper);border-radius:20px;overflow:hidden;scroll-margin-top:76px}
+.smonth.now{outline:2px solid var(--blue);outline-offset:-2px}
+.smonth h4{margin:0;padding:12px 16px;display:flex;align-items:baseline;gap:8px;font-size:16px;color:var(--blue)}
+.smonth h4 span{font-family:var(--en);font-weight:500;font-size:13px;color:var(--muted)}
+.smonth h4 em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:3px 10px}
+.sitem{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--line);font-size:14.5px}
+.sitem .sd{flex:none;min-width:96px;text-align:center;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.sitem .stx{min-width:0;word-break:keep-all}
+.fh{margin:8px 0 0;font-size:15px;color:var(--blue)}
+.fnote{margin:-6px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font-size:14.5px}
+.chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px}
+.chk input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.chk.all{border-top:1px solid var(--line);padding-top:10px;font-weight:700;color:var(--blue)}
+.sv{border:1px solid var(--line);border-radius:8px;padding:0 14px}
+.sv summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;cursor:pointer;font-size:14.5px}
+.sv summary span{font-size:12.5px;color:var(--muted)}
+.sv[open]{padding-bottom:14px}.sv .field{margin-top:10px}
+.acts2{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ghost{height:48px;border:1.5px solid var(--blue);border-radius:999px;background:var(--paper);color:var(--blue);font-size:15px;font-weight:700}
+.alcard{background:var(--paper);border:1.5px solid var(--blue);border-radius:20px;overflow:hidden}
+.alrow{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.alrow:first-child{border-top:0}
+.alrow .rt{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13px;color:var(--ink)}
+.alrow .rt b{font-size:15px}.alrow .rt b i{font-style:normal;font-weight:500;font-size:12.5px;color:var(--muted);margin-left:6px}
+.alrow .st{flex:none}
+.warn{font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:2px 9px;margin-left:6px;white-space:nowrap}
+</style>
+<link rel="stylesheet" href="player/player.css">
+<style>
+/* 학생 화면(player) 색을 디자인 매뉴얼 색으로 입힘. player 파일은 고치지 않음 */
+.pl{--navy:#03328D;--navy2:#273D93;--or:#03328D;--or2:#E8EDF7;--yel:#FFC23D;--bg:#F5F7FB;--ink:#231F20;--mut:#71757B;--line:#D2D2D2}
+#on-player{margin:0 -16px;border-radius:0}
+.on-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.on-top b{font-size:15px}
+.on-top button{border:0;background:none;color:var(--blue);font:inherit;font-size:13px;font-weight:700;padding:8px 0;cursor:pointer}
+.on-done{flex:none;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:4px 10px}
+button.rowlink{border:0;border-top:1px solid var(--line);background:none;font:inherit;text-align:left;width:100%;cursor:pointer}
+button.rowlink:first-child{border-top:0}
+</style>
+</head>
+<body>
+<!-- 로그인 -->
+<div class="screen on" id="s-login">
+  <form class="login-form" id="login-form">
+    <div class="login-head"><img src="__LOGOW__" alt="아이가르텐"><div class="dots" aria-hidden="true"><i style="background:#66CEF5"></i><i style="background:#F033A3"></i><i style="background:#F47216"></i></div><p class="slogan" lang="en">Imagine no borders with English</p><h1>학부모 포털 시험판</h1><p>아이가르텐 | 대치캠퍼스</p></div>
+    <div class="field"><label>반</label><div class="fixed" id="login-class"></div></div>
+    <div class="field"><label for="code">시험용 비밀번호</label><input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="원에서 안내받은 번호"></div>
+    <button class="primary" id="login-btn" type="submit">들어가기</button>
+    <div class="msg" id="login-msg" aria-live="polite"></div>
+    <p class="hint" id="login-hint"></p>
+    <button class="link" id="staff-open" type="button">교직원 화면 미리보기</button>
+  </form>
+  <div class="login-scene"><img src="__HERO__" alt="펼친 책 위에서 탐험을 떠나는 아이가르텐 친구들"></div>
+</div>
+<!-- 홈 -->
+<div class="screen" id="s-home">
+  <div class="head">
+    <img class="hlogo" src="__LOGO__" alt="아이가르텐">
+    <div class="who"><h2 id="class-name"></h2><span class="age" id="age-pill" hidden></span><span class="sub" id="month-name"></span></div>
+  </div>
+  <div class="bar"><span class="bt"><b id="view-title">과제 · 진도</b></span><button type="button" id="menu-btn">전체 메뉴</button></div>
+  <div class="body view" id="v-menu">
+    <div class="next" id="home-next" hidden></div>
+    <div class="tiles" id="tiles">
+      <button type="button" class="tile" data-v="v-plan"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><b>과제 · 진도</b><span id="tile-plan">수업 후 과제와 주간 레슨플랜</span></button>
+      <button type="button" class="tile" data-v="v-notes"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><b>알림장</b><span>선생님이 보낸 소식</span></button>
+      <button type="button" class="tile" data-v="v-med"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg></span><b>투약의뢰서</b><span>약을 보낼 때 작성</span></button>
+      <button type="button" class="tile" data-v="v-meal"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8M4 3v4a2 2 0 0 0 4 0V3M6 11v10M17 3c-2 2-3 4-3 7h3v11"/></svg></span><b>식단</b><span id="tile-meal">급식 사진과 이번 달 식단표</span></button>
+      <button type="button" class="tile" data-v="v-learn"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span><b>학습</b><span>리딩 · 학습 콘텐츠 · 학습자료</span></button>
+      <button type="button" class="tile" data-v="v-class"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></span><b>우리 반</b><span>앨범 · 특별활동 · 안내문</span></button>
+      <button type="button" class="tile" data-v="v-apply" id="tile-apply-btn"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><b>입학원서 · 아이 정보</b><span id="tile-apply">원서 작성 · 알레르기 등록</span></button>
+    </div>
+    <button class="link" type="button" data-go="v-staff">교직원 화면 미리보기</button>
+    <button class="link" id="logout" type="button">나가기</button>
+  </div>
+  <div class="body view" id="v-notes">
+    <div id="notes-list" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
+  <div class="body view" id="v-med">
+    <div class="okbox" id="med-ok" hidden></div>
+    <form class="form" id="med-form">
+      <div class="two">
+        <div class="field"><label for="m-child">아이 이름</label><input id="m-child" type="text" autocomplete="off" required></div>
+        <div class="field"><label for="m-date">투약 날짜</label><input id="m-date" type="date" required></div>
+      </div>
+      <div class="field"><label for="m-symptom">증상</label><input id="m-symptom" type="text" placeholder="예: 감기, 기침" required></div>
+      <div class="two">
+        <div class="field"><label for="m-kind">약의 종류</label><select id="m-kind" required><option value="">선택</option><option>물약</option><option>가루약</option><option>물약 + 가루약</option><option>알약</option><option>연고</option><option>기타</option></select></div>
+        <div class="field"><label for="m-dose">투약 용량</label><input id="m-dose" type="text" placeholder="예: 5ml, 1포" required></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="m-count">투약 횟수</label><select id="m-count" required><option>1회</option><option>2회</option><option>3회</option></select></div>
+        <div class="field"><label for="m-store">보관 방법</label><select id="m-store" required><option>실온</option><option>냉장</option></select></div>
+      </div>
+      <div class="field"><label for="m-time">투약 시간</label><input id="m-time" type="text" placeholder="예: 점심 식후 30분" required></div>
+      <div class="field"><label for="m-memo">특이사항</label><textarea id="m-memo" placeholder="선생님이 알아야 할 내용"></textarea></div>
+      <div class="field"><label for="m-guardian">의뢰자 (보호자 이름)</label><input id="m-guardian" type="text" autocomplete="off" required></div>
+      <label class="agree"><input id="m-agree" type="checkbox" required><span>위 내용대로 투약을 의뢰하며, 이 내용이 원에 전달되고 보관되는 데 동의합니다.</span></label>
+      <button class="primary" id="med-btn" type="submit">투약 의뢰 보내기</button>
+      <div class="msg" id="med-msg" aria-live="polite"></div>
+    </form>
+    <p class="sec">이번에 보낸 의뢰</p>
+    <div id="med-sent" style="display:flex;flex-direction:column;gap:10px"><p class="foot" style="text-align:left">아직 보낸 의뢰가 없습니다.</p></div>
+  </div>
+  <div class="body view" id="v-staff">
+    <div class="mode">교직원 화면 미리보기 · 예시 자료</div>
+    <div class="seg" id="roles" role="group" aria-label="역할 선택">
+      <button type="button" data-r="desk" aria-pressed="true">Desk Staff</button>
+      <button type="button" data-r="teacher" aria-pressed="false">교사</button>
+      <button type="button" data-r="admin" aria-pressed="false">관리자</button>
+    </div>
+    <div id="staff-body" style="display:flex;flex-direction:column;gap:14px"></div>
+    <button class="link" id="staff-exit" type="button">학부모 화면으로</button>
+  </div>
+  <div class="body view on" id="v-plan">
+    <div class="mode" id="mode"></div>
+    <div class="next" id="next" hidden></div>
+    <div class="weeks" id="weeks" role="group" aria-label="주차 선택"></div>
+    <div class="days" id="days" role="group" aria-label="요일 선택"></div>
+    <p class="when" id="when"></p>
+    <div class="card" id="hw-card"></div>
+    <div class="quiz" id="quiz" hidden></div>
+    <p class="sec" id="sec-title"></p>
+    <div class="periods" id="periods"></div>
+    <div class="note" id="note" hidden></div>
+    <p class="foot" id="foot"></p>
+  </div>
+  <div class="body view" id="v-meal">
+    <p class="when" id="meal-when"></p>
+    <div class="mcards" id="meal-day"></div>
+    <p class="foot" style="text-align:left">메뉴 옆 작은 표시는 알레르기 유발 식재료입니다.</p>
+    <p class="sec">12월 전체 · 날짜를 누르면 그날 식단이 위에 나옵니다</p>
+    <div id="meal-past"></div>
+    <div class="cal" id="meal-cal"></div>
+    <p class="sec" id="meal-month-title">월간 식단표</p>
+    <div class="mweeks" id="meal-month"></div>
+    <div class="info">어린이김치와 깍두기는 저염으로 만듭니다. 식단은 원의 일정과 시장 상황, 공급 여부에 따라 바뀔 수 있습니다. 원산지가 궁금하시면 원으로 문의해 주세요.</div>
+  </div>
+  <div class="body view" id="v-learn">
+    <p class="sec">리딩</p>
+    <div class="rows">
+      <a class="rowlink" href="https://learning.chungdahm.com/ig/main" target="_blank" rel="noopener"><span class="rt"><b>iGarten e-Library</b><span>러닝포털 로그인(학생 · 아이가르텐) 후 지도에서 책 모양 건물을 누르세요</span></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k1" target="_blank" rel="noopener"><span class="rt"><b>러닝포털 이용 가이드</b><span>PDF</span></span><span class="go">보기</span></a>
+    </div>
+    <div class="info"><b>Bookr Class</b>휴대폰의 Bookr Class 앱을 열고, 원에서 받은 아이 QR 카드를 스캔하거나 Student code를 입력하세요. 아이별 코드는 학생별 로그인이 연결되면 이 자리에 표시됩니다.</div>
+    <div class="info"><b>르네상스 AR</b>책을 읽은 뒤 AR 퀴즈를 풉니다. 아이디와 비밀번호는 원에서 안내받은 것을 사용하세요. 학생별 로그인이 연결되면 아이 계정이 이 자리에 표시됩니다.</div>
+    <div class="rows">
+      <a class="rowlink" href="https://global-zone60.renaissance-go.com/welcomeportal/rpna75h" target="_blank" rel="noopener"><span class="rt"><b>AR 퀴즈 풀러 가기</b><span>르네상스 로그인 화면</span></span><span class="go">열기</span></a>
+    </div>
+    <p class="sec">학습 콘텐츠</p>
+    <div class="rows">
+      <button type="button" class="rowlink" data-go="v-online"><span class="rt"><b>온라인 과제</b><span>숙제 · 라이팅 · 테스트를 풀고 선생님 피드백을 확인합니다</span></span><span class="go">열기</span></button>
+      <a class="rowlink" href="./?from=portal"><span class="rt"><b>Wonders Words to Know</b><span>디지털 버전 · Grade 1.1 Week 1 샘플</span></span><span class="go">열기</span></a>
+    </div>
+    <p class="sec">학습자료 · 교재별 폴더</p>
+    <div class="rows">
+      <a class="rowlink" href="#" data-k="k2" target="_blank" rel="noopener"><span class="rt"><b>i-Spring 1</b></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k3" target="_blank" rel="noopener"><span class="rt"><b>CK English 2</b></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k4" target="_blank" rel="noopener"><span class="rt"><b>Wonders Practice Book Answer Key</b></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k5" target="_blank" rel="noopener"><span class="rt"><b>Grammar Starter Answer Key</b></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k6" target="_blank" rel="noopener"><span class="rt"><b>CK English 3</b></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k7" target="_blank" rel="noopener"><span class="rt"><b>i-Story Sing &amp; Dance</b></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k8" target="_blank" rel="noopener"><span class="rt"><b>Phonics Monster ASAP</b></span><span class="go">열기</span></a>
+    </div>
+  </div>
+  <div class="body view" id="v-online"><div id="on-body" style="display:flex;flex-direction:column;gap:14px"></div></div>
+  <div class="body view" id="v-apply">
+    <div class="mode">시연용 화면 · 가상의 원아 "김아가" · 입력 내용은 이 기기에만 잠시 남고 전송되지 않습니다</div>
+    <div id="apply-body"></div>
+  </div>
+  <div class="body view" id="v-cal">
+    <div class="legend"><span class="lg h">휴강</span><span class="lg e">행사 · 생일파티 · 체험학습</span><span class="lg g">입학 · 졸업 · 수료</span></div>
+    <div id="cal-body"></div>
+    <div class="info">대체휴일과 임시공휴일을 포함한 공휴일은 휴강합니다. 일정이 바뀌면 알림장으로 안내드립니다.</div>
+  </div>
+  <div class="body view" id="v-class">
+    <p class="sec">앨범</p>
+    <div class="rows">
+      <a class="rowlink" href="#" data-k="k9" target="_blank" rel="noopener"><span class="rt"><b>Berkeley반 앨범</b><span>수업 사진 · i-Play · i-Story 공연</span></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k10" target="_blank" rel="noopener"><span class="rt"><b>6세 방과후수업 앨범</b></span><span class="go">열기</span></a>
+    </div>
+    <p class="sec">특별활동 자료</p>
+    <div class="rows">
+      <a class="rowlink" href="#" data-k="k11" target="_blank" rel="noopener"><span class="rt"><b>Gym</b></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k12" target="_blank" rel="noopener"><span class="rt"><b>Kindermusik</b></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k13" target="_blank" rel="noopener"><span class="rt"><b>Violin</b></span><span class="go">열기</span></a>
+    </div>
+    <p class="sec">안내문</p>
+    <div class="rows">
+      <a class="rowlink" href="#" id="cal-open"><span class="rt"><b>학사일정</b><span>2026 2학기 · 2027 1학기</span></span><span class="go">보기</span></a>
+      <a class="rowlink" href="#" data-k="k15" target="_blank" rel="noopener"><span class="rt"><b>Homework 안내문</b></span><span class="go">보기</span></a>
+      <a class="rowlink" href="#" data-k="k16" target="_blank" rel="noopener"><span class="rt"><b>Quiz &amp; Test 안내문</b></span><span class="go">보기</span></a>
+    </div>
+    <p class="sec">알림장 · 투약의뢰</p>
+    <div class="rows">
+      <button type="button" class="rowlink" data-go="v-notes" style="border:0;background:none;font:inherit;text-align:left;width:100%;cursor:pointer"><span class="rt"><b>알림장</b><span>선생님이 보낸 소식</span></span><span class="go">열기</span></button>
+      <button type="button" class="rowlink" data-go="v-med" style="border:0;border-top:1px solid var(--line);background:none;font:inherit;text-align:left;width:100%;cursor:pointer"><span class="rt"><b>투약의뢰서</b><span>약을 보낼 때 작성</span></span><span class="go">열기</span></button>
+    </div>
+  </div>
+</div>
+<script src="player/player.js"></script>
+<script>
+/* ===== 설정: 실제 시험 때는 API_URL 에 Apps Script 웹 앱 주소(…/exec)를 넣는다. 비워 두면 저장된 12월 자료로 미리보기만 한다. ===== */
+const CONFIG = { API_URL: "", CLASS_NAME: "i6-2B Berkeley", MONTH: 12, DEMO_TODAY: "", PUBLIC_DEMO: false };
+const DEMO = __DATA__;
+const MEAL = __MEALDATA__;
+const LINKS_DEMO = __LINKS__;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LIVE = !!CONFIG.API_URL;
+const QUIZ_RE = /(Quiz|Spell(ing)? Check|Assessment|\bTest)\s*$/i;
+const TIME_RE = /\(?(\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})\)?/;
+let days = [], weekTabs = [], selWeek = null, selIso = null, note = "", loadedAt = "", mainMonth = 0;
+
+/* 시연용: 미리보기판에서는 정해 둔 날짜(또는 주소의 ?day=YYYY-MM-DD)를 오늘로 본다. 실제판에는 적용되지 않는다. */
+const FIXED_TODAY = (() => { if (CONFIG.API_URL) return ""; let q = ""; try { q = new URLSearchParams(location.search).get("day") || ""; } catch (e) {} return /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : CONFIG.DEMO_TODAY; })();
+/* Words to Know 듣기 페이지에서 학년·주차별 첫 쪽. 과제에 "Wonders Words to Know (Week n ...)"가 있으면 그 주의 첫 쪽을 연다. */
+const WTK_START = { "1.6": { 1: "h16-answer-brought", 2: "h16-brother-father", 3: "h16-children-month", 4: "h16-before-heard", 5: "h16-favorite-few" } };
+function wtkLink(d) {
+  const line = (d.hw.items.concat(d.hw.plain || [])).map(String).find(x => /Wonders\s+Words\s+to\s+Know/i.test(x));
+  if (!line) return null;
+  const wk = (/Week\s*(\d)/i.exec(line) || [])[1];
+  let grade = "";
+  days.filter(x => x.week === d.week).concat(days).some(x => x.periods.some(p => { const m = /Wonders\s+(\d\.\d)/.exec(p.lines.join(" ")); if (m) grade = m[1]; return !!m; }));
+  const id = wk && WTK_START[grade] && WTK_START[grade][wk];
+  return { href: "./?from=portal" + (id ? "#" + id : "#toc"), label: (grade ? "Grade " + grade : "") + (wk ? " · Week " + wk : "") };
+}
+function todayIso() {
+  if (FIXED_TODAY) return FIXED_TODAY;
+  try { return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" }); }
+  catch (e) { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+}
+function parseHw(text) {
+  const s = String(text || "").replace(/\s*\n\s*/g, " ").trim();
+  if (!s) return { items: [], plain: "" };
+  if (!/^\d+\.\s/.test(s)) return { items: [], plain: s };
+  return { items: s.split(/\s+(?=\d+\.\s)/).map(x => x.replace(/^\d+\.\s*/, "").trim()).filter(Boolean), plain: "" };
+}
+function buildDays(data) {
+  const out = [];
+  (data.weeks || []).forEach(w => {
+    for (let i = 0; i < 5; i++) {
+      const m = String((w.dates || [])[i] || "").match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\(?\s*([월화수목금토일])?/);
+      if (!m) continue;
+      const mo = +m[1], dd = +m[2], yr = mo >= 3 ? data.baseYear : data.baseYear + 1;
+      const periods = [];
+      (w.periods || []).forEach((p, n) => {
+        const subj = String((p[0] || [])[i] || "").trim();
+        const lines = String((p[1] || [])[i] || "").split("\n").map(x => x.trim()).filter(Boolean);
+        if (!subj && !lines.length) return;
+        const tm = lines.join(" ").match(TIME_RE);
+        periods.push({ n: n + 1, subj, lines, time: tm ? tm[1].replace(/\s/g, "") : "" });
+      });
+      out.push({
+        iso: yr + "-" + String(mo).padStart(2, "0") + "-" + String(dd).padStart(2, "0"),
+        mo, dd, dow: m[3] || "월화수목금"[i], week: (w.month || data.month) * 100 + w.week, wLabel: (w.month && w.month !== data.month ? w.month + "월 " : "") + w.week + "주",
+        dress: String((w.dress || [])[i] || "").trim(), hw: parseHw((w.hw || [])[i]), periods,
+        quizzes: periods.flatMap(p => p.lines.filter(l => QUIZ_RE.test(l)))
+      });
+    }
+    if (w.note && !note) note = String(w.note);
+  });
+  return out.sort((a, b) => a.iso < b.iso ? -1 : 1);
+}
+/* 과제는 그날 수업을 마친 뒤 하는 것이므로, 오늘이거나 가장 최근에 등원한 날을 기본으로 연다. */
+function latestDay() { const t = todayIso(), past = days.filter(d => d.iso <= t && d.periods.length); return past.length ? past[past.length - 1] : days[0]; }
+/* 앨범과 자료 폴더 주소는 화면 파일에 적어 두지 않고, 로그인에 성공했을 때 받아서 연결한다. */
+document.addEventListener("click", e => { const a = e.target.closest("a[data-k]"); if (!a || a.hasAttribute("href")) return; e.preventDefault(); let n = document.getElementById("nolink"); if (!n) { n = document.createElement("div"); n.id = "nolink"; n.className = "toast"; n.setAttribute("role", "status"); document.body.appendChild(n); } n.textContent = CONFIG.PUBLIC_DEMO ? "시연용 화면에서는 반 앨범과 자료 폴더가 열리지 않습니다." : "아직 연결되지 않은 자료입니다."; n.hidden = false; clearTimeout(n._t); n._t = setTimeout(() => { n.hidden = true; }, 2600); });
+function applyLinks(map) { document.querySelectorAll("a[data-k]").forEach(a => { const u = map[a.dataset.k]; if (u) { a.href = u; a.style.opacity = ""; } else { a.removeAttribute("href"); a.style.opacity = ".45"; } }); }
+function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); }
+function start(data) {
+  applyLinks(LIVE ? (data.links || {}) : LINKS_DEMO);
+  note = ""; mainMonth = data.month; days = buildDays(data); loadedAt = data.loadedAt || "";
+  if (!days.length) { $("login-msg").textContent = "이번 달 레슨플랜을 찾지 못했어요. 원에 문의해 주세요."; return; }
+  weekTabs = []; days.forEach(d => { if (!weekTabs.some(w => w.key === d.week)) weekTabs.push({ key: d.week, label: d.wLabel }); });
+  const pick = latestDay();
+  selWeek = pick.week; selIso = pick.iso;
+  $("class-name").textContent = data.className;
+  const ag = /^i([567])-(\d)/.exec(data.className || ""), pill = $("age-pill");
+  pill.hidden = !ag;
+  if (ag) { pill.textContent = ag[1] + "세 " + ag[2] + "년차"; pill.style.background = { 5: "#8580C3", 6: "#5257AB", 7: "#273D93" }[ag[1]]; pill.style.color = ag[1] === "5" ? "#231F20" : "#fff"; }
+  $("month-name").textContent = data.month + "월 레슨플랜";
+  $("mode").textContent = LIVE ? "구글 시트에서 방금 불러온 내용" : (FIXED_TODAY ? "시연용 화면 · " + Number(FIXED_TODAY.slice(5, 7)) + "월 " + Number(FIXED_TODAY.slice(8)) + "일 기준" : "미리보기: 저장해 둔 레슨플랜 자료");
+  $("mode").classList.toggle("live", LIVE);
+  render(); renderHome(); goto("v-menu"); show("s-home");
+}
+function render() {
+  const t = todayIso(), wk = days.filter(d => d.week === selWeek), d = days.find(x => x.iso === selIso) || wk[0];
+  $("weeks").innerHTML = weekTabs.map(w => `<button type="button" data-w="${w.key}" aria-pressed="${w.key === selWeek}">${w.label}</button>`).join("");
+  $("days").innerHTML = wk.map(x => `<button type="button" data-iso="${x.iso}" class="${x.iso === t ? "today" : ""}" aria-pressed="${x.iso === d.iso}"><span class="dow">${x.dow}</span><span class="dt">${x.mo}/${x.dd}</span></button>`).join("");
+  const next = days.find(x => x.iso > t && x.periods.length);
+  $("next").hidden = !next;
+  if (next) $("next").innerHTML = `<span>다음 등원일 <b>${next.mo}월 ${next.dd}일 (${next.dow})</b></span>${next.dress ? `<span class="chip">복장 · ${esc(next.dress)}</span>` : ""}`;
+  $("when").textContent = (d.iso === t ? "오늘 · " : "") + d.mo + "월 " + d.dd + "일 (" + d.dow + ")";
+  let h = `<div class="card-top"><h3>${d.mo}/${d.dd} (${d.dow}) 수업 후 과제</h3></div>`;
+  if (d.hw.items.length) h += `<ol class="hw">${d.hw.items.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
+  else if (d.hw.plain) h += `<p class="plain">${esc(d.hw.plain)}</p>`;
+  else h += `<p class="hint" style="text-align:left">등록된 과제가 없습니다.</p>`;
+  const wl = wtkLink(d);
+  if (wl) h += `<a class="hw-go" href="${wl.href}"><span><b>Wonders Words to Know</b><small>${esc(wl.label ? wl.label + " 단어 듣고 따라 말하기" : "단어 듣고 따라 말하기")}</small></span><span class="go">열기</span></a>`;
+  $("hw-card").innerHTML = h;
+  const qs = wk.filter(x => x.quizzes.length);
+  $("quiz").hidden = !qs.length;
+  $("quiz").innerHTML = qs.length ? `<b>${esc(wk[0].wLabel)} 퀴즈와 테스트</b>` + qs.map(x => `<div>${x.dow}요일 (${x.mo}/${x.dd}) · ${esc(x.quizzes.join(", "))}</div>`).join("") : "";
+  $("sec-title").hidden = !d.periods.length;
+  $("sec-title").innerHTML = `${d.mo}/${d.dd} (${d.dow}) 수업 내용` + (d.dress ? ` <span class="tag">복장 · ${esc(d.dress)}</span>` : "");
+  $("periods").innerHTML = d.periods.length
+    ? d.periods.map(p => `<div class="period"><div class="n">${p.n}</div><div class="t"><div class="subj">${esc(p.subj || "")}${p.time ? `<span class="tag">${esc(p.time)}</span>` : ""}</div>${p.lines.map(l => `<div class="line${QUIZ_RE.test(l) ? " q" : ""}">${esc(l)}</div>`).join("")}</div></div>`).join("")
+    : `<div class="period"><div class="t"><div class="subj">수업이 없는 날입니다</div></div></div>`;
+  $("note").hidden = !note; $("note").textContent = note.replace(/^\*\s*/gm, "• ");
+  $("foot").textContent = LIVE && loadedAt ? "불러온 시각 " + new Date(loadedAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }) : "";
+}
+$("weeks").onclick = e => { const b = e.target.closest("button"); if (!b) return; selWeek = +b.dataset.w; const wk = days.filter(d => d.week === selWeek), def = latestDay(); selIso = (wk.find(d => d.iso === def.iso) || wk[0]).iso; render(); };
+$("days").onclick = e => { const b = e.target.closest("button"); if (!b) return; selIso = b.dataset.iso; render(); };
+$("logout").onclick = () => { try { sessionStorage.removeItem(SK + "ig-code"); sessionStorage.removeItem(SK + "ig-view"); } catch (e) {} $("code").value = ""; userCode = ""; medSent = []; $("login-msg").textContent = ""; show("s-login"); };
+/* ----- 식단 ----- */
+let mealIso = null;
+/* 오늘 식단이 있으면 오늘, 없으면 가장 최근에 급식한 날(사진이 올라온 날)을 먼저 보여준다. */
+function mealDefault() { const t = todayIso(), open = MEAL.days.filter(d => !d.closed), past = open.filter(d => d.iso <= t); return (past.length ? past[past.length - 1] : open[0]).iso; }
+function mealPhoto(label, photo, isPast) {
+  return `<figure class="mph">${photo ? `<button type="button" data-zoom="${photo}" aria-label="${label} 사진 크게 보기"><img src="${photo}" alt="${label} 사진"></button>` : `<div class="none">${isPast ? "사진 없음" : "급식 후<br>사진 등록"}</div>`}<figcaption>${label}</figcaption></figure>`;
+}
+function mealRow(label, kcal, list) {
+  return `<div class="mrow"><div class="ml"><b>${label}</b><span>${kcal ? esc(kcal) + "kcal" : ""}</span></div><div class="mi">${mealItems(list)}</div></div>`;
+}
+function mealItems(list) { return list.map(x => { const r = itemRisk(x); return `<div>${esc(x.n)}${x.a.length ? `<span class="al">${esc(x.a.join(" · "))}</span>` : ""}${r ? `<span class="warn">${esc(KID.name)} ${r.check ? "확인 필요" : "주의"}</span>` : ""}</div>`; }).join(""); }
+function renderMeal() {
+  if (!mealIso) mealIso = mealDefault();
+  const t = todayIso(), d = MEAL.days.find(x => x.iso === mealIso);
+  const ph = d.photos || {}, isPast = d.iso < t;
+  $("meal-when").textContent = (d.iso === t ? "오늘 · " : "") + (d.mo || MEAL.month) + "월 " + d.dd + "일 (" + d.dow + ")" + (d.special ? " · " + d.special : "") + (d.sample ? " · 사진 예시" : "");
+  $("meal-day").innerHTML = `<div class="mphs">${mealPhoto("오전간식", ph.am, isPast)}${mealPhoto("점심", ph.lunch, isPast)}${mealPhoto("오후간식", ph.pm, isPast)}</div><div class="mlist">${mealRow("오전간식", "", d.am)}${mealRow("점심", d.lunchKcal, d.lunch)}${mealRow("오후간식", d.pmKcal, d.pm)}</div>`;
+  $("meal-past").innerHTML = MEAL.days.filter(x => x.mo && x.mo !== MEAL.month).map(x => `<button type="button" class="past" data-iso="${x.iso}" aria-pressed="${x.iso === mealIso}">${x.mo}월 ${x.dd}일 (${x.dow})${x.sample ? " 사진 예시" : ""}</button>`).join("");
+  let h = "월화수목금".split("").map(x => `<div class="h">${x}</div>`).join("");
+  const first = new Date(MEAL.year, MEAL.month - 1, 1), last = new Date(MEAL.year, MEAL.month, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  for (let i = 0; i < Math.min(lead, 5); i++) h += `<div class="e"></div>`;
+  for (let dd = 1; dd <= last; dd++) {
+    const wd = (new Date(MEAL.year, MEAL.month - 1, dd).getDay() + 6) % 7;
+    if (wd > 4) continue;
+    const x = MEAL.days.find(m => m.dd === dd && (!m.mo || m.mo === MEAL.month));
+    if (!x || x.closed) h += `<button type="button" disabled>${dd}<small>${x ? "휴일" : ""}</small></button>`;
+    else h += `<button type="button" data-iso="${x.iso}" class="${x.special ? "sp" : ""}" aria-pressed="${x.iso === mealIso}">${dd}${x.special ? "<small>특식</small>" : ""}</button>`;
+  }
+  $("meal-cal").innerHTML = h;
+  $("meal-month-title").textContent = MEAL.month + "월 월간 식단표";
+  const names = l => (l || []).map(x => esc(x.n)).join(" · ");
+  const wks = [];
+  MEAL.days.filter(x => !x.mo || x.mo === MEAL.month).forEach(x => {
+    const dt = new Date(x.iso + "T00:00:00"), mon = new Date(dt); mon.setDate(dt.getDate() - ((dt.getDay() + 6) % 7));
+    const k = mon.getTime(); let w = wks.find(y => y.k === k); if (!w) wks.push(w = { k, days: [] }); w.days.push(x);
+  });
+  $("meal-month").innerHTML = wks.map((w, i) => `<section class="mweek"><h4><b>${i + 1}주</b><span>${MEAL.month}/${w.days[0].dd} – ${MEAL.month}/${w.days[w.days.length - 1].dd}</span></h4>` + w.days.map(x => x.closed
+    ? `<div class="mday off"><span class="md"><b>${x.dd}</b><i>${x.dow}</i></span><span class="mt"><em>휴일</em></span></div>`
+    : `<button type="button" class="mday${x.iso === t ? " now" : ""}${x.special ? " sp" : ""}" data-iso="${x.iso}" aria-pressed="${x.iso === mealIso}"><span class="md"><b>${x.dd}</b><i>${x.dow}</i></span><span class="mt">${x.special ? `<span class="spb">${esc(x.special)}</span>` : ""}<strong>${names(x.lunch.slice(0, 3))}</strong><span>${names(x.lunch.slice(3))}</span><small><u>오전</u>${names(x.am)}<u>오후</u>${names(x.pm)}</small></span></button>`).join("") + `</section>`).join("");
+}
+$("meal-month").onclick = e => { const b = e.target.closest("button[data-iso]"); if (!b) return; mealIso = b.dataset.iso; renderMeal(); window.scrollTo(0, 0); };
+$("meal-past").onclick = e => { const b = e.target.closest("button[data-iso]"); if (!b) return; mealIso = b.dataset.iso; renderMeal(); window.scrollTo(0, 0); };
+$("meal-day").onclick = e => { const b = e.target.closest("[data-zoom]"); if (!b) return; const z = document.createElement("button"); z.type = "button"; z.className = "zoom"; z.innerHTML = `<span>닫기</span><img src="${b.dataset.zoom}" alt="급식 사진 크게 보기">`; z.onclick = () => z.remove(); document.body.appendChild(z); z.focus(); };
+$("meal-cal").onclick = e => { const b = e.target.closest("button[data-iso]"); if (!b) return; mealIso = b.dataset.iso; renderMeal(); window.scrollTo(0, 0); };
+/* ----- 화면 이동: 로그인 직후에는 과제 · 진도만 보이고, 나머지는 "전체 메뉴"에서 고른다 ----- */
+const TITLES = { "v-apply": "입학원서 · 아이 정보", "v-cal": "학사일정", "v-staff": "교직원", "v-plan": "과제 · 진도", "v-menu": "전체 메뉴", "v-notes": "알림장", "v-med": "투약의뢰서", "v-meal": "식단", "v-learn": "학습", "v-online": "온라인 과제", "v-class": "우리 반" };
+let userCode = "";
+const SK = CONFIG.PUBLIC_DEMO ? "demo-" : "";
+function keep(k, v) { try { if (v == null) return sessionStorage.getItem(SK + k); sessionStorage.setItem(SK + k, v); } catch (e) { return null; } }
+function goto(v) {
+  keep("ig-view", v);
+  if (v === "v-cal") renderCal();
+  if (v === "v-apply") renderApply();
+  if (v === "v-online") renderOnline();
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === v));
+  $("view-title").textContent = TITLES[v] || "";
+  $("menu-btn").hidden = v === "v-menu" || v === "v-staff";
+  if (v === "v-staff") renderStaff();
+  if (v === "v-meal") renderMeal();
+  if (v === "v-notes") loadNotes();
+  if (v === "v-med") initMed();
+  window.scrollTo(0, 0);
+}
+$("menu-btn").onclick = () => goto("v-menu");
+const SCHED = [{"term": "2026 2학기", "months": [{"y": 2026, "m": 9, "items": [["9/8", "9월 생일파티", "e"], ["9/22", "추석 이벤트", "e"], ["9/24 – 9/25", "추석 휴강", "h"]]}, {"y": 2026, "m": 10, "items": [["10/5 · 10/9", "개천절 대체휴일 · 한글날 휴강", "h"], ["10/13", "10월 생일파티", "e"], ["10/20", "i-Olympic (체육대회)", "e"], ["10/27", "할로윈 이벤트", "e"]]}, {"y": 2026, "m": 11, "items": [["11/10", "11월 생일파티", "e"], ["11/24", "Speech Contest", "e"], ["", "학부모 개별 간담회", "e"]]}, {"y": 2026, "m": 12, "items": [["12/1", "12월 생일파티", "e"], ["12/1", "예비5세 프렙반 개강", "g"], ["12/2", "예비6세 프렙반 개강", "g"], ["", "연령/연차별 간담회", "e"], ["12/8 · 12/15", "수료 · 졸업앨범 촬영", "g"], ["12/22", "산타 이벤트", "e"], ["12/25", "성탄절 휴강", "h"]]}, {"y": 2027, "m": 1, "items": [["1/1", "신정 휴강", "h"], ["1/5", "1월 생일파티", "e"], ["1/26", "체험학습", "e"], ["1/28", "신입생 오리엔테이션", "g"]]}, {"y": 2027, "m": 2, "items": [["2/2", "2월 생일파티", "e"], ["2/8 – 2/12", "설 연휴 · 겨울방학 휴강", "h"], ["2/23", "마켓데이", "e"], ["2/24 – 2/25", "졸업발표회 · 수료식", "g"], ["2/26", "봄방학 (신학기 준비)", "h"]]}]}, {"term": "2027 1학기", "months": [{"y": 2027, "m": 3, "items": [["3/1", "삼일절 휴강", "h"], ["3/2", "입학식", "g"], ["3/9", "3월 생일파티", "e"], ["3/16", "소방연습", "e"]]}, {"y": 2027, "m": 4, "items": [["4월 첫째 주", "식목일 행사", "e"], ["4/13", "4월 생일파티", "e"], ["4/27", "어린이날 이벤트 & 피크닉", "e"]]}, {"y": 2027, "m": 5, "items": [["5/5 · 5/13", "어린이날 · 석가탄신일 휴강", "h"], ["5/11", "5월 생일파티", "e"], ["5/25", "체험학습", "e"], ["", "학부모 개별 간담회", "e"]]}, {"y": 2027, "m": 6, "items": [["6/8", "6월 생일파티", "e"], ["6/22", "체험학습", "e"]]}, {"y": 2027, "m": 7, "items": [["7/6", "7월 생일파티", "e"], ["7/21", "체험학습", "e"], ["7/26 – 7/30", "여름방학 휴강", "h"]]}, {"y": 2027, "m": 8, "items": [["8/10", "8월 생일파티", "e"], ["8/16", "광복절 대체휴일 휴강", "h"], ["8/31", "마켓데이", "e"]]}]}];
+function renderCal() {
+  const t = todayIso(), ty = Number(t.slice(0, 4)), tm = Number(t.slice(5, 7));
+  $("cal-body").innerHTML = SCHED.map(s => `<p class="sec">${esc(s.term)} 학사일정</p>` + s.months.map(mo => {
+    const now = mo.y === ty && mo.m === tm;
+    return `<section class="smonth${now ? " now" : ""}"${now ? ' id="cal-now"' : ""}><h4><b>${mo.m}월</b><span>${mo.y}</span>${now ? "<em>이번 달</em>" : ""}</h4>` + mo.items.map(it => `<div class="sitem ${it[2]}"><span class="sd">${esc(it[0]) || "기간 중"}</span><span class="stx">${esc(it[1])}</span></div>`).join("") + `</section>`;
+  }).join("")).join("");
+}
+$("cal-open").onclick = e => { e.preventDefault(); renderCal(); goto("v-cal"); const n = document.getElementById("cal-now"); if (n) n.scrollIntoView({ block: "start" }); };
+$("tiles").onclick = e => { const b = e.target.closest(".tile"); if (b) goto(b.dataset.v); };
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) goto(b.dataset.go); });
+async function api(payload) {
+  const res = await fetch(CONFIG.API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ className: CONFIG.CLASS_NAME, code: userCode }, payload)), redirect: "follow" });
+  return res.json();
+}
+
+/* ----- 온라인 과제: 아뜰리에에서 '공개'한 자료를 학원 서버에서 받아 학생 화면(player)으로 보여 주고, 답을 서버에 냄 -----
+   서버 규칙: 정해진 portal_* 함수만 부름. 코드에 넣는 값은 서버 주소와 공개 열쇠 두 가지뿐. */
+const SB = { url: "https://sogonfelsmcfoshclenp.supabase.co", key: "sb_publishable_jsqoNyjGiIM2vhzPu7JLdQ_QvfXbMZB" };
+const ON = { token: null, me: null, units: null, done: {}, player: null, askPw: false };
+function lget(k) { try { return localStorage.getItem(SK + k); } catch (e) { return null; } }
+function lset(k, v) { try { if (v == null) localStorage.removeItem(SK + k); else localStorage.setItem(SK + k, v); } catch (e) {} }
+const MOCK_UNIT = { unit_code: "ig-sample-1", category: "온라인 숙제", brand: "아이가르텐", level: "i6-2", title: "Sample · My Morning", sort: 1, updated_at: "2026-12-05",
+  content: { v: 1, subtitle: "예시 자료", note: "시연용 예시입니다. 실제 과제는 선생님이 공개한 자료가 나옵니다.", steps: [
+    { item: "step1", kind: "숙제", title: "단어 카드", guide: "단어 3개를 듣고 뜻을 확인해요", questions: [ { type: "wordcards", prompt: "Words", guide: "듣고 카드를 눌러 뜻을 확인해요.", cards: [ { word: "wake up", meaning: "일어나다", example: "I wake up at seven." }, { word: "brush", meaning: "닦다", example: "I brush my teeth." }, { word: "breakfast", meaning: "아침 식사", example: "I eat breakfast with my mom." } ] } ] },
+    { item: "step2", kind: "숙제", title: "읽고 고르기", guide: "짧은 글을 읽고 답해요", questions: [ { type: "passage", title: "My Morning", text: "I wake up at seven.\nI brush my teeth.\nI eat breakfast with my mom.\nThen I go to school." }, { type: "choice", prompt: "What do I do first?", guide: "글에서 가장 먼저 한 일을 고르세요.", options: ["I eat breakfast.", "I wake up.", "I go to school."], answer: 1, explain: "첫 문장이 I wake up at seven. 이에요." }, { type: "order", prompt: "Put the story in order.", items: ["I wake up at seven.", "I brush my teeth.", "I eat breakfast with my mom.", "Then I go to school."] } ] },
+    { item: "step3", kind: "숙제", title: "문장 만들기", guide: "블록을 순서대로 눌러요", questions: [ { type: "build", prompt: "Make a sentence.", guide: "누가 → 한다 → 무엇을", blocks: ["I", "brush", "my teeth."], extra: ["my hat."] } ] }
+  ] } };
+const MOCK = { subs: [] };
+function mockRpc(name, a) {
+  if (name === "portal_login") return { ok: true, token: "mock", student: { name: a.p_name || "김아가" } };
+  if (name === "portal_me") return { ok: true, student: { name: (ON.me && ON.me.name) || "김아가" } };
+  if (name === "portal_list_units") { const u = Object.assign({}, MOCK_UNIT); delete u.content; return { ok: true, units: [u] }; }
+  if (name === "portal_get_unit") return a.p_unit === MOCK_UNIT.unit_code ? Object.assign({ ok: true }, MOCK_UNIT) : { ok: false, error: "not_found" };
+  if (name === "portal_my_submissions") return { ok: true, items: MOCK.subs.filter(x => !a.p_unit || x.unit_code === a.p_unit) };
+  if (name === "portal_submit") { MOCK.subs.unshift(Object.assign({ submitted_at: new Date().toISOString() }, a.p)); return { ok: true, id: MOCK.subs.length }; }
+  return { ok: true };
+}
+async function rpc(name, args) {
+  if (!LIVE) return mockRpc(name, args || {});
+  const res = await fetch(SB.url + "/rest/v1/rpc/" + name, { method: "POST", headers: { apikey: SB.key, Authorization: "Bearer " + SB.key, "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+  let d = null; try { d = await res.json(); } catch (e) {}
+  if (!d || typeof d !== "object" || !("ok" in d)) return { ok: false, error: "server" };
+  if (d.error === "login" && name !== "portal_login") onForget();
+  return d;
+}
+function toast(t) { let n = document.getElementById("nolink"); if (!n) { n = document.createElement("div"); n.id = "nolink"; n.className = "toast"; n.setAttribute("role", "status"); document.body.appendChild(n); } n.textContent = t; n.hidden = false; clearTimeout(n._t); n._t = setTimeout(() => { n.hidden = true; }, 2600); }
+function onForget() { ON.token = null; ON.me = null; ON.units = null; lset("ig-ptoken", null); lset("ig-pme", null); }
+function onBox() { return $("on-body"); }
+function onKill() { if (ON.player) { try { ON.player.destroy(); } catch (e) {} ON.player = null; } }
+async function onFlush() {
+  let q = []; try { q = JSON.parse(lget("ig-ppend") || "[]"); } catch (e) {}
+  if (!q.length || !ON.token) return;
+  const left = [];
+  for (const p of q) { try { const r = await rpc("portal_submit", { p_token: ON.token, p }); if (!r.ok && r.error !== "bad_input") left.push(p); } catch (e) { left.push(p); } }
+  lset("ig-ppend", left.length ? JSON.stringify(left) : null);
+}
+async function renderOnline() {
+  onKill();
+  if (!window.AtelierPlayer) { onBox().innerHTML = '<div class="info">학습 화면을 불러오지 못했습니다. 새로고침해 주세요.</div>'; return; }
+  if (!ON.token) { ON.token = lget("ig-ptoken"); try { ON.me = JSON.parse(lget("ig-pme") || "null"); } catch (e) {} }
+  if (!ON.token) return onLoginForm("");
+  onBox().innerHTML = '<p class="foot" style="text-align:left">불러오는 중입니다…</p>';
+  try {
+    await onFlush();
+    const [l, m] = await Promise.all([rpc("portal_list_units", { p_token: ON.token }), rpc("portal_my_submissions", { p_token: ON.token, p_unit: null })]);
+    if (!ON.token) return onLoginForm("다시 로그인해 주세요.");
+    if (!l.ok) throw new Error(l.error);
+    ON.units = l.units || []; ON.done = {};
+    ((m && m.items) || []).forEach(it => { (ON.done[it.unit_code] = ON.done[it.unit_code] || {})[it.item] = 1; });
+    onList();
+  } catch (e) { onBox().innerHTML = '<div class="info">연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.</div><button type="button" class="ghost" id="on-retry">다시 시도</button>'; $("on-retry").onclick = renderOnline; }
+}
+function onLoginForm(note) {
+  onBox().innerHTML = `<form class="form" id="on-form" autocomplete="on">
+    <div class="info"><b>학생 로그인</b>원에 등록된 보호자 핸드폰 번호와 아이 이름, 비밀번호로 들어갑니다.</div>
+    <div class="field"><label for="on-phone">보호자 핸드폰 번호</label><input id="on-phone" inputmode="numeric" autocomplete="username" placeholder="010-0000-0000" required></div>
+    <div class="field"><label for="on-name">아이 이름</label><input id="on-name" type="text" autocomplete="off" required></div>
+    <div class="field"><label for="on-pw">비밀번호</label><input id="on-pw" type="password" autocomplete="current-password" required></div>
+    <button class="primary" type="submit" id="on-btn">들어가기</button>
+    <div class="msg" id="on-msg" aria-live="polite">${esc(note || "")}</div></form>`;
+  $("on-form").onsubmit = async e => {
+    e.preventDefault(); const msg = $("on-msg"), btn = $("on-btn"); btn.disabled = true; msg.textContent = "확인하는 중입니다…";
+    try {
+      const r = await rpc("portal_login", { p_phone: $("on-phone").value.trim(), p_name: $("on-name").value.trim(), p_password: $("on-pw").value });
+      if (r.ok && r.token) {
+        ON.token = r.token; ON.me = r.student || {}; lset("ig-ptoken", r.token); lset("ig-pme", JSON.stringify(ON.me));
+        ON.askPw = !!(r.must_change_password || (r.student && r.student.must_change_password));
+        return renderOnline();
+      }
+      msg.textContent = r.error === "locked" ? `여러 번 틀려서 잠시 잠겼습니다. ${Math.max(1, Math.ceil((r.retry_after_sec || 60) / 60))}분 뒤에 다시 해 주세요. 급하시면 원으로 연락해 주세요.` : r.error === "too_many" ? "잠시 뒤에 다시 시도해 주세요." : r.error === "wrong" ? "번호, 이름, 비밀번호를 다시 확인해 주세요." : "연결하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.";
+    } catch (err) { msg.textContent = "연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요."; }
+    btn.disabled = false;
+  };
+}
+function onList() {
+  const name = (ON.me && ON.me.name) || "";
+  let h = `<div class="on-top"><b>${esc(name)}</b><span><button type="button" id="on-pwbtn">비밀번호 바꾸기</button> · <button type="button" id="on-out">로그아웃</button></span></div>`;
+  if (ON.askPw) h += `<div class="okbox"><b>비밀번호를 바꿔 주세요.</b><br>처음 받은 비밀번호를 우리 가족만 아는 비밀번호로 바꾸시길 권합니다.<div class="acts2"><button type="button" class="primary" id="on-pwnow">지금 바꾸기</button><button type="button" class="ghost" id="on-pwlater">나중에</button></div></div>`;
+  if (!ON.units.length) h += '<div class="info">지금 공개된 온라인 과제가 없습니다. 선생님이 과제를 올리면 이 자리에 나타납니다.</div>';
+  let cat = null;
+  ON.units.forEach((u, i) => {
+    if (u.category !== cat) { if (cat !== null) h += "</div>"; cat = u.category; h += `<p class="sec">${esc(cat || "기타")}</p><div class="rows">`; }
+    const n = Object.keys(ON.done[u.unit_code] || {}).length;
+    h += `<button type="button" class="rowlink" data-u="${i}"><span class="rt"><b>${esc(u.title || u.unit_code)}</b><span>${esc(u.level || "")}</span></span>${n ? `<span class="on-done">제출 ${n}단계</span>` : '<span class="go">시작</span>'}</button>`;
+  });
+  if (cat !== null) h += "</div>";
+  onBox().innerHTML = h;
+  $("on-out").onclick = async () => { const t = ON.token; onForget(); try { await rpc("portal_logout", { p_token: t }); } catch (e) {} onLoginForm(""); };
+  $("on-pwbtn").onclick = () => onPwForm();
+  if (ON.askPw) { $("on-pwnow").onclick = () => onPwForm(); $("on-pwlater").onclick = () => { ON.askPw = false; onList(); }; }
+  onBox().querySelectorAll("[data-u]").forEach(b => b.onclick = () => onOpen(ON.units[+b.dataset.u]));
+}
+function onPwForm() {
+  onBox().innerHTML = `<div class="on-top"><button type="button" id="on-back">‹ 목록</button></div><form class="form" id="on-pwf">
+    <div class="field"><label for="on-old">지금 비밀번호</label><input id="on-old" type="password" autocomplete="current-password" required></div>
+    <div class="field"><label for="on-new">새 비밀번호 (8글자 이상)</label><input id="on-new" type="password" autocomplete="new-password" minlength="8" maxlength="64" required></div>
+    <div class="field"><label for="on-new2">새 비밀번호 한 번 더</label><input id="on-new2" type="password" autocomplete="new-password" minlength="8" maxlength="64" required></div>
+    <button class="primary" type="submit" id="on-pwgo">비밀번호 바꾸기</button><div class="msg" id="on-pwmsg" aria-live="polite"></div></form>`;
+  $("on-back").onclick = onList;
+  $("on-pwf").onsubmit = async e => {
+    e.preventDefault(); const msg = $("on-pwmsg");
+    if ($("on-new").value !== $("on-new2").value) { msg.textContent = "새 비밀번호 두 칸이 서로 다릅니다."; return; }
+    $("on-pwgo").disabled = true;
+    try {
+      const r = await rpc("portal_change_password", { p_token: ON.token, p_old: $("on-old").value, p_new: $("on-new").value });
+      if (r.ok) { ON.askPw = false; onList(); toast("비밀번호를 바꿨습니다."); return; }
+      if (r.error === "login") return onLoginForm("다시 로그인해 주세요.");
+      msg.textContent = r.error === "wrong_old" ? "지금 비밀번호가 맞지 않습니다." : r.error === "too_short" ? "새 비밀번호는 8글자 이상으로 정해 주세요." : r.error === "same_as_first" ? "처음 받은 비밀번호와 다른 비밀번호로 정해 주세요." : r.error === "locked" ? "여러 번 틀려서 잠시 잠겼습니다. 잠시 뒤에 다시 해 주세요." : "바꾸지 못했습니다. 잠시 뒤에 다시 시도해 주세요.";
+    } catch (err) { msg.textContent = "연결하지 못했습니다. 인터넷 연결을 확인해 주세요."; }
+    $("on-pwgo").disabled = false;
+  };
+}
+async function onOpen(u) {
+  onBox().innerHTML = '<p class="foot" style="text-align:left">불러오는 중입니다…</p>';
+  try {
+    const [r, mine] = await Promise.all([rpc("portal_get_unit", { p_token: ON.token, p_unit: u.unit_code }), rpc("portal_my_submissions", { p_token: ON.token, p_unit: u.unit_code })]);
+    if (!ON.token) return onLoginForm("다시 로그인해 주세요.");
+    if (!r.ok) { onList(); toast(r.error === "not_found" ? "이 과제는 지금 열 수 없습니다." : "불러오지 못했습니다."); return; }
+    const submitted = {}; ((mine && mine.items) || []).forEach(it => { if (!submitted[it.item]) submitted[it.item] = it; });
+    onBox().innerHTML = '<div class="on-top"><button type="button" id="on-back">‹ 목록</button></div><div id="on-player"></div>';
+    $("on-back").onclick = renderOnline;
+    ON.player = AtelierPlayer.create($("on-player"), {
+      unit: { unit_code: u.unit_code, title: r.title || u.title, level: r.level || u.level, brand: r.brand || u.brand, category: r.category || u.category, content: r.content },
+      device: matchMedia("(min-width: 900px)").matches ? "pc" : "phone", preview: false, studentName: (ON.me && ON.me.name) || "", submitted,
+      onSubmit: async p => {
+        try {
+          const res = await rpc("portal_submit", { p_token: ON.token, p });
+          if (res.ok) return { ok: true };
+          if (res.error === "login") { onKill(); onLoginForm("다시 로그인해 주세요."); }
+          return { ok: false };
+        } catch (err) {
+          let q = []; try { q = JSON.parse(lget("ig-ppend") || "[]"); } catch (e) {}
+          q.push(p); lset("ig-ppend", JSON.stringify(q.slice(-30)));
+          return { ok: false };
+        }
+      }
+    });
+  } catch (e) { onList(); toast("연결하지 못했습니다. 인터넷 연결을 확인해 주세요."); }
+}
+/* ----- 첫 화면: 전체 메뉴. 각 칸에 오늘 기준 요약을 한 줄씩 보여준다 ----- */
+function renderHome() {
+  const t = todayIso(), d = latestDay(), next = days.find(x => x.iso > t && x.periods.length);
+  $("home-next").hidden = !next;
+  if (next) $("home-next").innerHTML = `<span>다음 등원일 <b>${next.mo}월 ${next.dd}일 (${next.dow})</b></span>${next.dress ? `<span class="chip">복장 · ${esc(next.dress)}</span>` : ""}`;
+  $("tile-plan").textContent = d.mo + "/" + d.dd + " (" + d.dow + ") 과제 " + (d.hw.items.length ? d.hw.items.length + "개" : "보기");
+  const m = MEAL.days.find(x => x.iso === mealDefault());
+  if (m && m.lunch) $("tile-meal").textContent = (m.mo || MEAL.month) + "/" + m.dd + " " + m.lunch.slice(0, 2).map(x => x.n).join(", ") + " 외";
+}
+/* ----- 교직원 화면 (미리보기) ----- */
+function reqCard(f, canAct) {
+  const acts = !canAct || f.status === 2 ? "" : `<div class="acts">${f.status === 0 ? `<button type="button" class="ghost" data-id="${f.id}" data-to="1">약 받음</button>` : ""}<button type="button" data-id="${f.id}" data-to="2">투약 완료</button></div>`;
+  return `<div class="req"><div class="top"><b>${esc(f.child)} · ${esc(f.cls)}</b><span class="st s${f.status}">${STATUS[f.status]}</span></div><p>${esc(f.symptom)} · ${esc(f.kind)} ${esc(f.dose)} · ${esc(f.count)} · ${esc(f.store)} 보관</p><p><b style="color:var(--ink)">${esc(f.time)}</b>${f.memo ? " · " + esc(f.memo) : ""}</p>${acts}</div>`;
+}
+function renderStaff() {
+  document.querySelectorAll("#roles button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === staffRole));
+  const open = medAll.filter(f => f.status < 2).length, box = $("staff-body");
+  const alCard = SHOW_KID ? allergyCard() : "";
+  const stats = alCard + `<div class="stats"><div class="stat"><b>${medAll.length}</b><span>오늘 투약의뢰</span></div><div class="stat"><b>${open}</b><span>아직 남은 것</span></div><div class="stat"><b>${medAll.length - open}</b><span>투약 완료</span></div></div>`;
+  if (staffRole === "desk") {
+    box.innerHTML = stats + `<p class="sec">전체 반 투약의뢰 · 약을 받고 먹인 뒤 눌러 주세요</p>` + (medAll.map(f => reqCard(f, true)).join("") || `<p class="foot">오늘 들어온 의뢰가 없습니다.</p>`);
+  } else if (staffRole === "teacher") {
+    const mine = medAll.filter(f => f.cls === CONFIG.CLASS_NAME);
+    box.innerHTML = alCard + `<p class="sec">${esc(CONFIG.CLASS_NAME)} 투약의뢰 · 확인만 하셔도 됩니다 (처리는 Desk Staff)</p>` + (mine.map(f => reqCard(f, false)).join("") || `<p class="foot">우리 반 의뢰가 없습니다.</p>`) +
+      `<p class="sec">알림장 쓰기</p><form class="form" id="note-form"><div class="field"><label for="n-title">제목</label><input id="n-title" type="text" required></div><div class="field"><label for="n-body">내용</label><textarea id="n-body" required></textarea></div><button class="primary" type="submit">${esc(CONFIG.CLASS_NAME)} 학부모에게 보내기</button></form>` +
+      (staffNotes.length ? `<p class="sec">보낸 알림장</p>` + staffNotes.map(noteCard).join("") : "");
+  } else {
+    const by = {}; medAll.forEach(f => { by[f.cls] = by[f.cls] || [0, 0]; by[f.cls][0]++; if (f.status < 2) by[f.cls][1]++; });
+    box.innerHTML = stats + `<p class="sec">반별 현황</p><div class="rows">${Object.keys(by).sort().map(c => `<div class="rowlink"><span class="rt"><b>${esc(c)}</b><span>의뢰 ${by[c][0]}건 · 남은 것 ${by[c][1]}건</span></span><span class="st s${by[c][1] ? 0 : 2}">${by[c][1] ? "확인 필요" : "완료"}</span></div>`).join("") || `<div class="rowlink"><span class="rt"><span>오늘 의뢰가 없습니다.</span></span></div>`}</div>` +
+      `<p class="sec">알림 받는 사람 (알림톡 연결 후)</p><div class="info"><div><b>투약의뢰 접수</b> Desk Staff, 관리자</div><div><b>점심 이후에도 미완료</b> 관리자</div><div><b>교사</b> 수업 중에는 알림 없이 화면에서만 확인</div><div><b>투약 완료 · 새 알림장</b> 학부모</div></div>`;
+  }
+}
+$("roles").onclick = e => { const b = e.target.closest("button"); if (!b) return; staffRole = b.dataset.r; renderStaff(); };
+$("staff-body").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (!b) return; const f = medAll.find(x => String(x.id) === b.dataset.id); if (f) { f.status = +b.dataset.to; renderStaff(); renderMedSent(); } });
+$("staff-body").addEventListener("submit", e => { if (e.target.id !== "note-form") return; e.preventDefault(); staffNotes.unshift({ date: todayIso(), author: "담임 선생님", title: $("n-title").value.trim(), body: $("n-body").value.trim() }); renderStaff(); });
+$("staff-open").onclick = () => { if (!days.length) { note = ""; mainMonth = DEMO.month; days = buildDays(DEMO); weekTabs = []; days.forEach(d => { if (!weekTabs.some(w => w.key === d.week)) weekTabs.push({ key: d.week, label: d.wLabel }); }); const p = latestDay(); selWeek = p.week; selIso = p.iso; $("class-name").textContent = CONFIG.CLASS_NAME; $("month-name").textContent = "교직원 화면"; } goto("v-staff"); show("s-home"); };
+$("staff-exit").onclick = () => { if ($("month-name").textContent === "교직원 화면") { show("s-login"); } else goto("v-menu"); };
+
+/* ----- 시연: 입학원서 · 알레르기 알림 (가상의 원아, 전송 없음) ----- */
+const SHOW_KID = true; /* 시험판: 실제 로그인 화면에서도 가상의 원아로 입학원서·알레르기 알림을 보여 준다 */
+const ALLERGENS = ["난류", "우유", "메밀", "땅콩", "대두", "밀", "고등어", "게", "새우", "돼지고기", "복숭아", "토마토", "아황산염", "호두", "닭고기", "쇠고기", "오징어", "조개류", "잣"];
+const SURVEY = [
+  { t: "건강", q: ["현재 원아의 건강", "현재 걱정되는 건강 항목 및 내용", "과거 앓았던 질병과 당시 연령(치료방법)", "과거 사고 경험과 당시 연령(치료방법)", "아토피 유무", "기타 원에서 참고할 사항"] },
+  { t: "식습관", q: ["아침식사는 규칙적으로 하나요?", "규칙적이지 않은 이유는 무엇인가요?", "아침식사의 종류(한식/빵, 우유/시리얼 등)", "아침식사의 양", "아침식사 소요시간", "혼자서 밥을 먹을 수 있나요?", "음식에 대한 선호도", "가정에서 우유를 마십니까?", "우유를 마시지 않는 이유는?", "좋아하는 고기/생선/국/반찬 종류", "싫어하는 고기/생선/국/반찬 종류", "좋아하는 간식/과일 종류", "싫어하는 간식/과일 종류", "기관에서의 식습관 형성 시 당부사항", "원에서 고쳐주었으면 하는 식습관"] },
+  { t: "대소변 습관", q: ["하루 소변 횟수와 도움 필요 여부", "실수로 옷을 적시는 횟수", "대변은 규칙적으로 보나요?", "대변 보는 횟수", "대변 시 도움이 필요한가요?", "대소변 시 교사가 휴지로 닦아줄까요?", "대변 시 도움이 필요한 부분은?"] },
+  { t: "수면 습관", q: ["하루 평균 수면 시간", "낮잠 자는 여부", "낮잠 자는 시간", "원아가 원에서 낮잠을 자려고 할 때 당부하실 말씀"] },
+  { t: "생활 습관 및 취향", q: ["혼자 옷을 입고 벗을 수 있나요?", "혼자서 이를 닦을 수 있나요?", "최근 가장 좋아하는 관심사 또는 물건", "가장 싫어하거나 무서워하는 것", "가장 많은 시간을 보내는 사람", "좋은 습관과 고쳐야 할 습관"] },
+  { t: "선생님께 당부", q: ["한국인/원어민 담임선생님에게 당부하실 말씀", "원장선생님에게 당부하실 말씀"] }
+];
+const CONSENTS = ["입학원서 제출", "응급처치 동의 및 비상 연락망", "개인정보 수집 · 이용 동의", "초상권 / 저작권 사용 동의", "원 운영 관련 학부모 협조문", "등 · 하원 학부모 세부 협조사항"];
+const KID_DEFAULT = { name: "김아가", en: "Kim Aga", birth: "2021-05-05", sex: "여", rrn: "111111-1111111", father: "김아빠", fphone: "010-0000-0001", mother: "이엄마", mphone: "010-0000-0002", g1: "김할머니 · 조모 · 010-0000-0003", hosp: "", al: ["우유", "땅콩"], alEtc: "", noAl: false, survey: {}, ok: [], doneAt: "" };
+let KID = Object.assign({}, KID_DEFAULT);
+try { const s = sessionStorage.getItem(SK + "ig-kid"); if (s) KID = Object.assign({}, KID_DEFAULT, JSON.parse(s)); } catch (e) {}
+function saveKid() { try { sessionStorage.setItem(SK + "ig-kid", JSON.stringify(KID)); } catch (e) {} }
+/* 메뉴 한 개가 이 아이에게 위험한지: 식단표 표시 + 이름으로 보이는 우유 제품 + 종류를 알 수 없는 과일 */
+function mealDay(iso) { return MEAL.days.find(x => x.iso === iso) || null; }
+function itemRisk(x) {
+  if (!SHOW_KID || KID.noAl) return null;
+  const set = new Set(x.a); let guessed = false;
+  if (!set.has("우유") && /우유|치즈|요거트|요구르트|유산균|크림/.test(x.n)) { set.add("우유"); guessed = true; }
+  const hits = KID.al.filter(a => set.has(a));
+  if (hits.length) return { hits, guessed: guessed && hits.includes("우유") && !x.a.includes("우유"), check: false };
+  if (/과일/.test(x.n) && KID.al.some(a => a === "복숭아" || a === "토마토")) return { hits: ["과일 종류"], guessed: false, check: true };
+  return null;
+}
+function dayRisks(iso) {
+  const d = mealDay(iso); if (!d || d.closed) return null;
+  const out = [];
+  [["오전간식", d.am], ["점심", d.lunch], ["오후간식", d.pm]].forEach(m => (m[1] || []).forEach(x => { const r = itemRisk(x); if (r) out.push({ meal: m[0], n: x.n, r }); }));
+  return out;
+}
+function allergyCard() {
+  const t0 = todayIso(), nx = MEAL.days.filter(x => !x.closed && x.iso >= t0).map(x => x.iso).sort()[0], t = nx || t0, isToday = t === t0, risks = dayRisks(t), has = !KID.noAl && (KID.al.length || KID.alEtc);
+  let h = `<p class="sec">${isToday ? "오늘" : "다음 급식일"} 주의 · 알레르기 (${Number(t.slice(5, 7))}월 ${Number(t.slice(8))}일 식단 기준)</p><div class="alcard">`;
+  if (!has) h += `<div class="alrow"><span class="rt"><b>해당 원아 없음</b><span>알레르기를 등록한 원아가 없습니다.</span></span></div>`;
+  else {
+    h += `<div class="alrow"><span class="rt"><b>${esc(KID.name)} <i>${esc(CONFIG.CLASS_NAME)}</i></b><span>등록한 알레르기: ${esc(KID.al.join(" · ") || "없음")}${KID.alEtc ? " · 직접 입력: " + esc(KID.alEtc) : ""}</span></span></div>`;
+    if (risks === null) h += `<div class="alrow"><span class="rt"><span>등록된 식단이 없습니다.</span></span></div>`;
+    else if (!risks.length) h += `<div class="alrow"><span class="rt"><span>이날 식단에는 해당하는 메뉴가 없습니다.</span></span></div>`;
+    else h += risks.map(x => `<div class="alrow"><span class="st s0">${x.meal}</span><span class="rt"><b>${esc(x.n)}</b><span>${x.r.check ? "과일 종류를 확인해 주세요 (식단표에 종류가 없습니다)" : esc(x.r.hits.join(" · ")) + " 포함" + (x.r.guessed ? " · 식단표에 표시는 없고 이름으로 판단" : "")}</span></span></div>`).join("");
+    if (KID.alEtc) h += `<div class="alrow"><span class="st s1">매일 확인</span><span class="rt"><span>직접 입력한 알레르기는 자동으로 대조되지 않습니다. 메뉴를 직접 확인해 주세요.</span></span></div>`;
+  }
+  return h + `</div>`;
+}
+function renderApply() {
+  const f = (id, label, val, extra) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="text" value="${esc(val || "")}" ${extra || ""}></div>`;
+  let h = "";
+  if (KID.doneAt) h += `<div class="okbox"><b>제출이 완료되었습니다.</b><br>${esc(KID.doneAt)} · 동의 ${KID.ok.length}건 · 알레르기 ${KID.noAl ? "없음" : esc(KID.al.join(" · ") || "없음")}${KID.alEtc ? " · " + esc(KID.alEtc) : ""}<div class="acts2"><button type="button" class="primary" data-go="v-staff">담임 · Desk 화면에서 보기</button><button type="button" class="ghost" data-go="v-meal">식단에서 보기</button></div></div>`;
+  h += `<form class="form" id="apply-form"><h3 class="fh">원아 정보</h3>` + f("a-name", "성명 (한글)", KID.name) + f("a-en", "성명 (영문)", KID.en, 'lang="en"') + f("a-birth", "생년월일", KID.birth, 'inputmode="numeric"') +
+    `<div class="field"><label for="a-sex">성별</label><select id="a-sex"><option${KID.sex === "여" ? " selected" : ""}>여</option><option${KID.sex === "남" ? " selected" : ""}>남</option></select></div>` +
+    f("a-rrn", "주민번호", KID.rrn, 'inputmode="numeric" autocomplete="off"') + `<p class="fnote">시연용 가상 번호입니다. 체험학습 보험 가입 등에 사용됩니다. 실제 수집 방식은 확인 후 정합니다.</p>` +
+    `<h3 class="fh">학부모 정보 · 비상 연락망</h3>` + f("a-father", "부 성명", KID.father) + f("a-fphone", "부 휴대전화번호", KID.fphone, 'inputmode="tel"') + f("a-mother", "모 성명", KID.mother) + f("a-mphone", "모 휴대전화번호", KID.mphone, 'inputmode="tel"') + f("a-g1", "보호자 1 (이름 · 관계 · 전화번호)", KID.g1) + f("a-hosp", "지정 의료기관 (병원명 · 전화번호)", KID.hosp) +
+    `<h3 class="fh">알레르기 (절대 피해야 할 음식)</h3><p class="fnote">급식 식단표와 같은 항목입니다. 해당하는 것을 모두 눌러 주세요. 등록하면 그날 메뉴와 대조해 담임 선생님과 Desk에 알립니다.</p><div class="chips" id="a-chips">` + ALLERGENS.map(a => `<button type="button" data-a="${a}" aria-pressed="${!KID.noAl && KID.al.includes(a)}">${a}</button>`).join("") + `</div>` +
+    f("a-etc", "목록에 없는 알레르기 (직접 입력)", KID.alEtc) + `<label class="chk"><input type="checkbox" id="a-none"${KID.noAl ? " checked" : ""}> 알레르기가 없습니다</label>` +
+    `<h3 class="fh">원아 개인 조사서</h3><p class="fnote">자세히 적어 주실수록 생활 · 학습 지도와 상담에 도움이 됩니다. 나중에 이어서 쓰셔도 됩니다.</p>` +
+    SURVEY.map((s, i) => `<details class="sv"><summary><b>${s.t}</b><span>${s.q.length}문항</span></summary>` + s.q.map((q, j) => `<div class="field"><label for="s-${i}-${j}">${j + 1}. ${q}</label><input id="s-${i}-${j}" type="text" value="${esc(KID.survey[i + "-" + j] || "")}"></div>`).join("") + `</details>`).join("") +
+    `<h3 class="fh">동의 및 확인</h3><p class="fnote">시연용 화면에는 제목만 보입니다. 정식판에서는 문서 전문을 읽고 동의하며, 동의한 사람 · 날짜 · 시각이 함께 저장됩니다.</p>` +
+    CONSENTS.map((c, i) => `<label class="chk"><input type="checkbox" data-c="${i}"${KID.ok.includes(i) ? " checked" : ""}> ${c}</label>`).join("") +
+    `<label class="chk all"><input type="checkbox" id="a-all"> 모두 확인하고 동의합니다</label><p class="msg" id="apply-msg" role="alert"></p><button class="primary" type="submit">제출하기</button></form>`;
+  $("apply-body").innerHTML = h;
+  $("tile-apply").textContent = KID.doneAt ? KID.name + " · 제출 완료" : "원서 작성 · 알레르기 등록";
+}
+$("apply-body").addEventListener("click", e => {
+  const b = e.target.closest("#a-chips button"); if (b) { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); if (on) $("a-none").checked = false; return; }
+  if (e.target.id === "a-all") document.querySelectorAll("#apply-form [data-c]").forEach(c => { c.checked = e.target.checked; });
+  if (e.target.id === "a-none" && e.target.checked) document.querySelectorAll("#a-chips button").forEach(c => c.setAttribute("aria-pressed", "false"));
+});
+$("apply-body").addEventListener("submit", e => {
+  if (e.target.id !== "apply-form") return; e.preventDefault();
+  const v = id => $(id).value.trim(), al = [...document.querySelectorAll('#a-chips button[aria-pressed="true"]')].map(b => b.dataset.a), none = $("a-none").checked, ok = [...document.querySelectorAll("#apply-form [data-c]")].filter(c => c.checked).map(c => +c.dataset.c), msg = $("apply-msg");
+  if (!v("a-name")) { msg.textContent = "원아 성명을 입력해 주세요."; return; }
+  if (!none && !al.length && !v("a-etc")) { msg.textContent = "알레르기를 고르거나, 없으면 \"알레르기가 없습니다\"를 눌러 주세요."; return; }
+  if (ok.length < CONSENTS.length) { msg.textContent = "동의 및 확인 " + CONSENTS.length + "건을 모두 눌러 주세요. (지금 " + ok.length + "건)"; return; }
+  const survey = {}; SURVEY.forEach((s, i) => s.q.forEach((q, j) => { const x = $("s-" + i + "-" + j).value.trim(); if (x) survey[i + "-" + j] = x; }));
+  const now = new Date(), p = n => String(n).padStart(2, "0");
+  KID = { name: v("a-name"), en: v("a-en"), birth: v("a-birth"), sex: $("a-sex").value, rrn: v("a-rrn"), father: v("a-father"), fphone: v("a-fphone"), mother: v("a-mother"), mphone: v("a-mphone"), g1: v("a-g1"), hosp: v("a-hosp"), al: none ? [] : al, alEtc: none ? "" : v("a-etc"), noAl: none, survey, ok, doneAt: now.getFullYear() + "-" + p(now.getMonth() + 1) + "-" + p(now.getDate()) + " " + p(now.getHours()) + ":" + p(now.getMinutes()) + " 제출" };
+  saveKid(); renderApply(); renderMeal(); window.scrollTo(0, 0);
+});
+if (!SHOW_KID) $("tile-apply-btn").hidden = true;
+/* ----- 알림장 ----- */
+function noteCard(n) { return `<div class="notecard"><div class="meta">${esc(n.date || "")}${n.author ? " · " + esc(n.author) : ""}</div><h3>${esc(n.title || "")}</h3><p>${esc(n.body || "")}</p></div>`; }
+async function loadNotes() {
+  const box = $("notes-list");
+  if (!LIVE) { box.innerHTML = staffNotes.map(noteCard).join("") + noteCard({ date: "예시", author: "담임 선생님", title: "알림장이 이 자리에 표시됩니다", body: "선생님이 포털 데이터 시트의 '알림장' 탭에 날짜, 반, 제목, 내용을 적으면 그 반 학부모에게 최신 글부터 보입니다.\n반 칸에 '전체'라고 적으면 모든 반에 보입니다." }); return; }
+  box.innerHTML = `<p class="foot">불러오는 중입니다…</p>`;
+  try { const d = await api({ action: "notes" }); box.innerHTML = d.ok && d.notes.length ? d.notes.map(noteCard).join("") : `<p class="foot">${d.ok ? "등록된 알림장이 없습니다." : "불러오지 못했습니다."}</p>`; }
+  catch (e) { box.innerHTML = `<p class="foot">연결하지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>`; }
+}
+/* ----- 투약의뢰서 ----- */
+let medSent = [];
+/* 교직원 화면 미리보기용 자료. 실제 연결 후에는 "투약의뢰" 시트에서 읽는다. */
+const STATUS = ["접수", "약 받음", "투약 완료"];
+let medAll = [
+  { id: 1, cls: "i5-1A Harvard", child: "예시 아동 A", date: "", symptom: "기침", kind: "물약", dose: "5ml", count: "1회", time: "점심 식후 30분", store: "냉장", memo: "", guardian: "예시 보호자", status: 0 },
+  { id: 2, cls: "i7-3A Stanford", child: "예시 아동 B", date: "", symptom: "비염", kind: "가루약", dose: "1포", count: "1회", time: "점심 식후", store: "실온", memo: "물에 타서 먹여 주세요", guardian: "예시 보호자", status: 1 }
+];
+let staffRole = "desk", staffNotes = [];
+function initMed() {
+  if ($("m-date").value) return;
+  const d = new Date(todayIso() + "T00:00:00"); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+  $("m-date").value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function renderMedSent() {
+  $("med-sent").innerHTML = medSent.map(f => `<div class="notecard"><div class="meta">${esc(f.date)} · ${esc(f.child)} · <span class="st s${f.status || 0}">${STATUS[f.status || 0]}</span></div><p>${esc(f.symptom)} · ${esc(f.kind)} ${esc(f.dose)} · ${esc(f.count)} · ${esc(f.time)} · ${esc(f.store)} 보관${f.memo ? "\n" + esc(f.memo) : ""}</p></div>`).join("");
+}
+$("med-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const g = id => $(id).value.trim(), msg = $("med-msg"), btn = $("med-btn");
+  const form = { child: g("m-child"), date: g("m-date"), symptom: g("m-symptom"), kind: g("m-kind"), dose: g("m-dose"), count: g("m-count"), store: g("m-store"), time: g("m-time"), memo: g("m-memo"), guardian: g("m-guardian"), agree: $("m-agree").checked };
+  msg.textContent = ""; $("med-ok").hidden = true;
+  const done = text => { form.id = Date.now(); form.cls = CONFIG.CLASS_NAME; form.status = 0; medAll.unshift(form); medSent.unshift(form); renderMedSent(); $("med-ok").textContent = text; $("med-ok").hidden = false; $("med-form").reset(); initMed(); window.scrollTo(0, 0); };
+  if (!LIVE) { done("미리보기라서 실제로 전달되지는 않았습니다. 연결 후에는 이 내용이 원에 바로 전달됩니다."); return; }
+  btn.disabled = true; msg.style.color = "var(--muted)"; msg.textContent = "보내는 중입니다…";
+  try {
+    const d = await api({ action: "med", form });
+    msg.style.color = "";
+    if (d.ok) { msg.textContent = ""; done("투약 의뢰가 원에 전달되었습니다. 약에는 아이 이름을 적어 가방에 넣어 주세요."); }
+    else msg.textContent = d.error === "fields" ? "빠진 항목이 있습니다. 다시 확인해 주세요." : "보내지 못했습니다. 원에 전화로 알려 주세요.";
+  } catch (err) { msg.style.color = ""; msg.textContent = "연결하지 못했습니다. 원에 전화로 알려 주세요."; }
+  finally { btn.disabled = false; }
+});
+if (LIVE) { $("staff-open").hidden = true; }
+$("login-class").textContent = CONFIG.CLASS_NAME;
+$("login-hint").textContent = LIVE ? "비밀번호가 맞아야 레슨플랜을 불러옵니다." : CONFIG.PUBLIC_DEMO ? "시연용 화면입니다. 실제 포털은 비밀번호로 들어갑니다." : "미리보기입니다. 아무 숫자나 넣고 들어가 보세요.";
+if (CONFIG.PUBLIC_DEMO) { $("code").value = "demo"; $("code").closest(".field").hidden = true; $("login-btn").textContent = "시연 화면 들어가기"; }
+$("login-form").addEventListener("submit", e => { e.preventDefault(); login($("code").value.trim(), null); });
+async function login(code, backTo) {
+  const msg = $("login-msg"), btn = $("login-btn");
+  if (!code) { msg.textContent = "비밀번호를 입력해 주세요."; return; }
+  userCode = code;
+  const start0 = start; const done = d => { start0(d); keep("ig-code", code); if (backTo && backTo !== "v-staff" && document.getElementById(backTo)) goto(backTo); };
+  if (!LIVE) { msg.textContent = ""; done(DEMO); return; }
+  btn.disabled = true; msg.style.color = "var(--muted)"; msg.textContent = "불러오는 중입니다…";
+  try {
+    const res = await fetch(CONFIG.API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ className: CONFIG.CLASS_NAME, code, month: CONFIG.MONTH }), redirect: "follow" });
+    const data = await res.json();
+    msg.style.color = "";
+    if (data.ok) { msg.textContent = ""; done(data); }
+    else { try { sessionStorage.removeItem(SK + "ig-code"); } catch (e) {} msg.textContent = data.error === "auth" ? "비밀번호가 맞지 않습니다." : data.error === "locked" ? "여러 번 틀려 잠시 잠겼습니다. 10분 뒤 다시 시도해 주세요." : "불러오지 못했습니다. 원에 알려 주세요. (" + (data.error || "오류") + ")"; }
+  } catch (err) {
+    msg.style.color = ""; msg.textContent = "연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.";
+  } finally { btn.disabled = false; }
+}
+if (keep("ig-code")) login(keep("ig-code"), keep("ig-view"));
+</script>
+</body>
+</html>
