@@ -626,7 +626,7 @@ $("staff-open").onclick = () => { if (!days.length) { note = ""; mainMonth = DEM
 $("staff-exit").onclick = () => { if ($("month-name").textContent === "교직원 화면") { show("s-login"); } else goto("v-menu"); };
 
 /* ----- 시연: 입학원서 · 알레르기 알림 (가상의 원아, 전송 없음) ----- */
-const SHOW_KID = !CONFIG.API_URL;
+const SHOW_KID = true; /* 시험판: 실제 로그인 화면에서도 가상의 원아로 입학원서·알레르기 알림을 보여 준다 */
 const ALLERGENS = ["난류", "우유", "메밀", "땅콩", "대두", "밀", "고등어", "게", "새우", "돼지고기", "복숭아", "토마토", "아황산염", "호두", "닭고기", "쇠고기", "오징어", "조개류", "잣"];
 const SURVEY = [
   { t: "건강", q: ["현재 원아의 건강", "현재 걱정되는 건강 항목 및 내용", "과거 앓았던 질병과 당시 연령(치료방법)", "과거 사고 경험과 당시 연령(치료방법)", "아토피 유무", "기타 원에서 참고할 사항"] },
@@ -659,13 +659,13 @@ function dayRisks(iso) {
   return out;
 }
 function allergyCard() {
-  const t = todayIso(), risks = dayRisks(t), has = !KID.noAl && (KID.al.length || KID.alEtc);
-  let h = `<p class="sec">오늘 주의 · 알레르기 (${Number(t.slice(5, 7))}월 ${Number(t.slice(8))}일 식단 기준)</p><div class="alcard">`;
+  const t0 = todayIso(), nx = MEAL.days.filter(x => !x.closed && x.iso >= t0).map(x => x.iso).sort()[0], t = nx || t0, isToday = t === t0, risks = dayRisks(t), has = !KID.noAl && (KID.al.length || KID.alEtc);
+  let h = `<p class="sec">${isToday ? "오늘" : "다음 급식일"} 주의 · 알레르기 (${Number(t.slice(5, 7))}월 ${Number(t.slice(8))}일 식단 기준)</p><div class="alcard">`;
   if (!has) h += `<div class="alrow"><span class="rt"><b>해당 원아 없음</b><span>알레르기를 등록한 원아가 없습니다.</span></span></div>`;
   else {
     h += `<div class="alrow"><span class="rt"><b>${esc(KID.name)} <i>${esc(CONFIG.CLASS_NAME)}</i></b><span>등록한 알레르기: ${esc(KID.al.join(" · ") || "없음")}${KID.alEtc ? " · 직접 입력: " + esc(KID.alEtc) : ""}</span></span></div>`;
-    if (risks === null) h += `<div class="alrow"><span class="rt"><span>오늘은 등록된 식단이 없습니다.</span></span></div>`;
-    else if (!risks.length) h += `<div class="alrow"><span class="rt"><span>오늘 식단에는 해당하는 메뉴가 없습니다.</span></span></div>`;
+    if (risks === null) h += `<div class="alrow"><span class="rt"><span>등록된 식단이 없습니다.</span></span></div>`;
+    else if (!risks.length) h += `<div class="alrow"><span class="rt"><span>이날 식단에는 해당하는 메뉴가 없습니다.</span></span></div>`;
     else h += risks.map(x => `<div class="alrow"><span class="st s0">${x.meal}</span><span class="rt"><b>${esc(x.n)}</b><span>${x.r.check ? "과일 종류를 확인해 주세요 (식단표에 종류가 없습니다)" : esc(x.r.hits.join(" · ")) + " 포함" + (x.r.guessed ? " · 식단표에 표시는 없고 이름으로 판단" : "")}</span></span></div>`).join("");
     if (KID.alEtc) h += `<div class="alrow"><span class="st s1">매일 확인</span><span class="rt"><span>직접 입력한 알레르기는 자동으로 대조되지 않습니다. 메뉴를 직접 확인해 주세요.</span></span></div>`;
   }
@@ -748,7 +748,7 @@ $("med-form").addEventListener("submit", async e => {
   } catch (err) { msg.style.color = ""; msg.textContent = "연결하지 못했습니다. 원에 전화로 알려 주세요."; }
   finally { btn.disabled = false; }
 });
-if (LIVE) { $("staff-open").hidden = true; document.querySelectorAll('[data-go="v-staff"]').forEach(b => b.hidden = true); }
+if (LIVE) { $("staff-open").hidden = true; }
 $("login-class").textContent = CONFIG.CLASS_NAME;
 $("login-hint").textContent = LIVE ? "비밀번호가 맞아야 레슨플랜을 불러옵니다." : CONFIG.PUBLIC_DEMO ? "시연용 화면입니다. 실제 포털은 비밀번호로 들어갑니다." : "미리보기입니다. 아무 숫자나 넣고 들어가 보세요.";
 if (CONFIG.PUBLIC_DEMO) { $("code").value = "demo"; $("code").closest(".field").hidden = true; $("login-btn").textContent = "시연 화면 들어가기"; }
