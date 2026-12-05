@@ -434,7 +434,7 @@ const FIXED_TODAY = (() => { if (CONFIG.API_URL) return ""; let q = ""; try { q 
    과제 줄에 "Wonders Word(s)"가 있으면 버튼을 붙인다. 반마다 쓰는 표현이 달라 넓게 잡는다:
    "Wonders Words to know (Week 1 …)", "wonders word week2", "Wonders Word(Genre 1.)".
    그 학년의 듣기 페이지가 아직 없으면 버튼을 붙이지 않는다. */
-const WTK_START = {"1.1": {"1": "h-does-not-school", "2": "p10", "3": "p15", "4": "p20", "5": "p24"}, "1.3": {"1": "p29", "2": "p36", "3": "p43", "4": "p50", "5": "p55"}, "1.4": {"1": "h14-our-animal", "2": "h14-into-small", "3": "h14-more-find-start", "4": "h14-know-beautiful", "5": "h14-near-writes-found"}, "1.6": {"1": "h16-answer-brought", "2": "h16-brother-father", "3": "h16-children-month", "4": "h16-before-heard", "5": "h16-favorite-few"}, "2.1": {"1": "v21-aside-beat-chance"}};
+const WTK_START = {"1.1": {"1": "h-does-not-school", "2": "p10", "3": "p15", "4": "p20", "5": "p24"}, "1.3": {"1": "p29", "2": "p36", "3": "p43", "4": "p50", "5": "p55"}, "1.4": {"1": "h14-our-animal", "2": "h14-into-small", "3": "h14-more-find-start", "4": "h14-know-beautiful", "5": "h14-near-writes-found"}, "1.6": {"1": "h16-answer-brought", "2": "h16-brother-father", "3": "h16-children-month", "4": "h16-before-heard", "5": "h16-favorite-few"}};
 function wtkLink(d) {
   const line = (d.hw.items.concat(d.hw.plain || [])).map(String).find(x => /wonders\s*words?\b/i.test(x));
   if (!line) return null;
