@@ -1,0 +1,10 @@
+{
+  // Cloudflare에 올릴 때 쓰는 설정 (비밀 값 없음)
+  // 학부모 포털 + Wonders 듣기 페이지 + Phonics Song 을 한 주소로 올립니다.
+  // GitHub Pages 주소(교재 QR)는 그대로 계속 열립니다.
+  "name": "portal",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}
