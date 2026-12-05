@@ -234,6 +234,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .alrow .st{flex:none}
 .warn{font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:2px 9px;margin-left:6px;white-space:nowrap}
 </style>
+<link rel="stylesheet" href="player/player.css">
+<style>
+/* 학생 화면(player) 색을 디자인 매뉴얼 색으로 입힘. player 파일은 고치지 않음 */
+.pl{--navy:#03328D;--navy2:#273D93;--or:#03328D;--or2:#E8EDF7;--yel:#FFC23D;--bg:#F5F7FB;--ink:#231F20;--mut:#71757B;--line:#D2D2D2}
+#on-player{margin:0 -16px;border-radius:0}
+.on-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.on-top b{font-size:15px}
+.on-top button{border:0;background:none;color:var(--blue);font:inherit;font-size:13px;font-weight:700;padding:8px 0;cursor:pointer}
+.on-done{flex:none;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:4px 10px}
+button.rowlink{border:0;border-top:1px solid var(--line);background:none;font:inherit;text-align:left;width:100%;cursor:pointer}
+button.rowlink:first-child{border-top:0}
+</style>
 </head>
 <body>
 <!-- 로그인 -->
@@ -346,6 +358,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
     </div>
     <p class="sec">학습 콘텐츠</p>
     <div class="rows">
+      <button type="button" class="rowlink" data-go="v-online"><span class="rt"><b>온라인 과제</b><span>숙제 · 라이팅 · 테스트를 풀고 선생님 피드백을 확인합니다</span></span><span class="go">열기</span></button>
       <a class="rowlink" href="./?from=portal"><span class="rt"><b>Wonders Words to Know</b><span>디지털 버전 · Grade 1.1 Week 1 샘플</span></span><span class="go">열기</span></a>
     </div>
     <p class="sec">학습자료 · 교재별 폴더</p>
@@ -359,6 +372,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
       <a class="rowlink" href="#" data-k="k8" target="_blank" rel="noopener"><span class="rt"><b>Phonics Monster ASAP</b></span><span class="go">열기</span></a>
     </div>
   </div>
+  <div class="body view" id="v-online"><div id="on-body" style="display:flex;flex-direction:column;gap:14px"></div></div>
   <div class="body view" id="v-apply">
     <div class="mode">시연용 화면 · 가상의 원아 "김아가" · 입력 내용은 이 기기에만 잠시 남고 전송되지 않습니다</div>
     <div id="apply-body"></div>
@@ -393,6 +407,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
     </div>
   </div>
 </div>
+<script src="player/player.js"></script>
 <script>
 /* ===== 설정: 실제 시험 때는 API_URL 에 Apps Script 웹 앱 주소(…/exec)를 넣는다. 비워 두면 저장된 12월 자료로 미리보기만 한다. ===== */
 const CONFIG = { API_URL: "", CLASS_NAME: "i6-2B Berkeley", MONTH: 12, DEMO_TODAY: "2026-12-08", PUBLIC_DEMO: true };
@@ -554,7 +569,7 @@ $("meal-past").onclick = e => { const b = e.target.closest("button[data-iso]"); 
 $("meal-day").onclick = e => { const b = e.target.closest("[data-zoom]"); if (!b) return; const z = document.createElement("button"); z.type = "button"; z.className = "zoom"; z.innerHTML = `<span>닫기</span><img src="${b.dataset.zoom}" alt="급식 사진 크게 보기">`; z.onclick = () => z.remove(); document.body.appendChild(z); z.focus(); };
 $("meal-cal").onclick = e => { const b = e.target.closest("button[data-iso]"); if (!b) return; mealIso = b.dataset.iso; renderMeal(); window.scrollTo(0, 0); };
 /* ----- 화면 이동: 로그인 직후에는 과제 · 진도만 보이고, 나머지는 "전체 메뉴"에서 고른다 ----- */
-const TITLES = { "v-apply": "입학원서 · 아이 정보", "v-cal": "학사일정", "v-staff": "교직원", "v-plan": "과제 · 진도", "v-menu": "전체 메뉴", "v-notes": "알림장", "v-med": "투약의뢰서", "v-meal": "식단", "v-learn": "학습", "v-class": "우리 반" };
+const TITLES = { "v-apply": "입학원서 · 아이 정보", "v-cal": "학사일정", "v-staff": "교직원", "v-plan": "과제 · 진도", "v-menu": "전체 메뉴", "v-notes": "알림장", "v-med": "투약의뢰서", "v-meal": "식단", "v-learn": "학습", "v-online": "온라인 과제", "v-class": "우리 반" };
 let userCode = "";
 const SK = CONFIG.PUBLIC_DEMO ? "demo-" : "";
 function keep(k, v) { try { if (v == null) return sessionStorage.getItem(SK + k); sessionStorage.setItem(SK + k, v); } catch (e) { return null; } }
@@ -562,6 +577,7 @@ function goto(v) {
   keep("ig-view", v);
   if (v === "v-cal") renderCal();
   if (v === "v-apply") renderApply();
+  if (v === "v-online") renderOnline();
   document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === v));
   $("view-title").textContent = TITLES[v] || "";
   $("menu-btn").hidden = v === "v-menu" || v === "v-staff";
@@ -586,6 +602,151 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-go]"
 async function api(payload) {
   const res = await fetch(CONFIG.API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ className: CONFIG.CLASS_NAME, code: userCode }, payload)), redirect: "follow" });
   return res.json();
+}
+
+/* ----- 온라인 과제: 아뜰리에에서 '공개'한 자료를 학원 서버에서 받아 학생 화면(player)으로 보여 주고, 답을 서버에 냄 -----
+   서버 규칙: 정해진 portal_* 함수만 부름. 코드에 넣는 값은 서버 주소와 공개 열쇠 두 가지뿐. */
+const SB = { url: "https://sogonfelsmcfoshclenp.supabase.co", key: "sb_publishable_jsqoNyjGiIM2vhzPu7JLdQ_QvfXbMZB" };
+const ON = { token: null, me: null, units: null, done: {}, player: null, askPw: false };
+function lget(k) { try { return localStorage.getItem(SK + k); } catch (e) { return null; } }
+function lset(k, v) { try { if (v == null) localStorage.removeItem(SK + k); else localStorage.setItem(SK + k, v); } catch (e) {} }
+const MOCK_UNIT = { unit_code: "ig-sample-1", category: "온라인 숙제", brand: "아이가르텐", level: "i6-2", title: "Sample · My Morning", sort: 1, updated_at: "2026-12-05",
+  content: { v: 1, subtitle: "예시 자료", note: "시연용 예시입니다. 실제 과제는 선생님이 공개한 자료가 나옵니다.", steps: [
+    { item: "step1", kind: "숙제", title: "단어 카드", guide: "단어 3개를 듣고 뜻을 확인해요", questions: [ { type: "wordcards", prompt: "Words", guide: "듣고 카드를 눌러 뜻을 확인해요.", cards: [ { word: "wake up", meaning: "일어나다", example: "I wake up at seven." }, { word: "brush", meaning: "닦다", example: "I brush my teeth." }, { word: "breakfast", meaning: "아침 식사", example: "I eat breakfast with my mom." } ] } ] },
+    { item: "step2", kind: "숙제", title: "읽고 고르기", guide: "짧은 글을 읽고 답해요", questions: [ { type: "passage", title: "My Morning", text: "I wake up at seven.\nI brush my teeth.\nI eat breakfast with my mom.\nThen I go to school." }, { type: "choice", prompt: "What do I do first?", guide: "글에서 가장 먼저 한 일을 고르세요.", options: ["I eat breakfast.", "I wake up.", "I go to school."], answer: 1, explain: "첫 문장이 I wake up at seven. 이에요." }, { type: "order", prompt: "Put the story in order.", items: ["I wake up at seven.", "I brush my teeth.", "I eat breakfast with my mom.", "Then I go to school."] } ] },
+    { item: "step3", kind: "숙제", title: "문장 만들기", guide: "블록을 순서대로 눌러요", questions: [ { type: "build", prompt: "Make a sentence.", guide: "누가 → 한다 → 무엇을", blocks: ["I", "brush", "my teeth."], extra: ["my hat."] } ] }
+  ] } };
+const MOCK = { subs: [] };
+function mockRpc(name, a) {
+  if (name === "portal_login") return { ok: true, token: "mock", student: { name: a.p_name || "김아가" } };
+  if (name === "portal_me") return { ok: true, student: { name: (ON.me && ON.me.name) || "김아가" } };
+  if (name === "portal_list_units") { const u = Object.assign({}, MOCK_UNIT); delete u.content; return { ok: true, units: [u] }; }
+  if (name === "portal_get_unit") return a.p_unit === MOCK_UNIT.unit_code ? Object.assign({ ok: true }, MOCK_UNIT) : { ok: false, error: "not_found" };
+  if (name === "portal_my_submissions") return { ok: true, items: MOCK.subs.filter(x => !a.p_unit || x.unit_code === a.p_unit) };
+  if (name === "portal_submit") { MOCK.subs.unshift(Object.assign({ submitted_at: new Date().toISOString() }, a.p)); return { ok: true, id: MOCK.subs.length }; }
+  return { ok: true };
+}
+async function rpc(name, args) {
+  if (!LIVE) return mockRpc(name, args || {});
+  const res = await fetch(SB.url + "/rest/v1/rpc/" + name, { method: "POST", headers: { apikey: SB.key, Authorization: "Bearer " + SB.key, "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+  let d = null; try { d = await res.json(); } catch (e) {}
+  if (!d || typeof d !== "object" || !("ok" in d)) return { ok: false, error: "server" };
+  if (d.error === "login" && name !== "portal_login") onForget();
+  return d;
+}
+function toast(t) { let n = document.getElementById("nolink"); if (!n) { n = document.createElement("div"); n.id = "nolink"; n.className = "toast"; n.setAttribute("role", "status"); document.body.appendChild(n); } n.textContent = t; n.hidden = false; clearTimeout(n._t); n._t = setTimeout(() => { n.hidden = true; }, 2600); }
+function onForget() { ON.token = null; ON.me = null; ON.units = null; lset("ig-ptoken", null); lset("ig-pme", null); }
+function onBox() { return $("on-body"); }
+function onKill() { if (ON.player) { try { ON.player.destroy(); } catch (e) {} ON.player = null; } }
+async function onFlush() {
+  let q = []; try { q = JSON.parse(lget("ig-ppend") || "[]"); } catch (e) {}
+  if (!q.length || !ON.token) return;
+  const left = [];
+  for (const p of q) { try { const r = await rpc("portal_submit", { p_token: ON.token, p }); if (!r.ok && r.error !== "bad_input") left.push(p); } catch (e) { left.push(p); } }
+  lset("ig-ppend", left.length ? JSON.stringify(left) : null);
+}
+async function renderOnline() {
+  onKill();
+  if (!window.AtelierPlayer) { onBox().innerHTML = '<div class="info">학습 화면을 불러오지 못했습니다. 새로고침해 주세요.</div>'; return; }
+  if (!ON.token) { ON.token = lget("ig-ptoken"); try { ON.me = JSON.parse(lget("ig-pme") || "null"); } catch (e) {} }
+  if (!ON.token) return onLoginForm("");
+  onBox().innerHTML = '<p class="foot" style="text-align:left">불러오는 중입니다…</p>';
+  try {
+    await onFlush();
+    const [l, m] = await Promise.all([rpc("portal_list_units", { p_token: ON.token }), rpc("portal_my_submissions", { p_token: ON.token, p_unit: null })]);
+    if (!ON.token) return onLoginForm("다시 로그인해 주세요.");
+    if (!l.ok) throw new Error(l.error);
+    ON.units = l.units || []; ON.done = {};
+    ((m && m.items) || []).forEach(it => { (ON.done[it.unit_code] = ON.done[it.unit_code] || {})[it.item] = 1; });
+    onList();
+  } catch (e) { onBox().innerHTML = '<div class="info">연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.</div><button type="button" class="ghost" id="on-retry">다시 시도</button>'; $("on-retry").onclick = renderOnline; }
+}
+function onLoginForm(note) {
+  onBox().innerHTML = `<form class="form" id="on-form" autocomplete="on">
+    <div class="info"><b>학생 로그인</b>원에 등록된 보호자 핸드폰 번호와 아이 이름, 비밀번호로 들어갑니다.</div>
+    <div class="field"><label for="on-phone">보호자 핸드폰 번호</label><input id="on-phone" inputmode="numeric" autocomplete="username" placeholder="010-0000-0000" required></div>
+    <div class="field"><label for="on-name">아이 이름</label><input id="on-name" type="text" autocomplete="off" required></div>
+    <div class="field"><label for="on-pw">비밀번호</label><input id="on-pw" type="password" autocomplete="current-password" required></div>
+    <button class="primary" type="submit" id="on-btn">들어가기</button>
+    <div class="msg" id="on-msg" aria-live="polite">${esc(note || "")}</div></form>`;
+  $("on-form").onsubmit = async e => {
+    e.preventDefault(); const msg = $("on-msg"), btn = $("on-btn"); btn.disabled = true; msg.textContent = "확인하는 중입니다…";
+    try {
+      const r = await rpc("portal_login", { p_phone: $("on-phone").value.trim(), p_name: $("on-name").value.trim(), p_password: $("on-pw").value });
+      if (r.ok && r.token) {
+        ON.token = r.token; ON.me = r.student || {}; lset("ig-ptoken", r.token); lset("ig-pme", JSON.stringify(ON.me));
+        ON.askPw = !!(r.must_change_password || (r.student && r.student.must_change_password));
+        return renderOnline();
+      }
+      msg.textContent = r.error === "locked" ? `여러 번 틀려서 잠시 잠겼습니다. ${Math.max(1, Math.ceil((r.retry_after_sec || 60) / 60))}분 뒤에 다시 해 주세요. 급하시면 원으로 연락해 주세요.` : r.error === "too_many" ? "잠시 뒤에 다시 시도해 주세요." : r.error === "wrong" ? "번호, 이름, 비밀번호를 다시 확인해 주세요." : "연결하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.";
+    } catch (err) { msg.textContent = "연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요."; }
+    btn.disabled = false;
+  };
+}
+function onList() {
+  const name = (ON.me && ON.me.name) || "";
+  let h = `<div class="on-top"><b>${esc(name)}</b><span><button type="button" id="on-pwbtn">비밀번호 바꾸기</button> · <button type="button" id="on-out">로그아웃</button></span></div>`;
+  if (ON.askPw) h += `<div class="okbox"><b>비밀번호를 바꿔 주세요.</b><br>처음 받은 비밀번호를 우리 가족만 아는 비밀번호로 바꾸시길 권합니다.<div class="acts2"><button type="button" class="primary" id="on-pwnow">지금 바꾸기</button><button type="button" class="ghost" id="on-pwlater">나중에</button></div></div>`;
+  if (!ON.units.length) h += '<div class="info">지금 공개된 온라인 과제가 없습니다. 선생님이 과제를 올리면 이 자리에 나타납니다.</div>';
+  let cat = null;
+  ON.units.forEach((u, i) => {
+    if (u.category !== cat) { if (cat !== null) h += "</div>"; cat = u.category; h += `<p class="sec">${esc(cat || "기타")}</p><div class="rows">`; }
+    const n = Object.keys(ON.done[u.unit_code] || {}).length;
+    h += `<button type="button" class="rowlink" data-u="${i}"><span class="rt"><b>${esc(u.title || u.unit_code)}</b><span>${esc(u.level || "")}</span></span>${n ? `<span class="on-done">제출 ${n}단계</span>` : '<span class="go">시작</span>'}</button>`;
+  });
+  if (cat !== null) h += "</div>";
+  onBox().innerHTML = h;
+  $("on-out").onclick = async () => { const t = ON.token; onForget(); try { await rpc("portal_logout", { p_token: t }); } catch (e) {} onLoginForm(""); };
+  $("on-pwbtn").onclick = () => onPwForm();
+  if (ON.askPw) { $("on-pwnow").onclick = () => onPwForm(); $("on-pwlater").onclick = () => { ON.askPw = false; onList(); }; }
+  onBox().querySelectorAll("[data-u]").forEach(b => b.onclick = () => onOpen(ON.units[+b.dataset.u]));
+}
+function onPwForm() {
+  onBox().innerHTML = `<div class="on-top"><button type="button" id="on-back">‹ 목록</button></div><form class="form" id="on-pwf">
+    <div class="field"><label for="on-old">지금 비밀번호</label><input id="on-old" type="password" autocomplete="current-password" required></div>
+    <div class="field"><label for="on-new">새 비밀번호 (8글자 이상)</label><input id="on-new" type="password" autocomplete="new-password" minlength="8" maxlength="64" required></div>
+    <div class="field"><label for="on-new2">새 비밀번호 한 번 더</label><input id="on-new2" type="password" autocomplete="new-password" minlength="8" maxlength="64" required></div>
+    <button class="primary" type="submit" id="on-pwgo">비밀번호 바꾸기</button><div class="msg" id="on-pwmsg" aria-live="polite"></div></form>`;
+  $("on-back").onclick = onList;
+  $("on-pwf").onsubmit = async e => {
+    e.preventDefault(); const msg = $("on-pwmsg");
+    if ($("on-new").value !== $("on-new2").value) { msg.textContent = "새 비밀번호 두 칸이 서로 다릅니다."; return; }
+    $("on-pwgo").disabled = true;
+    try {
+      const r = await rpc("portal_change_password", { p_token: ON.token, p_old: $("on-old").value, p_new: $("on-new").value });
+      if (r.ok) { ON.askPw = false; onList(); toast("비밀번호를 바꿨습니다."); return; }
+      if (r.error === "login") return onLoginForm("다시 로그인해 주세요.");
+      msg.textContent = r.error === "wrong_old" ? "지금 비밀번호가 맞지 않습니다." : r.error === "too_short" ? "새 비밀번호는 8글자 이상으로 정해 주세요." : r.error === "same_as_first" ? "처음 받은 비밀번호와 다른 비밀번호로 정해 주세요." : r.error === "locked" ? "여러 번 틀려서 잠시 잠겼습니다. 잠시 뒤에 다시 해 주세요." : "바꾸지 못했습니다. 잠시 뒤에 다시 시도해 주세요.";
+    } catch (err) { msg.textContent = "연결하지 못했습니다. 인터넷 연결을 확인해 주세요."; }
+    $("on-pwgo").disabled = false;
+  };
+}
+async function onOpen(u) {
+  onBox().innerHTML = '<p class="foot" style="text-align:left">불러오는 중입니다…</p>';
+  try {
+    const [r, mine] = await Promise.all([rpc("portal_get_unit", { p_token: ON.token, p_unit: u.unit_code }), rpc("portal_my_submissions", { p_token: ON.token, p_unit: u.unit_code })]);
+    if (!ON.token) return onLoginForm("다시 로그인해 주세요.");
+    if (!r.ok) { onList(); toast(r.error === "not_found" ? "이 과제는 지금 열 수 없습니다." : "불러오지 못했습니다."); return; }
+    const submitted = {}; ((mine && mine.items) || []).forEach(it => { if (!submitted[it.item]) submitted[it.item] = it; });
+    onBox().innerHTML = '<div class="on-top"><button type="button" id="on-back">‹ 목록</button></div><div id="on-player"></div>';
+    $("on-back").onclick = renderOnline;
+    ON.player = AtelierPlayer.create($("on-player"), {
+      unit: { unit_code: u.unit_code, title: r.title || u.title, level: r.level || u.level, brand: r.brand || u.brand, category: r.category || u.category, content: r.content },
+      device: matchMedia("(min-width: 900px)").matches ? "pc" : "phone", preview: false, studentName: (ON.me && ON.me.name) || "", submitted,
+      onSubmit: async p => {
+        try {
+          const res = await rpc("portal_submit", { p_token: ON.token, p });
+          if (res.ok) return { ok: true };
+          if (res.error === "login") { onKill(); onLoginForm("다시 로그인해 주세요."); }
+          return { ok: false };
+        } catch (err) {
+          let q = []; try { q = JSON.parse(lget("ig-ppend") || "[]"); } catch (e) {}
+          q.push(p); lset("ig-ppend", JSON.stringify(q.slice(-30)));
+          return { ok: false };
+        }
+      }
+    });
+  } catch (e) { onList(); toast("연결하지 못했습니다. 인터넷 연결을 확인해 주세요."); }
 }
 /* ----- 첫 화면: 전체 메뉴. 각 칸에 오늘 기준 요약을 한 줄씩 보여준다 ----- */
 function renderHome() {
