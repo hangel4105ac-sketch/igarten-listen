@@ -1,3 +1,4 @@
+import json
 import sys, json, base64
 sys.path.insert(0, '.')
 import data
@@ -7,6 +8,19 @@ t = t.replace('html,body{margin:0}', 'html,body{margin:0;height:100%}').replace(
 t = t.replace('__HERO__', 'data:image/jpeg;base64,' + base64.b64encode(open('brand/night-login.jpg','rb').read()).decode())
 svg=lambda f:'data:image/svg+xml;base64,'+base64.b64encode(open(f,'rb').read()).decode()
 t = t.replace('__LOGOW__', svg('brand/igarten-signature-kr-horizontal-white.svg')).replace('__LOGO__', svg('brand/igarten-signature-kr-horizontal-color.svg'))
+# Words to Know: 학년·주차별 첫 쪽을 듣기 페이지 자료에서 뽑는다 (저장소에서는 ../index.html)
+import re, os
+_lp = next(x for x in ['../index.html', '/home/claude/igarten-listen/index.html'] if os.path.exists(x))
+_ls = open(_lp, encoding='utf-8').read()
+_P = json.loads(re.search(r'const PAGES = (\[.*?\]);\n', _ls, re.S).group(1))
+_S = json.loads(re.search(r'const SINGLES = (\[.*?\]);\n', _ls, re.S).group(1))
+_wtk = {}
+for _src in ([x for x in _S if x.get('hgroup')], _P, [x for x in _S if x.get('vocab')], _S):
+    for x in _src:
+        _wtk.setdefault(str(x['grade']), {}).setdefault(str(x['week']), x['id'])
+_wtk = {g: dict(sorted(w.items())) for g, w in sorted(_wtk.items())}
+assert _wtk['1.6']['1'] == 'h16-answer-brought', _wtk.get('1.6')
+t = t.replace('__WTK__', json.dumps(_wtk, ensure_ascii=False))
 t = t.replace('__MEALDATA__', open('meal.json', encoding='utf-8').read().replace('</', '<\\/'))
 t = t.replace('__DATA__', open('berkeley.json', encoding='utf-8').read().replace('</', '<\\/'))
 for k,f in (('__PH_AM__','ph_am.jpg'),('__PH_LUNCH__','ph_lunch.jpg'),('__PH_PM__','ph_pm.jpg')):

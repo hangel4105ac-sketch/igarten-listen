@@ -431,16 +431,21 @@ let days = [], weekTabs = [], selWeek = null, selIso = null, note = "", loadedAt
 
 /* 시연용: 미리보기판에서는 정해 둔 날짜(또는 주소의 ?day=YYYY-MM-DD)를 오늘로 본다. 실제판에는 적용되지 않는다. */
 const FIXED_TODAY = (() => { if (CONFIG.API_URL) return ""; let q = ""; try { q = new URLSearchParams(location.search).get("day") || ""; } catch (e) {} return /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : CONFIG.DEMO_TODAY; })();
-/* Words to Know 듣기 페이지에서 학년·주차별 첫 쪽. 과제에 "Wonders Words to Know (Week n ...)"가 있으면 그 주의 첫 쪽을 연다. */
-const WTK_START = { "1.6": { 1: "h16-answer-brought", 2: "h16-brother-father", 3: "h16-children-month", 4: "h16-before-heard", 5: "h16-favorite-few" } };
+/* Words to Know 듣기 페이지에서 학년·주차별 첫 쪽. build.py가 듣기 페이지(index.html)의 자료에서 뽑아 넣는다.
+   과제 줄에 "Wonders Word(s)"가 있으면 버튼을 붙인다. 반마다 쓰는 표현이 달라 넓게 잡는다:
+   "Wonders Words to know (Week 1 …)", "wonders word week2", "Wonders Word(Genre 1.)".
+   그 학년의 듣기 페이지가 아직 없으면 버튼을 붙이지 않는다. */
+const WTK_START = {"1.1": {"1": "h-does-not-school", "2": "p10", "3": "p15", "4": "p20", "5": "p24"}, "1.3": {"1": "p29", "2": "p36", "3": "p43", "4": "p50", "5": "p55"}, "1.4": {"1": "h14-our-animal", "2": "h14-into-small", "3": "h14-more-find-start", "4": "h14-know-beautiful", "5": "h14-near-writes-found"}, "1.6": {"1": "h16-answer-brought", "2": "h16-brother-father", "3": "h16-children-month", "4": "h16-before-heard", "5": "h16-favorite-few"}, "2.1": {"1": "v21-aside-beat-chance"}};
 function wtkLink(d) {
-  const line = (d.hw.items.concat(d.hw.plain || [])).map(String).find(x => /Wonders\s+Words\s+to\s+Know/i.test(x));
+  const line = (d.hw.items.concat(d.hw.plain || [])).map(String).find(x => /wonders\s*words?\b/i.test(x));
   if (!line) return null;
-  const wk = (/Week\s*(\d)/i.exec(line) || [])[1];
+  const m = /(week|genre)\s*\.?\s*(\d)/i.exec(line) || [];
+  const unit = m[1] ? (m[1].toLowerCase() === "genre" ? "Genre" : "Week") : "", wk = m[2];
   let grade = "";
-  days.filter(x => x.week === d.week).concat(days).some(x => x.periods.some(p => { const m = /Wonders\s+(\d\.\d)/.exec(p.lines.join(" ")); if (m) grade = m[1]; return !!m; }));
-  const id = wk && WTK_START[grade] && WTK_START[grade][wk];
-  return { href: "./?from=portal" + (id ? "#" + id : "#toc"), label: (grade ? "Grade " + grade : "") + (wk ? " · Week " + wk : "") };
+  days.filter(x => x.week === d.week).concat(days).some(x => x.periods.some(p => { const g = /Wonders\s+(\d\.\d)/i.exec(p.lines.join(" ")); if (g) grade = g[1]; return !!g; }));
+  if (!WTK_START[grade]) return null;
+  const id = wk && WTK_START[grade][wk];
+  return { href: "./?from=portal" + (id ? "#" + id : "#toc"), label: "Grade " + grade + (wk ? " · " + unit + " " + wk : "") };
 }
 function todayIso() {
   if (FIXED_TODAY) return FIXED_TODAY;
