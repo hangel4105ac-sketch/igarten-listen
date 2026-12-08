@@ -501,7 +501,7 @@ function start(data) {
   const ag = /^i([567])-(\d)/.exec(data.className || ""), pill = $("age-pill");
   pill.hidden = !ag;
   if (ag) { pill.textContent = ag[1] + "세 " + ag[2] + "년차"; pill.style.background = { 5: "#8580C3", 6: "#5257AB", 7: "#273D93" }[ag[1]]; pill.style.color = ag[1] === "5" ? "#231F20" : "#fff"; }
-  $("month-name").textContent = data.month + "월 레슨플랜";
+  $("month-name").textContent = "";   /* 머리글의 "N월 레슨플랜" 표시는 뺌 (2026-12-08 원장 결정). 학생 로그인으로 합치면 이 자리에 아이 이름이 들어간다 */
   $("mode").textContent = LIVE ? "구글 시트에서 방금 불러온 내용" : (FIXED_TODAY ? "시연용 화면 · " + Number(FIXED_TODAY.slice(5, 7)) + "월 " + Number(FIXED_TODAY.slice(8)) + "일 기준" : "미리보기: 저장해 둔 레슨플랜 자료");
   $("mode").classList.toggle("live", LIVE);
   render(); renderHome(); goto("v-menu"); show("s-home");

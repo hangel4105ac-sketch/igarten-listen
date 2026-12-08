@@ -20,7 +20,7 @@ for _src in ([x for x in _S if x.get('hgroup')], _P, [x for x in _S if x.get('vo
         _wtk.setdefault(str(x['grade']), {}).setdefault(str(x['week']), x['id'])
 WTK_READY = ['1.1', '1.3', '1.4', '1.6']   # 완성되어 학부모에게 열어도 되는 학년만. Grade 2는 샘플 검토 중이라 뺀다(2026-12-05 원장 확인)
 _wtk = {g: dict(sorted(w.items())) for g, w in sorted(_wtk.items()) if g in WTK_READY}
-assert _wtk['1.6']['1'] == 'h16-answer-brought', _wtk.get('1.6')
+assert _wtk.get('1.6', {}).get('1', '').startswith('h16-'), _wtk.get('1.6')   # 쪽 id는 듣기 페이지가 바꿀 수 있어 값은 고정하지 않는다
 t = t.replace('__WTK__', json.dumps(_wtk, ensure_ascii=False))
 t = t.replace('__MEALDATA__', open('meal.json', encoding='utf-8').read().replace('</', '<\\/'))
 t = t.replace('__DATA__', open('berkeley.json', encoding='utf-8').read().replace('</', '<\\/'))
