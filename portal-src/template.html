@@ -59,8 +59,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 /* home */
 .head{background:var(--paper);padding:18px 20px 16px;display:flex;flex-direction:column;gap:14px}
 .head img.hlogo{width:132px;height:auto;display:block}
-.head .htop{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.head .kid{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--blue);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.head .kid{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--blue);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .head .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .head h2{margin:0;font-family:var(--en);font-weight:600;font-size:24px;line-height:1.2;color:var(--blue)}
 .head .age{font-size:13px;font-weight:700;color:#fff;background:var(--age);border-radius:999px;padding:4px 12px}
@@ -286,8 +285,8 @@ button.rowlink:first-child{border-top:0}
 <!-- 홈 -->
 <div class="screen" id="s-home">
   <div class="head">
-    <div class="htop"><img class="hlogo" src="__LOGO__" alt="아이가르텐"><button type="button" class="kid" id="kid-btn" data-go="v-apply" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="kid-name">아이 정보</span></button></div>
-    <div class="who"><h2 id="class-name"></h2><span class="age" id="age-pill" hidden></span><span class="sub" id="month-name"></span></div>
+    <img class="hlogo" src="__LOGO__" alt="아이가르텐">
+    <div class="who"><h2 id="class-name"></h2><span class="age" id="age-pill" hidden></span><span class="sub" id="month-name"></span><button type="button" class="kid" id="kid-btn" data-go="v-apply" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="kid-name">아이 정보</span></button></div>
   </div>
   <div class="bar"><span class="bt"><b id="view-title">과제 · 진도</b></span><button type="button" id="menu-btn">전체 메뉴</button></div>
   <div class="body view" id="v-menu">
@@ -514,7 +513,7 @@ function start(data) {
   selWeek = pick.week; selIso = pick.iso;
   $("class-name").textContent = data.className;
   const ag = /^i([567])-(\d)/.exec(data.className || ""), pill = $("age-pill");
-  pill.hidden = !ag;
+  pill.hidden = true;   /* 머리글의 "6세 2년차" 표시는 뺌 (2026-12-08 원장 결정) */
   if (ag) { pill.textContent = ag[1] + "세 " + ag[2] + "년차"; pill.style.background = { 5: "#8580C3", 6: "#5257AB", 7: "#273D93" }[ag[1]]; pill.style.color = ag[1] === "5" ? "#231F20" : "#fff"; }
   $("month-name").textContent = "";   /* 머리글의 "N월 레슨플랜" 표시는 뺌 (2026-12-08 원장 결정). 학생 로그인으로 합치면 이 자리에 아이 이름이 들어간다 */
   $("mode").textContent = LIVE ? "구글 시트에서 방금 불러온 내용" : (FIXED_TODAY ? "시연용 화면 · " + Number(FIXED_TODAY.slice(5, 7)) + "월 " + Number(FIXED_TODAY.slice(8)) + "일 기준" : "미리보기: 저장해 둔 레슨플랜 자료");
