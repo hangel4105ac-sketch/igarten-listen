@@ -139,6 +139,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .psteps{margin:0;padding:0;list-style:none;counter-reset:ps;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
 .psteps li{counter-increment:ps;display:flex;gap:8px;align-items:flex-start}
 .psteps li::before{content:counter(ps);flex:none;width:20px;height:20px;border-radius:50%;background:var(--surface);color:var(--blue);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pdesc{margin:-4px 0 0;font-size:13.5px;color:var(--muted)}
 .pnote{margin:0;font-size:12.5px;color:var(--muted)}
 .pbtns{display:flex;flex-wrap:wrap;gap:8px}
 .pbtn{flex:1 1 140px;min-height:48px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);font-weight:700;font-size:14px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -406,9 +407,10 @@ button.rowlink:first-child{border-top:0}
     <div class="info">어린이김치와 깍두기는 저염으로 만듭니다. 식단은 원의 일정과 시장 상황, 공급 여부에 따라 바뀔 수 있습니다. 원산지가 궁금하시면 원으로 문의해 주세요.</div>
   </div>
   <div class="body view" id="v-learn">
-    <p class="sec">리딩 프로그램</p>
+    <p class="sec">iGround 다독 프로그램</p>
     <section class="prog">
       <div class="prog-h"><h3 lang="en">iGarten e-Library</h3><span class="ptag">웹사이트</span></div>
+      <p class="pdesc">러닝포털 e-Library에서 책을 읽고 퀴즈를 풉니다.</p>
       <ol class="psteps"><li>아래 버튼으로 러닝포털을 엽니다.</li><li>학생 · 아이가르텐을 골라 로그인합니다.</li><li>지도에서 책 모양 건물을 누릅니다.</li></ol>
       <div class="pbtns">
         <a class="pbtn main" href="https://learning.chungdahm.com/ig/main" target="_blank" rel="noopener">e-Library 열기</a>
@@ -416,8 +418,9 @@ button.rowlink:first-child{border-top:0}
       </div>
     </section>
     <section class="prog">
-      <div class="prog-h"><h3 lang="en">Bookr Class</h3><span class="ptag">앱</span></div>
-      <ol class="psteps"><li>휴대폰이나 태블릿에서 Bookr Class 앱을 엽니다.</li><li>원에서 받은 아이 QR 카드를 스캔하거나 Student code를 입력합니다.</li></ol>
+      <div class="prog-h"><h3 lang="en">BOOKR Class</h3><span class="ptag">앱</span></div>
+      <p class="pdesc">BOOKR e-Book을 읽고 Activity를 합니다.</p>
+      <ol class="psteps"><li>휴대폰이나 태블릿에서 BOOKR Class 앱을 엽니다.</li><li>원에서 받은 아이 QR 카드를 스캔하거나 Student code를 입력합니다.</li></ol>
       <p class="pnote">앱이 없으면 아래에서 먼저 받아 주세요.</p>
       <div class="pbtns">
         <a class="pbtn" href="https://apps.apple.com/app/id1478717573" target="_blank" rel="noopener">아이폰 앱 받기</a>
@@ -425,15 +428,19 @@ button.rowlink:first-child{border-top:0}
       </div>
     </section>
     <section class="prog">
+      <div class="prog-h"><h3 lang="en">i-Story</h3><span class="ptag">앱</span></div>
+      <p class="pdesc">수업에서 읽은 Reading Project 책을 i-Story 앱에서 다시 읽습니다.</p>
+    </section>
+    <section class="prog">
       <div class="prog-h"><h3>르네상스 AR</h3><span class="ptag">웹사이트</span></div>
-      <ol class="psteps"><li>책을 읽은 뒤 아래 버튼으로 르네상스 로그인 화면을 엽니다.</li><li>원에서 안내받은 아이디와 비밀번호로 로그인합니다.</li><li>읽은 책의 AR 퀴즈를 풉니다.</li></ol>
+      <p class="pdesc">대여한 책을 읽고 AR 사이트에서 퀴즈를 풉니다.</p>
+      <ol class="psteps"><li>대여한 책을 읽은 뒤 아래 버튼으로 르네상스 로그인 화면을 엽니다.</li><li>원에서 안내받은 아이디와 비밀번호로 로그인합니다.</li><li>읽은 책의 AR 퀴즈를 풉니다.</li></ol>
       <div class="pbtns">
         <a class="pbtn main" href="https://global-zone60.renaissance-go.com/welcomeportal/rpna75h" target="_blank" rel="noopener">AR 퀴즈 풀러 가기</a>
       </div>
     </section>
-    <p class="sec">온라인 학습</p>
+    <p class="sec">과제</p>
     <div class="rows">
-      <button type="button" class="rowlink" data-go="v-online"><span class="rt"><b>온라인 과제</b><span>숙제 · 라이팅 · 테스트를 풀고 선생님 피드백을 확인합니다</span></span><span class="go">열기</span></button>
       <a class="rowlink" href="./?from=portal"><span class="rt"><b>Wonders Words to Know</b><span>이번 주 단어를 듣고 따라 말합니다</span></span><span class="go">열기</span></a>
     </div>
     <p class="sec">교재별 자료</p>
