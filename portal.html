@@ -79,6 +79,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .days button[aria-pressed="true"] .dow{color:#fff}
 .days button.today{outline:2px solid var(--blue);outline-offset:-2px}
 .when{font-size:14px;font-weight:700;color:var(--blue);margin:0}
+.pmode{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.pmode button{border:0;background:none;border-radius:999px;min-height:40px;font-weight:500;color:var(--ink)}
+.pmode button[aria-pressed="true"]{background:var(--blue);color:#fff;font-weight:700}
+#weekview{display:flex;flex-direction:column;gap:12px}
+.wday{background:var(--paper);border-radius:20px;overflow:hidden}
+.wday.today{outline:2px solid var(--blue);outline-offset:-2px}
+.wday>h4{margin:0;padding:14px 16px 10px;font-size:16px;color:var(--blue);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wday>h4 em{font-style:normal;font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:2px 9px}
+.wday .wsec{padding:0 16px 12px}
+.wday .wsec>b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.wday .wsec .hw{margin:0}
+.wday .wsec .plain{margin:0}
+.wday .periods{border-top:1px solid var(--line);border-radius:0;background:none}
+.wday .hw-go{margin-top:10px}
 .card{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .card h3{margin:0;font-size:16px}
@@ -348,15 +362,16 @@ button.rowlink:first-child{border-top:0}
     <button class="link" id="staff-exit" type="button">학부모 화면으로</button>
   </div>
   <div class="body view on" id="v-plan">
-    <div class="mode" id="mode"></div>
-    <div class="next" id="next" hidden></div>
+    <div class="mode" id="mode" hidden></div>
     <div class="weeks" id="weeks" role="group" aria-label="주차 선택"></div>
+    <div class="pmode" id="pmode" role="group" aria-label="보기 방식"><button type="button" data-m="day">하루씩</button><button type="button" data-m="week">한 주 전체</button></div>
     <div class="days" id="days" role="group" aria-label="요일 선택"></div>
     <p class="when" id="when"></p>
     <div class="card" id="hw-card"></div>
     <div class="quiz" id="quiz" hidden></div>
     <p class="sec" id="sec-title"></p>
     <div class="periods" id="periods"></div>
+    <div id="weekview" hidden></div>
     <div class="note" id="note" hidden></div>
     <p class="foot" id="foot"></p>
   </div>
@@ -521,13 +536,23 @@ function start(data) {
   $("mode").classList.toggle("live", LIVE);
   render(); renderHome(); goto("v-menu"); show("s-home");
 }
+let planMode = null;   /* 과제·진도: 하루씩("day") / 한 주 전체("week") */
 function render() {
+  if (!planMode) { try { planMode = sessionStorage.getItem(SK + "ig-pmode") === "week" ? "week" : "day"; } catch (e) { planMode = "day"; } }
   const t = todayIso(), wk = days.filter(d => d.week === selWeek), d = days.find(x => x.iso === selIso) || wk[0];
   $("weeks").innerHTML = weekTabs.map(w => `<button type="button" data-w="${w.key}" aria-pressed="${w.key === selWeek}">${w.label}</button>`).join("");
   $("days").innerHTML = wk.map(x => `<button type="button" data-iso="${x.iso}" class="${x.iso === t ? "today" : ""}" aria-pressed="${x.iso === d.iso}"><span class="dow">${x.dow}</span><span class="dt">${x.mo}/${x.dd}</span></button>`).join("");
-  const next = days.find(x => x.iso > t && x.periods.length);
-  $("next").hidden = !next;
-  if (next) $("next").innerHTML = `<span>다음 등원일 <b>${next.mo}월 ${next.dd}일 (${next.dow})</b></span>${next.dress ? `<span class="chip">복장 · ${esc(next.dress)}</span>` : ""}`;
+  const isWeek = planMode === "week";
+  $("pmode").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === planMode)));
+  ["days", "when", "hw-card", "sec-title", "periods"].forEach(id => { $(id).style.display = isWeek ? "none" : ""; });
+  $("weekview").hidden = !isWeek;
+  if (isWeek) $("weekview").innerHTML = wk.map(x => {
+    const wl2 = wtkLink(x);
+    const hw = x.hw.items.length ? `<ol class="hw">${x.hw.items.map(i => `<li>${esc(i)}</li>`).join("")}</ol>` : x.hw.plain ? `<p class="plain">${esc(x.hw.plain)}</p>` : `<p class="hint" style="text-align:left;margin:0">등록된 과제가 없습니다.</p>`;
+    const go = wl2 ? `<a class="hw-go" href="${wl2.href}"><span><b>Wonders Words to Know</b><small>${esc(wl2.label ? wl2.label + " 단어 듣고 따라 말하기" : "단어 듣고 따라 말하기")}</small></span><span class="go">열기</span></a>` : "";
+    const ps = x.periods.length ? x.periods.map(p => `<div class="period"><div class="n">${p.n}</div><div class="t"><div class="subj">${esc(p.subj || "")}${p.time ? `<span class="tag">${esc(p.time)}</span>` : ""}</div>${p.lines.map(l => `<div class="line${QUIZ_RE.test(l) ? " q" : ""}">${esc(l)}</div>`).join("")}</div></div>`).join("") : `<div class="period"><div class="t"><div class="subj">수업이 없는 날입니다</div></div></div>`;
+    return `<section class="wday${x.iso === t ? " today" : ""}"><h4>${x.mo}/${x.dd} (${x.dow})${x.iso === t ? "<em>오늘</em>" : ""}${x.dress ? `<span class="tag">복장 · ${esc(x.dress)}</span>` : ""}</h4><div class="wsec"><b>수업 후 과제</b>${hw}${go}</div><div class="periods">${ps}</div></section>`;
+  }).join("");
   $("when").textContent = (d.iso === t ? "오늘 · " : "") + d.mo + "월 " + d.dd + "일 (" + d.dow + ")";
   let h = `<div class="card-top"><h3>${d.mo}/${d.dd} (${d.dow}) 수업 후 과제</h3></div>`;
   if (d.hw.items.length) h += `<ol class="hw">${d.hw.items.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
@@ -549,6 +574,7 @@ function render() {
 }
 $("weeks").onclick = e => { const b = e.target.closest("button"); if (!b) return; selWeek = +b.dataset.w; const wk = days.filter(d => d.week === selWeek), def = latestDay(); selIso = (wk.find(d => d.iso === def.iso) || wk[0]).iso; render(); };
 $("days").onclick = e => { const b = e.target.closest("button"); if (!b) return; selIso = b.dataset.iso; render(); };
+$("pmode").onclick = e => { const b = e.target.closest("button"); if (!b) return; planMode = b.dataset.m; try { sessionStorage.setItem(SK + "ig-pmode", planMode); } catch (e2) {} render(); };
 $("logout").onclick = () => { try { sessionStorage.removeItem(SK + "ig-code"); sessionStorage.removeItem(SK + "ig-view"); } catch (e) {} $("code").value = ""; userCode = ""; medSent = []; $("login-msg").textContent = ""; show("s-login"); };
 /* ----- 식단 ----- */
 let mealIso = null;
