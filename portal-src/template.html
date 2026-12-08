@@ -36,8 +36,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 #s-login{background:linear-gradient(180deg,var(--night-100) 0%,var(--night-200) 58%,var(--night-300) 100%);color:#fff}
 .login-form{padding:32px 28px 0;display:flex;flex-direction:column;gap:16px;flex:1 0 auto;position:relative;z-index:1}
 .login-logo{width:148px;height:auto;display:block}
-.login-head{margin-top:auto}.login-form>:last-child{margin-bottom:auto}
-.login-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:8px;padding-top:clamp(12px,8vh,72px)}
+.login-form>*{order:2}.login-form>.login-logo{order:0}.login-form::before{content:"";order:1;flex:1 1 0}.login-form::after{content:"";order:3;flex:2.6 1 0}
+.login-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:8px;padding-top:clamp(8px,4vh,36px)}
 #s-login .msg:empty{display:none}
 .login-head img{width:148px;height:auto;display:block;margin-bottom:14px}
 .dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:999px;display:block}
