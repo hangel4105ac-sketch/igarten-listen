@@ -165,7 +165,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .orig img{width:820px;max-width:none;display:block}
 .bar{background:var(--blue);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:2;min-height:64px}
 .bar .bt{display:flex;align-items:center;gap:12px;min-width:0}
-.bar .bt::before{content:"";flex:none;width:22px;height:4px;border-radius:999px;background:#fff}
+.bar .bt .bi{flex:none;display:flex;color:#fff}
+.bar .bt .bi svg{width:24px;height:24px}
 .bar b{font-size:18px;color:#fff}
 .bar button{border:0;border-radius:999px;background:#fff;color:var(--blue);font-weight:700;padding:8px 16px;min-height:42px}
 .bar button:focus-visible{outline-color:#fff}
@@ -288,7 +289,7 @@ button.rowlink:first-child{border-top:0}
     <img class="hlogo" src="__LOGO__" alt="아이가르텐">
     <div class="who"><h2 id="class-name"></h2><span class="age" id="age-pill" hidden></span><span class="sub" id="month-name"></span><button type="button" class="kid" id="kid-btn" data-go="v-apply" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="kid-name">아이 정보</span></button></div>
   </div>
-  <div class="bar"><span class="bt"><b id="view-title">과제 · 진도</b></span><button type="button" id="menu-btn">전체 메뉴</button></div>
+  <div class="bar"><span class="bt"><span class="bi" id="view-ico" aria-hidden="true"></span><b id="view-title">과제 · 진도</b></span><button type="button" id="menu-btn">전체 메뉴</button></div>
   <div class="body view" id="v-menu">
     <div class="next" id="home-next" hidden></div>
     <div class="tiles" id="tiles">
@@ -608,6 +609,10 @@ function goto(v) {
   if (v === "v-online") renderOnline();
   document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === v));
   $("view-title").textContent = TITLES[v] || "";
+  /* 제목 앞 아이콘: 전체 메뉴의 그 메뉴 아이콘과 같은 그림을 흰색으로 쓴다 */
+  const ICO = { "v-menu": '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', "v-apply": '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', "v-staff": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 5a3.5 3.5 0 0 1 0 6.5M18 15c2 .7 3 2.3 3.5 5"/>' };
+  const tile = document.querySelector('#tiles .tile[data-v="' + (v === "v-online" ? "v-learn" : v) + '"] svg');
+  $("view-ico").innerHTML = tile ? tile.outerHTML : (ICO[v] ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICO[v] + "</svg>" : "");
   $("menu-btn").hidden = v === "v-menu" || v === "v-staff";
   if (v === "v-staff") renderStaff();
   if (v === "v-meal") renderMeal();
