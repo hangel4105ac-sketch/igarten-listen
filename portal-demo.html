@@ -175,6 +175,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .tile b{font-size:17px;color:var(--ink)}
 .tile span{font-size:12.5px;color:var(--muted)}
 .notecard{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tcard{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.tcard .ttop{display:flex;gap:14px;align-items:flex-start}
+.tcard .tph{flex:none;width:76px;height:76px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tcard .tph img{width:100%;height:100%;object-fit:cover;display:block}
+.tcard .tinfo{min-width:0;display:flex;flex-direction:column;gap:6px}
+.tcard .tname{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tcard .tname b{font-family:var(--en);font-weight:600;font-size:19px;color:var(--blue)}
+.tcard .trole{font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:3px 10px}
+.tcard ul{margin:0;padding:0;list-style:none;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.tcard .thello{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.tcard .thello b{font-size:12.5px;color:var(--blue)}
+.tcard .thello p{margin:0;font-size:14.5px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.tcard .thello p.empty{color:var(--muted);font-size:13.5px}
 .notecard .meta{font-size:12.5px;color:var(--muted)}
 .notecard h3{margin:0;font-size:16px}
 .notecard p{margin:0;font-size:14.5px;white-space:pre-line;overflow-wrap:anywhere}
@@ -407,7 +420,7 @@ button.rowlink:first-child{border-top:0}
   </div>
   <div class="body view" id="v-class">
     <p class="sec">선생님 소개</p>
-    <div class="info" id="teacher-box">담임 선생님 소개가 이 자리에 표시됩니다.</div>
+    <div id="teacher-box" style="display:flex;flex-direction:column;gap:12px"></div>
     <p class="sec">앨범</p>
     <div class="rows">
       <a class="rowlink" href="#" data-k="k9" target="_blank" rel="noopener"><span class="rt"><b>Berkeley반 앨범</b><span>수업 사진 · i-Play · i-Story 공연</span></span><span class="go">열기</span></a>
@@ -590,6 +603,7 @@ function goto(v) {
   keep("ig-view", v);
   if (v === "v-cal") { renderCal(); const n = document.getElementById("cal-now"); if (n) setTimeout(() => n.scrollIntoView({ block: "start" }), 0); }
   if (v === "v-notice") renderNotice();
+  if (v === "v-class") renderTeachers();
   if (v === "v-apply") renderApply();
   if (v === "v-online") renderOnline();
   document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === v));
@@ -882,6 +896,23 @@ $("apply-body").addEventListener("submit", e => {
 });
 $("kid-btn").hidden = !SHOW_KID;
 try { $("kid-name").textContent = (KID && KID.name) || "아이 정보"; } catch (e) {}
+/* ----- 선생님 소개 (우리 반). 사진·프로필·인사말은 서버의 반·담임 정보에서 받는다(A-2).
+   한 사람: { name, role, lines: [프로필 줄], photo: 사진 주소, hello: 인사말 }. 선생님 정보는 공개 파일에 넣지 않는다. */
+let TEACHERS = null;
+const TEACHERS_SAMPLE = [
+  { name: "Teacher A", role: "원어민 담임", lines: ["예시 · 출신 학교와 전공", "예시 · 자격", "예시 · 교육경력"], photo: "", hello: "" },
+  { name: "Teacher B", role: "한국인 담임", lines: ["예시 · 출신 학교와 전공", "예시 · 자격", "예시 · 교육경력"], photo: "", hello: "예시 인사말입니다. 선생님이 직접 쓴 인사말이 이 자리에 표시됩니다." }
+];
+function teacherCard(t, sample) {
+  const ph = t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.name)} 선생님 사진">` : '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+  const hello = t.hello ? `<div class="thello"><b>인사말</b><p>${esc(t.hello)}</p></div>` : (sample ? '<div class="thello"><b>인사말</b><p class="empty">선생님이 인사말을 쓰면 이 자리에 표시됩니다.</p></div>' : "");
+  return `<div class="tcard"><div class="ttop"><div class="tph">${ph}</div><div class="tinfo"><div class="tname"><b>${esc(t.name)}</b>${t.role ? `<span class="trole">${esc(t.role)}</span>` : ""}</div><ul>${(t.lines || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>${hello}</div>`;
+}
+function renderTeachers() {
+  const box = $("teacher-box");
+  if (TEACHERS && TEACHERS.length) { box.innerHTML = TEACHERS.map(t => teacherCard(t, false)).join(""); return; }
+  box.innerHTML = LIVE ? '<div class="info">담임 선생님 소개가 이 자리에 표시됩니다.</div>' : TEACHERS_SAMPLE.map(t => teacherCard(t, true)).join("");
+}
 /* ----- 공지사항: 원에서 여러 반에 함께 알리는 글. 알림장(담임 → 우리 반)과 메뉴를 나눈다. 서버 기능(A-2)이 열리면 연결한다. ----- */
 function renderNotice() {
   $("notice-list").innerHTML = LIVE ? '<p class="foot" style="text-align:left">등록된 공지사항이 없습니다.</p>'
