@@ -280,7 +280,7 @@ button.rowlink:first-child{border-top:0}
   <div class="body view" id="v-menu">
     <div class="next" id="home-next" hidden></div>
     <div class="tiles" id="tiles">
-      <button type="button" class="tile" data-v="v-class"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></span><b>우리 반</b><span>앨범 · 특별활동 · 안내문</span></button>
+      <button type="button" class="tile" data-v="v-class"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></span><b>우리 반</b><span>선생님 소개 · 앨범</span></button>
       <button type="button" class="tile" data-v="v-notes"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><b>알림장</b><span>선생님이 보낸 소식</span></button>
       <button type="button" class="tile" data-v="v-plan"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><b>과제 · 진도</b><span id="tile-plan">수업 후 과제와 주간 레슨플랜</span></button>
       <button type="button" class="tile" data-v="v-learn"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span><b>학습</b><span>리딩 · 학습 콘텐츠 · 학습자료</span></button>
@@ -384,6 +384,17 @@ button.rowlink:first-child{border-top:0}
       <a class="rowlink" href="#" data-k="k7" target="_blank" rel="noopener"><span class="rt"><b>i-Story Sing &amp; Dance</b></span><span class="go">열기</span></a>
       <a class="rowlink" href="#" data-k="k8" target="_blank" rel="noopener"><span class="rt"><b>Phonics Monster ASAP</b></span><span class="go">열기</span></a>
     </div>
+    <p class="sec">특별활동 자료</p>
+    <div class="rows">
+      <a class="rowlink" href="#" data-k="k11" target="_blank" rel="noopener"><span class="rt"><b>Gym</b></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k12" target="_blank" rel="noopener"><span class="rt"><b>Kindermusik</b></span><span class="go">열기</span></a>
+      <a class="rowlink" href="#" data-k="k13" target="_blank" rel="noopener"><span class="rt"><b>Violin</b></span><span class="go">열기</span></a>
+    </div>
+    <p class="sec">안내문</p>
+    <div class="rows">
+      <a class="rowlink" href="#" data-k="k15" target="_blank" rel="noopener"><span class="rt"><b>Homework 안내문</b></span><span class="go">보기</span></a>
+      <a class="rowlink" href="#" data-k="k16" target="_blank" rel="noopener"><span class="rt"><b>Quiz &amp; Test 안내문</b></span><span class="go">보기</span></a>
+    </div>
   </div>
   <div class="body view" id="v-online"><div id="on-body" style="display:flex;flex-direction:column;gap:14px"></div></div>
   <div class="body view" id="v-apply">
@@ -396,27 +407,12 @@ button.rowlink:first-child{border-top:0}
     <div class="info">대체휴일과 임시공휴일을 포함한 공휴일은 휴강합니다. 일정이 바뀌면 알림장으로 안내드립니다.</div>
   </div>
   <div class="body view" id="v-class">
+    <p class="sec">선생님 소개</p>
+    <div class="info" id="teacher-box">담임 선생님 소개가 이 자리에 표시됩니다.</div>
     <p class="sec">앨범</p>
     <div class="rows">
       <a class="rowlink" href="#" data-k="k9" target="_blank" rel="noopener"><span class="rt"><b>Berkeley반 앨범</b><span>수업 사진 · i-Play · i-Story 공연</span></span><span class="go">열기</span></a>
       <a class="rowlink" href="#" data-k="k10" target="_blank" rel="noopener"><span class="rt"><b>6세 방과후수업 앨범</b></span><span class="go">열기</span></a>
-    </div>
-    <p class="sec">특별활동 자료</p>
-    <div class="rows">
-      <a class="rowlink" href="#" data-k="k11" target="_blank" rel="noopener"><span class="rt"><b>Gym</b></span><span class="go">열기</span></a>
-      <a class="rowlink" href="#" data-k="k12" target="_blank" rel="noopener"><span class="rt"><b>Kindermusik</b></span><span class="go">열기</span></a>
-      <a class="rowlink" href="#" data-k="k13" target="_blank" rel="noopener"><span class="rt"><b>Violin</b></span><span class="go">열기</span></a>
-    </div>
-    <p class="sec">안내문</p>
-    <div class="rows">
-      <a class="rowlink" href="#" id="cal-open"><span class="rt"><b>학사일정</b><span>2026 2학기 · 2027 1학기</span></span><span class="go">보기</span></a>
-      <a class="rowlink" href="#" data-k="k15" target="_blank" rel="noopener"><span class="rt"><b>Homework 안내문</b></span><span class="go">보기</span></a>
-      <a class="rowlink" href="#" data-k="k16" target="_blank" rel="noopener"><span class="rt"><b>Quiz &amp; Test 안내문</b></span><span class="go">보기</span></a>
-    </div>
-    <p class="sec">알림장 · 투약의뢰</p>
-    <div class="rows">
-      <button type="button" class="rowlink" data-go="v-notes" style="border:0;background:none;font:inherit;text-align:left;width:100%;cursor:pointer"><span class="rt"><b>알림장</b><span>선생님이 보낸 소식</span></span><span class="go">열기</span></button>
-      <button type="button" class="rowlink" data-go="v-med" style="border:0;border-top:1px solid var(--line);background:none;font:inherit;text-align:left;width:100%;cursor:pointer"><span class="rt"><b>투약의뢰서</b><span>약을 보낼 때 작성</span></span><span class="go">열기</span></button>
     </div>
   </div>
 </div>
@@ -593,7 +589,7 @@ const SK = CONFIG.PUBLIC_DEMO ? "demo-" : "";
 function keep(k, v) { try { if (v == null) return sessionStorage.getItem(SK + k); sessionStorage.setItem(SK + k, v); } catch (e) { return null; } }
 function goto(v) {
   keep("ig-view", v);
-  if (v === "v-cal") renderCal();
+  if (v === "v-cal") { renderCal(); const n = document.getElementById("cal-now"); if (n) setTimeout(() => n.scrollIntoView({ block: "start" }), 0); }
   if (v === "v-notice") renderNotice();
   if (v === "v-apply") renderApply();
   if (v === "v-online") renderOnline();
@@ -615,7 +611,7 @@ function renderCal() {
     return `<section class="smonth${now ? " now" : ""}"${now ? ' id="cal-now"' : ""}><h4><b>${mo.m}월</b><span>${mo.y}</span>${now ? "<em>이번 달</em>" : ""}</h4>` + mo.items.map(it => `<div class="sitem ${it[2]}"><span class="sd">${esc(it[0]) || "기간 중"}</span><span class="stx">${esc(it[1])}</span></div>`).join("") + `</section>`;
   }).join("")).join("");
 }
-$("cal-open").onclick = e => { e.preventDefault(); renderCal(); goto("v-cal"); const n = document.getElementById("cal-now"); if (n) n.scrollIntoView({ block: "start" }); };
+
 $("tiles").onclick = e => { const b = e.target.closest(".tile"); if (b) goto(b.dataset.v); };
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) goto(b.dataset.go); });
 async function api(payload) {
