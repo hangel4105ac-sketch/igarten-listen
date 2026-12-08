@@ -903,6 +903,11 @@ const TEACHERS_SAMPLE = [
   { name: "Teacher A", role: "원어민 담임", lines: ["예시 · 출신 학교와 전공", "예시 · 자격", "예시 · 교육경력"], photo: "", hello: "" },
   { name: "Teacher B", role: "한국인 담임", lines: ["예시 · 출신 학교와 전공", "예시 · 자격", "예시 · 교육경력"], photo: "", hello: "예시 인사말입니다. 선생님이 직접 쓴 인사말이 이 자리에 표시됩니다." }
 ];
+/* 시험판(Berkeley반): 서버 연결 전까지 실제 포털에만 보여 준다(2026-12-08 원장 승인). 서버에서 받게 되면 이 값과 teachers/ 폴더의 사진을 지운다. */
+const TEACHERS_PILOT = [
+  { name: "Jordan F.", role: "원어민 담임", lines: ["캐나다 요크대 역사학", "TEFL", "교육경력 7년"], photo: "teachers/Berkeley_JordanF_400.jpg", hello: "" },
+  { name: "Rosie", role: "한국인 담임", lines: ["세명대 영어과 · 방통대 유아교육과", "TESOL", "교육경력 14년"], photo: "teachers/Berkeley_Rosie_400.jpg", hello: "" }
+];
 function teacherCard(t, sample) {
   const ph = t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.name)} 선생님 사진">` : '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   const hello = t.hello ? `<div class="thello"><b>인사말</b><p>${esc(t.hello)}</p></div>` : (sample ? '<div class="thello"><b>인사말</b><p class="empty">선생님이 인사말을 쓰면 이 자리에 표시됩니다.</p></div>' : "");
@@ -911,7 +916,7 @@ function teacherCard(t, sample) {
 function renderTeachers() {
   const box = $("teacher-box");
   if (TEACHERS && TEACHERS.length) { box.innerHTML = TEACHERS.map(t => teacherCard(t, false)).join(""); return; }
-  box.innerHTML = LIVE ? '<div class="info">담임 선생님 소개가 이 자리에 표시됩니다.</div>' : TEACHERS_SAMPLE.map(t => teacherCard(t, true)).join("");
+  box.innerHTML = LIVE ? TEACHERS_PILOT.map(t => teacherCard(t, false)).join("") : TEACHERS_SAMPLE.map(t => teacherCard(t, true)).join("");
 }
 /* ----- 공지사항: 원에서 여러 반에 함께 알리는 글. 알림장(담임 → 우리 반)과 메뉴를 나눈다. 서버 기능(A-2)이 열리면 연결한다. ----- */
 function renderNotice() {
