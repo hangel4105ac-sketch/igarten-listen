@@ -178,9 +178,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .notecard{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .tcard{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px}
 .tcard .ttop{display:flex;gap:14px;align-items:flex-start}
-.tcard .tph{flex:none;width:76px;height:76px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tcard .tph{flex:none;width:92px;height:92px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tcard .tph img{width:100%;height:100%;object-fit:cover;display:block}
-.tcard .tinfo{min-width:0;display:flex;flex-direction:column;gap:6px}
+.tcard .tinfo{min-width:0;display:flex;flex-direction:column;gap:8px;justify-content:center;min-height:92px}
 .tcard .tname{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tcard .tname b{font-family:var(--en);font-weight:600;font-size:19px;color:var(--blue)}
 .tcard .trole{font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:3px 10px}
@@ -911,8 +911,11 @@ const TEACHERS_PILOT = [
 ];
 function teacherCard(t, sample) {
   const ph = t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.name)} 선생님 사진">` : '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
-  const hello = t.hello ? `<div class="thello"><b>인사말</b><p>${esc(t.hello)}</p></div>` : (sample ? '<div class="thello"><b>인사말</b><p class="empty">선생님이 인사말을 쓰면 이 자리에 표시됩니다.</p></div>' : "");
-  return `<div class="tcard"><div class="ttop"><div class="tph">${ph}</div><div class="tinfo"><div class="tname"><b>${esc(t.name)}</b>${t.role ? `<span class="trole">${esc(t.role)}</span>` : ""}</div><ul>${(t.lines || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>${hello}</div>`;
+  /* 인사말 칸은 선생님마다 프로필 아래에 항상 둔다. 아직 쓰지 않았으면 안내 문구가 보인다. */
+  const hello = `<div class="thello"><b>${esc(t.name)} 선생님의 인사말</b>${t.hello ? `<p>${esc(t.hello)}</p>` : `<p class="empty">${sample ? "선생님이 직접 쓴 인사말이 이 자리에 표시됩니다." : "인사말을 준비하고 있습니다."}</p>`}</div>`;
+  /* 프로필은 두 줄: 첫 줄은 학교·전공, 둘째 줄은 나머지(자격, 경력)를 가운뎃점으로 잇는다. */
+  const ls = (t.lines || []).filter(Boolean), two = ls.length > 2 ? [ls[0], ls.slice(1).join(" · ")] : ls;
+  return `<div class="tcard"><div class="ttop"><div class="tph">${ph}</div><div class="tinfo"><div class="tname"><b>${esc(t.name)}</b>${t.role ? `<span class="trole">${esc(t.role)}</span>` : ""}</div><ul>${two.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>${hello}</div>`;
 }
 function renderTeachers() {
   const box = $("teacher-box");
