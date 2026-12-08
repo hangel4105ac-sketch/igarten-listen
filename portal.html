@@ -141,6 +141,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .psteps li{counter-increment:ps;display:flex;gap:8px;align-items:flex-start}
 .psteps li::before{content:counter(ps);flex:none;width:20px;height:20px;border-radius:50%;background:var(--surface);color:var(--blue);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .pdesc{margin:-4px 0 0;font-size:13.5px;color:var(--muted)}
+.pvids{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;font-size:13.5px}.pvids b{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.pvids a{color:var(--blue);font-weight:700;text-decoration:none;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px}.pvids a::after{content:"영상 보기";flex:none;font-size:12px;font-weight:700;border:1px solid var(--blue);border-radius:999px;padding:2px 9px}
 .pnote{margin:0;font-size:12.5px;color:var(--muted)}
 .pbtns{display:flex;flex-wrap:wrap;gap:8px}
 .pbtn{flex:1 1 140px;min-height:48px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);font-weight:700;font-size:14px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -421,11 +423,16 @@ button.rowlink:first-child{border-top:0}
     <section class="prog">
       <div class="prog-h"><h3 lang="en">BOOKR Class</h3><span class="ptag">앱</span></div>
       <p class="pdesc">BOOKR e-Book을 읽고 Activity를 합니다.</p>
-      <ol class="psteps"><li>휴대폰이나 태블릿에서 BOOKR Class 앱을 엽니다.</li><li>원에서 받은 아이 QR 카드를 스캔하거나 Student code를 입력합니다.</li></ol>
+      <ol class="psteps"><li>휴대폰이나 태블릿에서 BOOKR Class 앱을 엽니다.</li><li>"Sign In With Student Code"를 누르고, 원에서 받은 학습쿠폰의 QR코드를 스캔하거나 Student code를 입력합니다.</li></ol>
       <p class="pnote">앱이 없으면 아래에서 먼저 받아 주세요.</p>
       <div class="pbtns">
         <a class="pbtn" href="https://apps.apple.com/app/id1478717573" target="_blank" rel="noopener">아이폰 앱 받기</a>
         <a class="pbtn" href="https://play.google.com/store/apps/details?id=com.bookrclass.edu" target="_blank" rel="noopener">안드로이드 앱 받기</a>
+      </div>
+      <div class="pvids"><b>사용 방법 영상</b>
+        <a href="https://www.youtube.com/watch?v=MEuG5zkouN4" target="_blank" rel="noopener">앱 다운로드 및 로그인</a>
+        <a href="https://www.youtube.com/watch?v=ZPpLZZukt7E" target="_blank" rel="noopener">학습쿠폰의 QR코드로 접속하기</a>
+        <a href="https://www.youtube.com/watch?v=90fx_N6iGzI" target="_blank" rel="noopener">숙제 및 퀴즈 확인하기</a>
       </div>
     </section>
     <section class="prog" id="prog-istory" hidden>
