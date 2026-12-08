@@ -427,9 +427,10 @@ button.rowlink:first-child{border-top:0}
         <a class="pbtn" href="https://play.google.com/store/apps/details?id=com.bookrclass.edu" target="_blank" rel="noopener">안드로이드 앱 받기</a>
       </div>
     </section>
-    <section class="prog">
+    <section class="prog" id="prog-istory" hidden>
       <div class="prog-h"><h3 lang="en">i-Story</h3><span class="ptag">앱</span></div>
       <p class="pdesc">수업에서 읽은 Reading Project 책을 i-Story 앱에서 다시 읽습니다.</p>
+      <p class="pnote" id="istory-when"></p>
     </section>
     <section class="prog">
       <div class="prog-h"><h3>르네상스 AR</h3><span class="ptag">웹사이트</span></div>
@@ -866,7 +867,15 @@ async function onOpen(u) {
   } catch (e) { onList(); toast("연결하지 못했습니다. 인터넷 연결을 확인해 주세요."); }
 }
 /* ----- 첫 화면: 전체 메뉴. 각 칸에 오늘 기준 요약을 한 줄씩 보여준다 ----- */
+/* i-Story는 책이 끝나 집으로 보낼 때만 나가는 과제다. 이번 주 레슨플랜의 과제에 i-Story가 있을 때만 학습 화면에 카드를 보인다(2026-12-08 원장 확인). */
+function renderIStory() {
+  const el = $("prog-istory"); if (!el) return;
+  const cur = latestDay(), hit = cur ? days.filter(d => d.week === cur.week && /i\s*-?\s*story/i.test(d.hw.items.join(" ") + " " + d.hw.plain)) : [];
+  el.hidden = !hit.length;
+  $("istory-when").textContent = hit.length ? "이번 주 과제 · " + hit.map(d => `${d.mo}/${d.dd} (${d.dow})`).join(", ") : "";
+}
 function renderHome() {
+  renderIStory();
   const t = todayIso(), d = latestDay(), next = days.find(x => x.iso > t && x.periods.length);
   $("home-next").hidden = !next;
   if (next) $("home-next").innerHTML = `<span>다음 등원일 <b>${next.mo}월 ${next.dd}일 (${next.dow})</b></span>${next.dress ? `<span class="chip">복장 · ${esc(next.dress)}</span>` : ""}`;
