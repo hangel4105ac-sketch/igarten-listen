@@ -104,11 +104,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .periods{background:var(--paper);border-radius:20px;display:flex;flex-direction:column}
 .period{padding:12px 16px;display:flex;gap:12px;border-top:1px solid var(--line)}
 .period:first-child{border-top:0}
-.period .n{flex:none;width:20px;font-weight:700;color:var(--blue)}
+.period .n{flex:none;min-width:20px;white-space:nowrap;font-weight:700;color:var(--blue)}
 .period .t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .period .subj{font-weight:700;font-size:14.5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .period .line{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .period .line.q{color:var(--blue);font-weight:700}
+.period .part{display:flex;gap:8px;align-items:flex-start;margin-top:6px}.period .part .tag{flex:none;margin-top:1px;min-width:82px;text-align:center}.period .part>div{min-width:0}
 .tag{font-size:11px;font-weight:700;border-radius:8px;padding:1px 7px;background:var(--blue);color:#fff}
 .note{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 16px;font-size:13px;line-height:1.6;color:var(--ink);white-space:pre-line}
 .foot{font-size:12px;color:var(--ink);text-align:center;margin:0}
@@ -118,8 +119,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .nav button{border:0;background:none;min-height:50px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted)}
 .nav button[aria-current="page"]{background:var(--blue-soft);color:var(--blue);font-weight:700}
 .rows{background:var(--paper);border-radius:20px;display:flex;flex-direction:column}
-.hw-go{margin-top:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:8px;background:var(--surface);color:inherit;text-decoration:none;min-height:52px}
-.hw-go b{display:block;font-size:14.5px}.hw-go small{display:block;font-size:12.5px;opacity:.7;margin-top:2px}
+.hw-go{margin-top:14px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;min-height:56px}
+.hw-go b{display:block;font-size:14.5px}.hw-go small{display:block;font-size:12.5px;opacity:.85;margin-top:2px}
+.hw-go .go{background:#fff;color:var(--blue);border-radius:999px;padding:6px 14px}
 .rowlink{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);color:inherit;text-decoration:none;min-height:52px}
 .rowlink:first-child{border-top:0}
 .rowlink .rt{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -504,7 +506,7 @@ function buildDays(data) {
       });
       out.push({
         iso: yr + "-" + String(mo).padStart(2, "0") + "-" + String(dd).padStart(2, "0"),
-        mo, dd, dow: m[3] || "월화수목금"[i], week: (w.month || data.month) * 100 + w.week, wLabel: (w.month && w.month !== data.month ? w.month + "월 " : "") + w.week + "주",
+        mo, dd, dow: m[3] || "월화수목금"[i], week: (w.month || data.month) * 100 + w.week, wLabel: (w.month && w.month !== data.month ? w.month + "월 " : "") + w.week + "주차",
         dress: String((w.dress || [])[i] || "").trim(), hw: parseHw((w.hw || [])[i]), periods,
         quizzes: periods.flatMap(p => p.lines.filter(l => QUIZ_RE.test(l)))
       });
@@ -535,6 +537,25 @@ function start(data) {
   $("mode").classList.toggle("live", LIVE);
   render(); renderHome(); goto("v-menu"); show("s-home");
 }
+/* 같은 과목이 이어지는 교시(예: Picture Day 3·4·5교시)는 한 칸으로 묶는다. 내용이 다르면 시간별로 나눠 적고, 같으면 한 번만 적는다. */
+function periodsHtml(ps) {
+  if (!ps.length) return `<div class="period"><div class="t"><div class="subj">수업이 없는 날입니다</div></div></div>`;
+  const groups = [];
+  ps.forEach(p => { const g = groups[groups.length - 1], k = (p.subj || "").trim().toLowerCase(); if (g && k && g.k === k && g.to === p.n - 1) { g.parts.push(p); g.to = p.n; } else groups.push({ k, from: p.n, to: p.n, subj: p.subj, parts: [p] }); });
+  const ln = l => `<div class="line${QUIZ_RE.test(l) ? " q" : ""}">${esc(l)}</div>`;
+  return groups.map(g => {
+    const one = g.parts.length === 1, p0 = g.parts[0];
+    let body, tag = "";
+    if (one) { tag = p0.time; body = p0.lines.map(ln).join(""); }
+    else {
+      const clean = p => p.lines.filter(l => !(p.time && /^target\s*time/i.test(l)));
+      const sig = g.parts.map(p => p.time + "|" + p.lines.join("|"));
+      if (sig.every(s => s === sig[0])) { tag = p0.time; body = p0.lines.map(ln).join(""); }
+      else body = g.parts.map(p => `<div class="part">${p.time ? `<span class="tag">${esc(p.time)}</span>` : ""}<div>${clean(p).map(ln).join("")}</div></div>`).join("");
+    }
+    return `<div class="period"><div class="n">${one ? g.from : g.from + "–" + g.to}</div><div class="t"><div class="subj">${esc(g.subj || "")}${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</div>${body}</div></div>`;
+  }).join("");
+}
 let planMode = null;   /* 과제·진도: 하루씩("day") / 한 주 전체("week") */
 function render() {
   if (!planMode) { try { planMode = sessionStorage.getItem(SK + "ig-pmode") === "week" ? "week" : "day"; } catch (e) { planMode = "day"; } }
@@ -549,7 +570,7 @@ function render() {
     const wl2 = wtkLink(x);
     const hw = x.hw.items.length ? `<ol class="hw">${x.hw.items.map(i => `<li>${esc(i)}</li>`).join("")}</ol>` : x.hw.plain ? `<p class="plain">${esc(x.hw.plain)}</p>` : `<p class="hint" style="text-align:left;margin:0">등록된 과제가 없습니다.</p>`;
     const go = wl2 ? `<a class="hw-go" href="${wl2.href}"><span><b>Wonders Words to Know</b><small>${esc(wl2.label ? wl2.label + " 단어 듣고 따라 말하기" : "단어 듣고 따라 말하기")}</small></span><span class="go">열기</span></a>` : "";
-    const ps = x.periods.length ? x.periods.map(p => `<div class="period"><div class="n">${p.n}</div><div class="t"><div class="subj">${esc(p.subj || "")}${p.time ? `<span class="tag">${esc(p.time)}</span>` : ""}</div>${p.lines.map(l => `<div class="line${QUIZ_RE.test(l) ? " q" : ""}">${esc(l)}</div>`).join("")}</div></div>`).join("") : `<div class="period"><div class="t"><div class="subj">수업이 없는 날입니다</div></div></div>`;
+    const ps = periodsHtml(x.periods);
     return `<section class="wday${x.iso === t ? " today" : ""}"><h4>${x.mo}/${x.dd} (${x.dow})${x.iso === t ? "<em>오늘</em>" : ""}${x.dress ? `<span class="tag">복장 · ${esc(x.dress)}</span>` : ""}</h4><div class="wsec"><b>수업 후 과제</b>${hw}${go}</div><div class="periods">${ps}</div></section>`;
   }).join("");
   $("when").textContent = (d.iso === t ? "오늘 · " : "") + d.mo + "월 " + d.dd + "일 (" + d.dow + ")";
@@ -564,10 +585,8 @@ function render() {
   $("quiz").hidden = !qs.length;
   $("quiz").innerHTML = qs.length ? `<b>${esc(wk[0].wLabel)} 퀴즈와 테스트</b>` + qs.map(x => `<div>${x.dow}요일 (${x.mo}/${x.dd}) · ${esc(x.quizzes.join(", "))}</div>`).join("") : "";
   $("sec-title").hidden = !d.periods.length;
-  $("sec-title").innerHTML = `${d.mo}/${d.dd} (${d.dow}) 수업 내용` + (d.dress ? ` <span class="tag">복장 · ${esc(d.dress)}</span>` : "");
-  $("periods").innerHTML = d.periods.length
-    ? d.periods.map(p => `<div class="period"><div class="n">${p.n}</div><div class="t"><div class="subj">${esc(p.subj || "")}${p.time ? `<span class="tag">${esc(p.time)}</span>` : ""}</div>${p.lines.map(l => `<div class="line${QUIZ_RE.test(l) ? " q" : ""}">${esc(l)}</div>`).join("")}</div></div>`).join("")
-    : `<div class="period"><div class="t"><div class="subj">수업이 없는 날입니다</div></div></div>`;
+  $("sec-title").textContent = `${d.mo}/${d.dd} (${d.dow}) 수업 내용`;
+  $("periods").innerHTML = periodsHtml(d.periods);
   $("note").hidden = !note; $("note").textContent = note.replace(/^\*\s*/gm, "• ");
   $("foot").textContent = LIVE && loadedAt ? "불러온 시각 " + new Date(loadedAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }) : "";
 }
