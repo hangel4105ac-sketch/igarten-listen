@@ -24,6 +24,8 @@ assert _wtk.get('1.6', {}).get('1', '').startswith('h16-'), _wtk.get('1.6')   # 
 t = t.replace('__WTK__', json.dumps(_wtk, ensure_ascii=False))
 t = t.replace('__MEALDATA__', open('meal.json', encoding='utf-8').read().replace('</', '<\\/'))
 t = t.replace('__DATA__', open('berkeley.json', encoding='utf-8').read().replace('</', '<\\/'))
+for n in (100,200,300,400,600,800,1000):
+    t = t.replace('__B_%d__'%n, 'data:image/jpeg;base64,' + base64.b64encode(open('badges/b_%d.jpg'%n,'rb').read()).decode())
 for k,f in (('__PH_AM__','ph_am.jpg'),('__PH_LUNCH__','ph_lunch.jpg'),('__PH_PM__','ph_pm.jpg'),('__K_AM__','meal_1208_am.jpg'),('__K_LUNCH__','meal_1208_lunch.jpg'),('__K_PM__','meal_1208_pm.jpg')):
     t = t.replace(k, 'data:image/jpeg;base64,' + base64.b64encode(open(f,'rb').read()).decode())
 import os

@@ -137,6 +137,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .gsum h3{margin:0;font-size:17px}.gsum .gper{font-size:12.5px;color:var(--muted)}
 .gbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface)}.gbar i{display:block;height:100%}.gbar .ex{background:var(--blue)}.gbar .me{background:#8FA6D3}
 .gleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}.gleg span{display:inline-flex;align-items:center;gap:6px}.gleg span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}.gleg .me::before{background:#8FA6D3}.gleg b{font-family:var(--en);font-weight:600}
+.gchart{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}.gchart h3{margin:0;font-size:16px}.gchart .gper{font-size:12.5px;color:var(--muted);margin-top:2px}
+.gkey{display:flex;gap:16px;font-size:12.5px;color:var(--ink)}.gkey span{display:inline-flex;align-items:center;gap:6px}.gkey .k1::before{content:"";width:18px;height:8px;border-radius:0 4px 4px 0;background:var(--blue)}.gkey .k2::before{content:"";width:3px;height:16px;border-radius:2px;background:#1C1C1C}
+.gplot{display:flex;flex-direction:column;gap:9px}
+.gr{display:grid;grid-template-columns:90px minmax(0,1fr) 92px;align-items:center;gap:8px}
+.gr b{font-family:var(--en);font-weight:500;font-size:12.5px;color:var(--ink);overflow-wrap:anywhere;line-height:1.2}
+.gt{position:relative;height:18px;border-left:1px solid var(--line);background:linear-gradient(to right,transparent calc(33.33% - 1px),var(--line) calc(33.33% - 1px),var(--line) 33.33%,transparent 33.33%,transparent calc(66.67% - 1px),var(--line) calc(66.67% - 1px),var(--line) 66.67%,transparent 66.67%)}
+.gt .gb{position:absolute;left:0;top:4px;height:10px;border-radius:0 4px 4px 0;background:var(--blue)}
+.gt .ga{position:absolute;top:0;width:3px;height:18px;margin-left:-1.5px;border-radius:2px;background:#1C1C1C;box-shadow:0 0 0 2px var(--paper)}
+.gd{font-size:11.5px;color:var(--ink);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.gd i{font-style:normal;font-size:9px;color:var(--muted)}.gd.dn{font-weight:700}.gd.dn i{color:var(--ink)}
+.gax .gt{height:14px;border:0;background:none}.gax .gt span{position:absolute;top:0;transform:translateX(-50%);font-size:10.5px;color:var(--muted);font-family:var(--en)}.gax .gt span:last-child{transform:translateX(-100%)}
+.gnote{font-size:11.5px;color:var(--muted)}
 .gsec{background:var(--paper);border-radius:20px;overflow:hidden}
 .gsec>h4{margin:0;padding:14px 16px 4px;font-size:13px;color:var(--blue);font-family:var(--en);font-weight:600}
 .gsub{padding:10px 16px 12px;border-top:1px solid var(--line)}.gsec>h4+.gsub{border-top:0}
@@ -153,9 +164,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .aw-bar{height:12px;border-radius:999px;background:var(--surface);overflow:hidden}.aw-bar i{display:block;height:100%;background:var(--blue);border-radius:999px}
 .aw-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
 .aw-src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.aw-src div{background:var(--blue-soft);border-radius:8px;padding:10px 8px;text-align:center}.aw-src b{display:block;font-family:var(--en);font-weight:600;font-size:22px;color:var(--ink)}.aw-src span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}.aw-src small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
-.aw-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px}.aw-b{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
-.aw-b i{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--en);font-weight:600;font-size:13px;border:2px dashed var(--line);color:var(--muted);background:var(--paper)}
-.aw-b.on i{border:2px solid var(--blue);background:var(--blue);color:#fff}.aw-b.next i{border:2px solid var(--blue);color:var(--blue)}
+.aw-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 4px}.aw-b{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.aw-b img{width:72px;height:72px;display:block;filter:grayscale(1);opacity:.35}
+.aw-b.on img{filter:none;opacity:1}.aw-b.nx img{filter:none;opacity:.55}.aw-b.nx span{color:var(--blue);font-weight:700}
 .aw-b b{font-size:12.5px}.aw-b span{font-size:11px;color:var(--muted)}
 .aw-medals{display:flex;flex-direction:column;gap:8px}.aw-m{display:flex;align-items:center;gap:10px;font-size:13.5px}.aw-m b{flex:none;width:56px}.aw-m .aw-bar{flex:1}.aw-m span{flex:none;width:76px;text-align:right;font-size:12px;color:var(--muted)}
 .prog{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -1088,34 +1099,50 @@ function renderTeachers() {
 /* 성적표(월별 평가표) 예시. 본사 ERP '월별 평가표 > Monthly Report Card'의 실제 한 건(i6, 2026년 11월)을 가상의 원아 이름으로 바꾼 것. 항목 구성·등급·코멘트 세 칸은 ERP 형식 그대로. 서버 연결 전까지는 이 예시만 보인다. */
 const GRADE_SAMPLE = { title: "11월 월별 평가", period: "2026. 10. 28 ~ 11. 24", cls: "i6", sections: [
   { name: "Cognition (Multi-literacy)", subjects: [
-    { name: "CK ESL", items: [["주제에 관해서 간단한 문장을 쓴다.", "E"], ["책의 주인공, 배경 및 이야기의 흐름을 이해한다.", "E"], ["책을 읽고, 내용을 순서에 맞게 정리할 수 있다.", "E"], ["책을 읽으며 뒤의 내용을 추측해 본다.", "E"]] },
-    { name: "CK Algo", items: [["합이 10인 수를 묶고 다양한 덧셈 상황을 이해한다.", "E"], ["쌓기나무 블록을 사용하여 여러 가지 입체 모양을 만든다.", "E"], ["규칙성을 이해하고, 반복되는 마디를 알고 규칙을 완성한다.", "E"], ["주어진 조건을 이용하여 문제를 해결한다.", "E"]] },
-    { name: "CK Robo", items: [["분해: 복잡한 문제를 작게 나누어 문제를 해결할 수 있다.", "M"], ["패턴: 규칙적으로 반복되는 패턴을 찾고 예측할 수 있다.", "M"], ["알고리즘: 문제 해결 과정을 순차적으로 설계할 수 있다.", "M"], ["자동화: 설계한 알고리즘을 로봇에 입력하여 문제를 해결할 수 있다.", "M"]] },
-    { name: "CK Finance", items: [["학습에 적극적으로 참여한다.", "E"], ["자신이 필요한 물건이 무엇인지 구별하고 선택함으로써 책임 있는 소비를 실천한다.", "E"], ["다른 학생들과 잘 협력하고 아이디어와 의견을 정중하게 표현한다.", "E"]] },
-    { name: "Society & Me", items: [["교우들과 협력하여 학업과 놀이를 한다.", "E"], ["자신과 타인을 존중/배려한다.", "E"]] } ] },
+    { name: "CK ESL", avg: 2.6, items: [["주제에 관해서 간단한 문장을 쓴다.", "E"], ["책의 주인공, 배경 및 이야기의 흐름을 이해한다.", "E"], ["책을 읽고, 내용을 순서에 맞게 정리할 수 있다.", "E"], ["책을 읽으며 뒤의 내용을 추측해 본다.", "E"]] },
+    { name: "CK Algo", avg: 2.5, items: [["합이 10인 수를 묶고 다양한 덧셈 상황을 이해한다.", "E"], ["쌓기나무 블록을 사용하여 여러 가지 입체 모양을 만든다.", "E"], ["규칙성을 이해하고, 반복되는 마디를 알고 규칙을 완성한다.", "E"], ["주어진 조건을 이용하여 문제를 해결한다.", "E"]] },
+    { name: "CK Robo", avg: 2.4, items: [["분해: 복잡한 문제를 작게 나누어 문제를 해결할 수 있다.", "M"], ["패턴: 규칙적으로 반복되는 패턴을 찾고 예측할 수 있다.", "M"], ["알고리즘: 문제 해결 과정을 순차적으로 설계할 수 있다.", "M"], ["자동화: 설계한 알고리즘을 로봇에 입력하여 문제를 해결할 수 있다.", "M"]] },
+    { name: "CK Finance", avg: 2.7, items: [["학습에 적극적으로 참여한다.", "E"], ["자신이 필요한 물건이 무엇인지 구별하고 선택함으로써 책임 있는 소비를 실천한다.", "E"], ["다른 학생들과 잘 협력하고 아이디어와 의견을 정중하게 표현한다.", "E"]] },
+    { name: "Society & Me", avg: 2.8, items: [["교우들과 협력하여 학업과 놀이를 한다.", "E"], ["자신과 타인을 존중/배려한다.", "E"]] } ] },
   { name: "Communication (Storytelling)", subjects: [
-    { name: "Rhythm & Play", items: [["대근육 운동 기술을 보여준다.", "E"], ["소근육 운동 기술을 보여준다.", "E"]] } ] },
+    { name: "Rhythm & Play", avg: 2.7, items: [["대근육 운동 기술을 보여준다.", "E"], ["소근육 운동 기술을 보여준다.", "E"]] } ] },
   { name: "Convergence (Imagination)", subjects: [
-    { name: "Imagination", items: [["주인공의 감정을 나타내는 핵심 장면을 보고 그에 대한 2가지 질문에 답을 한다.", "E"], ["다음 장면 또는 캐릭터를 상상하여 그림으로 표현한다.", "E"]] },
-    { name: "i-Play", items: [["상상 놀이를 하는 동안 친구들과 협력한다.", "E"], ["상상 놀이를 위한 나만의 소품을 만든다.", "E"]] },
-    { name: "The Classic", items: [["창의적인 사고를 보여주고 자기 표현을 발전시킨다.", "E"], ["놀이, 미술, 혹은 몸 동작(춤)으로 생각과 감정을 표현한다.", "E"]] } ] } ],
+    { name: "Imagination", avg: 2.6, items: [["주인공의 감정을 나타내는 핵심 장면을 보고 그에 대한 2가지 질문에 답을 한다.", "E"], ["다음 장면 또는 캐릭터를 상상하여 그림으로 표현한다.", "E"]] },
+    { name: "i-Play", avg: 2.8, items: [["상상 놀이를 하는 동안 친구들과 협력한다.", "E"], ["상상 놀이를 위한 나만의 소품을 만든다.", "E"]] },
+    { name: "The Classic", avg: 2.6, items: [["창의적인 사고를 보여주고 자기 표현을 발전시킨다.", "E"], ["놀이, 미술, 혹은 몸 동작(춤)으로 생각과 감정을 표현한다.", "E"]] } ] } ],
   comment: [
     ["Progress", "It was so nice meeting Aga's mom at our parent-teacher conference! Aga continues to be a very strong and well-rounded student in Berkeley class. She consistently demonstrates strong reading, writing, speaking, and comprehension skills and does a great job with the material we study. Aga also did a wonderful job presenting her speech in the Speech Contest! She spoke confidently and showed that she had prepared carefully. I am very happy with her continued progress. Keep up the great work, Aga!"],
     ["Areas for Improvement", "Aga does not have any major academic difficulties at this time, so I would like her to continue challenging herself with more advanced English material. As her skills continue to grow, working with longer texts and more difficult vocabulary can help her strengthen her reading comprehension and expand the range of English she is comfortable using."],
     ["Suggestion", "At home, Aga can continue reading age-appropriate books that provide a little more challenge than her usual material. When she encounters unfamiliar words or expressions, encourage her to use the surrounding sentences to think about their meaning before asking for help. After reading, she can also practice summarizing the story or explaining the main idea in her own words. These activities can help Aga continue developing her vocabulary, comprehension, and overall English ability."] ] };
 const GRADE_LV = { E: ["ex", "Exceeds expectations", "Exceeds"], M: ["me", "Meets expectations", "Meets"] };
+/* 과목별 그래프: 등급을 점수로 바꿔(Exceeds 3 · Meets 2 · 그 아래 1) 과목 평균을 막대로, 반 평균을 세로 눈금으로 겹쳐 보여 준다. 예시의 반 평균은 가상의 값이며 그래프 안에 그렇게 적는다. */
+const GRADE_PT = { E: 3, M: 2, B: 1 };
+function gradeChart(g) {
+  const rows = g.sections.flatMap(s => s.subjects.map(u => { const me = u.items.reduce((a, i) => a + GRADE_PT[i[1]], 0) / u.items.length; return { name: u.name, me, avg: u.avg, d: Math.round((me - u.avg) * 10) / 10 }; }));
+  const up = rows.filter(r => r.d > 0).length, dn = rows.filter(r => r.d < 0).length, eq = rows.length - up - dn, pos = v => (v / 3 * 100).toFixed(1);
+  const word = r => r.d > 0 ? `<span class="gd up"><i aria-hidden="true">▲</i>평균보다 높음</span>` : r.d < 0 ? `<span class="gd dn"><i aria-hidden="true">▼</i>평균보다 낮음</span>` : `<span class="gd"><i aria-hidden="true">＝</i>평균과 같음</span>`;
+  return `<div class="gchart"><div><h3>과목별 한눈에 보기</h3><div class="gper">${rows.length}개 과목 중 ${up}개는 반 평균보다 높고${eq ? `, ${eq}개는 같고` : ""}, ${dn}개는 낮습니다.</div></div>
+    <div class="gkey"><span class="k1">${esc(KID.name)}</span><span class="k2">반 평균</span></div>
+    <div class="gplot" role="img" aria-label="과목별 점수와 반 평균 비교 그래프. 아래 항목별 평가에 같은 내용이 글로 나옵니다.">
+      ${rows.map(r => `<div class="gr" title="${esc(r.name)} · ${esc(KID.name)} ${r.me.toFixed(1)} · 반 평균 ${r.avg.toFixed(1)}"><b>${esc(r.name)}</b><div class="gt"><i class="gb" style="width:${pos(r.me)}%"></i><i class="ga" style="left:${pos(r.avg)}%"></i></div>${word(r)}</div>`).join("")}
+      <div class="gr gax" aria-hidden="true"><b></b><div class="gt"><span style="left:33.3%">1</span><span style="left:66.7%">2</span><span style="left:100%">3</span></div><span class="gd"></span></div>
+    </div>
+    <div class="gnote">3 = Exceeds expectations · 2 = Meets expectations. 등급을 점수로 바꾼 값이며, 이 예시의 반 평균은 가상의 값입니다.</div></div>`;
+}
 function renderGrade() {
   const el = $("grade-body"); if (!el) return; const g = GRADE_SAMPLE;
   const all = g.sections.flatMap(s => s.subjects.flatMap(u => u.items)), nE = all.filter(i => i[1] === "E").length, nM = all.filter(i => i[1] === "M").length, n = all.length;
   el.innerHTML = `<div class="gsum"><div><h3>${esc(g.title)}</h3><div class="gper">${esc(g.period)} · 평가 항목 ${n}개</div></div>
     <div class="gbar" role="img" aria-label="Exceeds expectations ${nE}개, Meets expectations ${nM}개"><i class="ex" style="width:${nE / n * 100}%"></i><i class="me" style="width:${nM / n * 100}%"></i></div>
     <div class="gleg"><span class="ex"><b>Exceeds expectations</b> ${nE}개</span><span class="me"><b>Meets expectations</b> ${nM}개</span></div></div>` +
+    gradeChart(g) +
+    `<p class="sec" style="margin-top:4px">항목별 평가</p>` +
     g.sections.map(s => `<div class="gsec"><h4>${esc(s.name)}</h4>${s.subjects.map(u => `<div class="gsub"><b>${esc(u.name)}</b>${u.items.map(i => `<div class="grow"><span>${esc(i[0])}</span><em class="${GRADE_LV[i[1]][0]}" title="${GRADE_LV[i[1]][1]}">${GRADE_LV[i[1]][2]}</em></div>`).join("")}</div>`).join("")}</div>`).join("") +
     `<div class="gcom"><h3>담임 선생님 코멘트</h3>${g.comment.map(c => `<div><h5>${esc(c[0])}</h5><p lang="en">${esc(c[1])}</p></div>`).join("")}</div>`;
 }
 /* 독서 기록(iGround Reading Award) 예시. 기준은 '2027 재원생 간담회' 슬라이드 68: 캐릭터 뱃지 3년 누적(100·200·300·400·600·800·1,000권), 메달은 매년 3월~다음 해 2월(동 200 · 은 350 · 금 500). 권수는 가상의 값. 실제 운영 때는 종이책(Book Report, 담임 확인) + e-Library(본사 ERP) + BOOKR Class(LMS 내보내기)를 서버에서 더해 받는다. */
 const AWARD_SAMPLE = { asOf: "2027. 6. 30 기준", paper: 41, elib: 96, bookr: 58, yearLabel: "2027년 3월 ~ 2028년 2월" };
-const AWARD_BADGES = [[100, "리치"], [200, "루비"], [300, "루루"], [400, "오토"], [600, "피비"], [800, "윌리스"], [1000, "스위티 쿠니오"]];
+const AWARD_BADGES = [[100, "리치", "__B_100__"], [200, "루비", "__B_200__"], [300, "루루", "__B_300__"], [400, "오토", "__B_400__"], [600, "피비", "__B_600__"], [800, "윌리스", "__B_800__"], [1000, "스위티 쿠니오", "__B_1000__"]];
 const AWARD_MEDALS = [["동메달", 200], ["은메달", 350], ["금메달", 500]];
 function renderAward() {
   const el = $("award-body"); if (!el) return; const a = AWARD_SAMPLE, total = a.paper + a.elib + a.bookr, year = total;
@@ -1128,7 +1155,7 @@ function renderAward() {
       ${next ? `<div><div class="aw-bar" role="img" aria-label="다음 뱃지까지 ${pct}%"><i style="width:${pct}%"></i></div><div class="aw-row"><span>${prev}권</span><span>${next[0]}권 · ${esc(next[1])}</span></div></div>` : ""}
       <div class="aw-src"><div><b>${a.paper}</b><span>종이책</span><small>Book Report · 담임 확인</small></div><div><b>${a.elib}</b><span lang="en">e-Library</span><small>러닝포털</small></div><div><b>${a.bookr}</b><span lang="en">BOOKR Class</span><small>앱</small></div></div></div>
     <div class="aw"><div><h3>캐릭터 뱃지</h3><div class="sub">3년 동안 읽은 책을 모두 더해, 권수에 도달할 때마다 하나씩 받습니다.</div></div>
-      <div class="aw-badges">${AWARD_BADGES.map((b, i) => `<div class="aw-b${total >= b[0] ? " on" : i === nextI ? " next" : ""}"><i>${b[0] >= 1000 ? "1,000" : b[0]}</i><b>${esc(b[1])}</b><span>${total >= b[0] ? "받았어요" : i === nextI ? left + "권 남음" : b[0].toLocaleString() + "권"}</span></div>`).join("")}</div></div>
+      <div class="aw-badges">${AWARD_BADGES.map((b, i) => `<div class="aw-b${total >= b[0] ? " on" : i === nextI ? " nx" : ""}"><img src="${b[2]}" alt="${b[0].toLocaleString()}권 ${esc(b[1])} 뱃지" width="72" height="72" loading="lazy"><b>${esc(b[1])}</b><span>${total >= b[0] ? "받았어요" : i === nextI ? left + "권 남음" : b[0].toLocaleString() + "권"}</span></div>`).join("")}</div></div>
     <div class="aw"><div><h3>올해의 메달</h3><div class="sub">${esc(a.yearLabel)} 독서량 · 수료식에서 시상</div></div>
       <div class="aw-medals">${AWARD_MEDALS.map(m => `<div class="aw-m"><b>${m[0]}</b><div class="aw-bar"><i style="width:${Math.min(100, Math.round(year / m[1] * 100))}%"></i></div><span>${year >= m[1] ? "달성" : (m[1] - year) + "권 남음"}</span></div>`).join("")}</div>
       <div class="sub">하루 한 권씩 읽으면 1년에 은메달 기준 350권을 채웁니다.</div></div>`;
