@@ -156,6 +156,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .pdesc{margin:-4px 0 0;font-size:13.5px;color:var(--muted)}
 .pvids{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;font-size:13.5px}.pvids b{font-size:12.5px;color:var(--muted);margin-bottom:2px}
 .pvids a{color:var(--blue);font-weight:700;text-decoration:none;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px}.pvids a::after{content:"영상 보기";flex:none;font-size:12px;font-weight:700;border:1px solid var(--blue);border-radius:999px;padding:2px 9px}
+.pcode{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--blue-soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.pcode small{display:block;font-size:12px;color:var(--muted)}.pcode small i{font-style:normal;font-weight:700;color:var(--blue);margin-left:4px}.pcode b{display:block;font-family:var(--en);font-weight:600;font-size:19px;letter-spacing:.06em;color:var(--ink);user-select:all;overflow-wrap:anywhere}
+.pcode button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:13.5px}
 .pnote{margin:0;font-size:12.5px;color:var(--muted)}
 .pbtns{display:flex;flex-wrap:wrap;gap:8px}
 .pbtn{flex:1 1 140px;min-height:48px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);font-weight:700;font-size:14px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -442,7 +444,8 @@ button.rowlink:first-child{border-top:0}
     <section class="prog">
       <div class="prog-h"><h3 lang="en">BOOKR Class</h3><span class="ptag">앱</span></div>
       <p class="pdesc">BOOKR e-Book을 읽고 Activity를 합니다.</p>
-      <ol class="psteps"><li>휴대폰이나 태블릿에서 BOOKR Class 앱을 엽니다.</li><li>"Sign In With Student Code"를 누르고, 원에서 받은 학습쿠폰의 QR코드를 스캔하거나 Student code를 입력합니다.</li></ol>
+      <div class="pcode"><div><small><span class="kidname">김아가</span>의 Student code <i>예시</i></small><b id="bookr-code">SAMPLE0000</b></div><button type="button" data-copy="bookr-code">복사</button></div>
+      <ol class="psteps"><li>휴대폰이나 태블릿에서 BOOKR Class 앱을 엽니다.</li><li>"Sign In With Student Code"를 누르고, 위 코드를 붙여 넣거나 학습쿠폰의 QR코드를 스캔합니다.</li></ol>
       <p class="pnote">앱이 없으면 아래에서 먼저 받아 주세요.</p>
       <div class="pbtns">
         <a class="pbtn" href="https://apps.apple.com/app/id1478717573" target="_blank" rel="noopener">아이폰 앱 받기</a>
@@ -462,7 +465,8 @@ button.rowlink:first-child{border-top:0}
     <section class="prog">
       <div class="prog-h"><h3>르네상스 AR</h3><span class="ptag">웹사이트</span></div>
       <p class="pdesc">대여한 책을 읽고 AR 사이트에서 퀴즈를 풉니다.</p>
-      <ol class="psteps"><li>대여한 책을 읽은 뒤 아래 버튼으로 르네상스 로그인 화면을 엽니다.</li><li>원에서 안내받은 아이디와 비밀번호로 로그인합니다.</li><li>읽은 책의 AR 퀴즈를 풉니다.</li></ol>
+      <div class="pcode"><div><small><span class="kidname">김아가</span>의 AR 아이디 <i>예시</i></small><b id="ar-id">agakim</b></div><button type="button" data-copy="ar-id">복사</button></div>
+      <ol class="psteps"><li>대여한 책을 읽은 뒤 아래 버튼으로 르네상스 로그인 화면을 엽니다.</li><li>위 아이디와 원에서 안내받은 비밀번호로 로그인합니다.</li><li>읽은 책의 AR 퀴즈를 풉니다.</li></ol>
       <div class="pbtns">
         <a class="pbtn main" href="https://global-zone60.renaissance-go.com/welcomeportal/rpna75h" target="_blank" rel="noopener">AR 퀴즈 풀러 가기</a>
       </div>
@@ -896,6 +900,9 @@ async function onOpen(u) {
 }
 /* ----- 첫 화면: 전체 메뉴. 각 칸에 오늘 기준 요약을 한 줄씩 보여준다 ----- */
 /* i-Story는 책이 끝나 집으로 보낼 때만 나가는 과제다. 이번 주 레슨플랜의 과제에 i-Story가 있을 때만 학습 화면에 카드를 보인다(2026-12-08 원장 확인). */
+/* 학습 화면의 코드·아이디 복사. 지금 값은 가상의 예시(실제 아이의 코드는 공개 파일에 넣지 않는다). 학생별 로그인이 붙으면 서버에서 받은 값으로 바꾼다. */
+document.addEventListener("click", e => { const b = e.target.closest("button[data-copy]"); if (!b) return; const v = ($(b.dataset.copy) || {}).textContent || ""; const done = () => { const o = b.textContent; b.textContent = "복사됨"; setTimeout(() => { b.textContent = o; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, () => {}); else { const ta = document.createElement("textarea"); ta.value = v; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (x) {} ta.remove(); } });
 function renderIStory() {
   const el = $("prog-istory"); if (!el) return;
   const cur = latestDay(), hit = cur ? days.filter(d => d.week === cur.week && /i\s*-?\s*story/i.test(d.hw.items.join(" ") + " " + d.hw.plain)) : [];
