@@ -146,6 +146,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .grow em.ex{background:var(--blue);color:#fff}.grow em.me{background:var(--paper);color:var(--blue);border:1px solid var(--blue)}
 .gcom{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px}
 .gcom h3{margin:0;font-size:16px}.gcom h5{margin:0 0 4px;font-size:12.5px;color:var(--blue);font-family:var(--en);font-weight:600}.gcom p{margin:0;font-size:14px;line-height:1.6;font-family:var(--en)}
+.aw{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.aw h3{margin:0;font-size:16px}.aw .sub{font-size:12.5px;color:var(--muted)}
+.aw-top{display:flex;align-items:baseline;gap:8px}.aw-top b{font-family:var(--en);font-weight:600;font-size:40px;line-height:1;color:var(--blue)}.aw-top span{font-size:15px;font-weight:700}
+.aw-msg{background:var(--blue);color:#fff;border-radius:8px;padding:12px 14px;font-size:14.5px;font-weight:700;line-height:1.5}
+.aw-bar{height:12px;border-radius:999px;background:var(--surface);overflow:hidden}.aw-bar i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.aw-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.aw-src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.aw-src div{background:var(--blue-soft);border-radius:8px;padding:10px 8px;text-align:center}.aw-src b{display:block;font-family:var(--en);font-weight:600;font-size:22px;color:var(--ink)}.aw-src span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}.aw-src small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.aw-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px}.aw-b{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.aw-b i{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--en);font-weight:600;font-size:13px;border:2px dashed var(--line);color:var(--muted);background:var(--paper)}
+.aw-b.on i{border:2px solid var(--blue);background:var(--blue);color:#fff}.aw-b.next i{border:2px solid var(--blue);color:var(--blue)}
+.aw-b b{font-size:12.5px}.aw-b span{font-size:11px;color:var(--muted)}
+.aw-medals{display:flex;flex-direction:column;gap:8px}.aw-m{display:flex;align-items:center;gap:10px;font-size:13.5px}.aw-m b{flex:none;width:56px}.aw-m .aw-bar{flex:1}.aw-m span{flex:none;width:76px;text-align:right;font-size:12px;color:var(--muted)}
 .prog{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .prog-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .prog-h h3{margin:0;font-size:16.5px}.prog-h h3[lang=en]{font-family:var(--en);font-weight:600}
@@ -226,7 +238,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .tile{border:0;background:var(--paper);border-radius:20px;padding:16px;min-height:132px;text-align:left;display:flex;flex-direction:column;gap:6px;justify-content:flex-start}
 .tile .ti{width:48px;height:48px;border-radius:20px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
 .tile b{font-size:17px;color:var(--ink)}
-.tile.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px}.tile.wide .ti{margin-bottom:0}.tile.wide .tt{display:flex;flex-direction:column;gap:4px}
+
 .tile span{font-size:12.5px;color:var(--muted)}
 .notecard{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .tcard{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px}
@@ -355,7 +367,8 @@ button.rowlink:first-child{border-top:0}
       <button type="button" class="tile" data-v="v-med"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg></span><b>투약의뢰서</b><span>약을 보낼 때 작성</span></button>
       <button type="button" class="tile" data-v="v-notice"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><b>공지사항</b><span>원에서 알리는 소식</span></button>
       <button type="button" class="tile" data-v="v-cal"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>학사일정</b><span>휴강 · 행사 · 체험학습</span></button>
-      <button type="button" class="tile wide" data-v="v-grade"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span class="tt"><b>성적표</b><span>월별 평가 · 선생님 코멘트</span></span></button>
+      <button type="button" class="tile" data-v="v-grade"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><b>성적표</b><span>월별 평가 · 선생님 코멘트</span></button>
+      <button type="button" class="tile" data-v="v-award"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg></span><b>독서 기록</b><span>읽은 책 · 뱃지 · 메달</span></button>
     </div>
     <button class="link" type="button" data-go="v-staff">교직원 화면 미리보기</button>
     <button class="link" id="logout" type="button">나가기</button>
@@ -363,6 +376,10 @@ button.rowlink:first-child{border-top:0}
   <div class="body view" id="v-grade">
     <div class="mode">예시 화면 · 가상의 원아 "김아가" · 실제 평가표 형식 그대로</div>
     <div id="grade-body" style="display:flex;flex-direction:column;gap:14px"></div>
+  </div>
+  <div class="body view" id="v-award">
+    <div class="mode">예시 화면 · 가상의 원아 "김아가" · 2027년 3월 시행 예정</div>
+    <div id="award-body" style="display:flex;flex-direction:column;gap:14px"></div>
   </div>
   <div class="body view" id="v-notice">
     <div id="notice-list" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -715,7 +732,7 @@ $("meal-past").onclick = e => { const b = e.target.closest("button[data-iso]"); 
 $("meal-day").onclick = e => { const b = e.target.closest("[data-zoom]"); if (!b) return; const z = document.createElement("button"); z.type = "button"; z.className = "zoom"; z.innerHTML = `<span>닫기</span><img src="${b.dataset.zoom}" alt="급식 사진 크게 보기">`; z.onclick = () => z.remove(); document.body.appendChild(z); z.focus(); };
 $("meal-cal").onclick = e => { const b = e.target.closest("button[data-iso]"); if (!b) return; mealIso = b.dataset.iso; renderMeal(); window.scrollTo(0, 0); };
 /* ----- 화면 이동: 로그인 직후에는 과제 · 진도만 보이고, 나머지는 "전체 메뉴"에서 고른다 ----- */
-const TITLES = { "v-apply": "아이 정보", "v-cal": "학사일정", "v-notice": "공지사항", "v-grade": "성적표", "v-staff": "교직원", "v-plan": "과제 · 진도", "v-menu": "전체 메뉴", "v-notes": "알림장", "v-med": "투약의뢰서", "v-meal": "식단", "v-learn": "학습", "v-online": "온라인 과제", "v-class": "우리 반" };
+const TITLES = { "v-apply": "아이 정보", "v-cal": "학사일정", "v-notice": "공지사항", "v-grade": "성적표", "v-award": "독서 기록", "v-staff": "교직원", "v-plan": "과제 · 진도", "v-menu": "전체 메뉴", "v-notes": "알림장", "v-med": "투약의뢰서", "v-meal": "식단", "v-learn": "학습", "v-online": "온라인 과제", "v-class": "우리 반" };
 let userCode = "";
 const SK = CONFIG.PUBLIC_DEMO ? "demo-" : "";
 function keep(k, v) { try { if (v == null) return sessionStorage.getItem(SK + k); sessionStorage.setItem(SK + k, v); } catch (e) { return null; } }
@@ -724,6 +741,7 @@ function goto(v) {
   if (v === "v-cal") { renderCal(); const n = document.getElementById("cal-now"); if (n) setTimeout(() => n.scrollIntoView({ block: "start" }), 0); }
   if (v === "v-notice") renderNotice();
   if (v === "v-grade") renderGrade();
+  if (v === "v-award") renderAward();
   if (v === "v-class") renderTeachers();
   if (v === "v-apply") renderApply();
   if (v === "v-online") renderOnline();
@@ -1094,6 +1112,26 @@ function renderGrade() {
     <div class="gleg"><span class="ex"><b>Exceeds expectations</b> ${nE}개</span><span class="me"><b>Meets expectations</b> ${nM}개</span></div></div>` +
     g.sections.map(s => `<div class="gsec"><h4>${esc(s.name)}</h4>${s.subjects.map(u => `<div class="gsub"><b>${esc(u.name)}</b>${u.items.map(i => `<div class="grow"><span>${esc(i[0])}</span><em class="${GRADE_LV[i[1]][0]}" title="${GRADE_LV[i[1]][1]}">${GRADE_LV[i[1]][2]}</em></div>`).join("")}</div>`).join("")}</div>`).join("") +
     `<div class="gcom"><h3>담임 선생님 코멘트</h3>${g.comment.map(c => `<div><h5>${esc(c[0])}</h5><p lang="en">${esc(c[1])}</p></div>`).join("")}</div>`;
+}
+/* 독서 기록(iGround Reading Award) 예시. 기준은 '2027 재원생 간담회' 슬라이드 68: 캐릭터 뱃지 3년 누적(100·200·300·400·600·800·1,000권), 메달은 매년 3월~다음 해 2월(동 200 · 은 350 · 금 500). 권수는 가상의 값. 실제 운영 때는 종이책(Book Report, 담임 확인) + e-Library(본사 ERP) + BOOKR Class(LMS 내보내기)를 서버에서 더해 받는다. */
+const AWARD_SAMPLE = { asOf: "2027. 6. 30 기준", paper: 41, elib: 96, bookr: 58, yearLabel: "2027년 3월 ~ 2028년 2월" };
+const AWARD_BADGES = [[100, "리치"], [200, "루비"], [300, "루루"], [400, "오토"], [600, "피비"], [800, "윌리스"], [1000, "스위티 쿠니오"]];
+const AWARD_MEDALS = [["동메달", 200], ["은메달", 350], ["금메달", 500]];
+function renderAward() {
+  const el = $("award-body"); if (!el) return; const a = AWARD_SAMPLE, total = a.paper + a.elib + a.bookr, year = total;
+  const nextI = AWARD_BADGES.findIndex(b => total < b[0]), next = nextI < 0 ? null : AWARD_BADGES[nextI], prev = nextI <= 0 ? 0 : AWARD_BADGES[nextI - 1][0];
+  const left = next ? next[0] - total : 0, pct = next ? Math.round((total - prev) / (next[0] - prev) * 100) : 100;
+  const msg = !next ? "캐릭터 친구 7명을 모두 모았습니다. 이제 Reading Master에 도전해요." : left <= 10 ? `${left}권만 더 읽으면 ${next[1]} 뱃지를 받아요.` : `다음 뱃지 ${next[1]}까지 ${left}권 남았어요. 하루 한 권이면 ${Math.ceil(left / 7)}주 뒤에 만나요.`;
+  el.innerHTML = `<div class="aw"><div><h3>${esc(KID.name)}가 읽은 책</h3><div class="sub">${esc(a.asOf)} · 입학 후 누적</div></div>
+      <div class="aw-top"><b>${total}</b><span>권</span></div>
+      <div class="aw-msg">${esc(msg)}</div>
+      ${next ? `<div><div class="aw-bar" role="img" aria-label="다음 뱃지까지 ${pct}%"><i style="width:${pct}%"></i></div><div class="aw-row"><span>${prev}권</span><span>${next[0]}권 · ${esc(next[1])}</span></div></div>` : ""}
+      <div class="aw-src"><div><b>${a.paper}</b><span>종이책</span><small>Book Report · 담임 확인</small></div><div><b>${a.elib}</b><span lang="en">e-Library</span><small>러닝포털</small></div><div><b>${a.bookr}</b><span lang="en">BOOKR Class</span><small>앱</small></div></div></div>
+    <div class="aw"><div><h3>캐릭터 뱃지</h3><div class="sub">3년 동안 읽은 책을 모두 더해, 권수에 도달할 때마다 하나씩 받습니다.</div></div>
+      <div class="aw-badges">${AWARD_BADGES.map((b, i) => `<div class="aw-b${total >= b[0] ? " on" : i === nextI ? " next" : ""}"><i>${b[0] >= 1000 ? "1,000" : b[0]}</i><b>${esc(b[1])}</b><span>${total >= b[0] ? "받았어요" : i === nextI ? left + "권 남음" : b[0].toLocaleString() + "권"}</span></div>`).join("")}</div></div>
+    <div class="aw"><div><h3>올해의 메달</h3><div class="sub">${esc(a.yearLabel)} 독서량 · 수료식에서 시상</div></div>
+      <div class="aw-medals">${AWARD_MEDALS.map(m => `<div class="aw-m"><b>${m[0]}</b><div class="aw-bar"><i style="width:${Math.min(100, Math.round(year / m[1] * 100))}%"></i></div><span>${year >= m[1] ? "달성" : (m[1] - year) + "권 남음"}</span></div>`).join("")}</div>
+      <div class="sub">하루 한 권씩 읽으면 1년에 은메달 기준 350권을 채웁니다.</div></div>`;
 }
 function renderNotice() {
   $("notice-list").innerHTML = LIVE ? '<p class="foot" style="text-align:left">등록된 공지사항이 없습니다.</p>'
