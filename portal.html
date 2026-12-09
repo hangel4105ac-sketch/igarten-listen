@@ -138,15 +138,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .gbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface)}.gbar i{display:block;height:100%}.gbar .ex{background:var(--blue)}.gbar .me{background:#8FA6D3}
 .gleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}.gleg span{display:inline-flex;align-items:center;gap:6px}.gleg span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}.gleg .me::before{background:#8FA6D3}.gleg b{font-family:var(--en);font-weight:600}
 .gchart{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}.gchart h3{margin:0;font-size:16px}.gchart .gper{font-size:12.5px;color:var(--muted);margin-top:2px}
-.gkey{display:flex;gap:16px;font-size:12.5px;color:var(--ink)}.gkey span{display:inline-flex;align-items:center;gap:6px}.gkey .k1::before{content:"";width:18px;height:8px;border-radius:0 4px 4px 0;background:var(--blue)}.gkey .k2::before{content:"";width:3px;height:16px;border-radius:2px;background:#1C1C1C}
-.gplot{display:flex;flex-direction:column;gap:9px}
-.gr{display:grid;grid-template-columns:90px minmax(0,1fr) 92px;align-items:center;gap:8px}
+.gplot{display:flex;flex-direction:column;gap:8px}
+.gr{display:grid;grid-template-columns:92px minmax(0,1fr) 34px;align-items:center;gap:8px}
 .gr b{font-family:var(--en);font-weight:500;font-size:12.5px;color:var(--ink);overflow-wrap:anywhere;line-height:1.2}
-.gt{position:relative;height:18px;border-left:1px solid var(--line);background:linear-gradient(to right,transparent calc(33.33% - 1px),var(--line) calc(33.33% - 1px),var(--line) 33.33%,transparent 33.33%,transparent calc(66.67% - 1px),var(--line) calc(66.67% - 1px),var(--line) 66.67%,transparent 66.67%)}
-.gt .gb{position:absolute;left:0;top:4px;height:10px;border-radius:0 4px 4px 0;background:var(--blue)}
-.gt .ga{position:absolute;top:0;width:3px;height:18px;margin-left:-1.5px;border-radius:2px;background:#1C1C1C;box-shadow:0 0 0 2px var(--paper)}
-.gd{font-size:11.5px;color:var(--ink);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.gd i{font-style:normal;font-size:9px;color:var(--muted)}.gd.dn{font-weight:700}.gd.dn i{color:var(--ink)}
-.gax .gt{height:14px;border:0;background:none}.gax .gt span{position:absolute;top:0;transform:translateX(-50%);font-size:10.5px;color:var(--muted);font-family:var(--en)}.gax .gt span:last-child{transform:translateX(-100%)}
+.gt{position:relative;height:22px}
+.gt::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#1C1C1C}
+.gt .gb{position:absolute;top:5px;height:12px}
+.gt .gb.up{left:calc(50% + 2px);background:var(--blue);border-radius:0 4px 4px 0}
+.gt .gb.dn{right:calc(50% + 2px);background:#C2500A;border-radius:4px 0 0 4px}
+.gt .gb.eq{left:calc(50% - 5px);width:10px;height:10px;top:6px;border-radius:50%;background:var(--paper);border:2px solid #1C1C1C}
+.gv{font-family:var(--en);font-size:12.5px;font-weight:500;color:var(--ink);text-align:right;white-space:nowrap}.gv.dn{font-weight:700}
+.ghead .gt{height:16px}.ghead .gt::before,.gax .gt::before{display:none}.ghead .gt span{position:absolute;top:0;font-size:11px;color:var(--muted);white-space:nowrap}.ghead .gt .l{right:calc(50% + 8px)}.ghead .gt .r{left:calc(50% + 8px)}
+.gax .gt{height:14px}.gax .gt span{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--ink);white-space:nowrap}
 .gnote{font-size:11.5px;color:var(--muted)}
 .gsec{background:var(--paper);border-radius:20px;overflow:hidden}
 .gsec>h4{margin:0;padding:14px 16px 4px;font-size:13px;color:var(--blue);font-family:var(--en);font-weight:600}
@@ -1119,15 +1122,17 @@ const GRADE_LV = { E: ["ex", "Exceeds expectations", "Exceeds"], M: ["me", "Meet
 const GRADE_PT = { E: 3, M: 2, B: 1 };
 function gradeChart(g) {
   const rows = g.sections.flatMap(s => s.subjects.map(u => { const me = u.items.reduce((a, i) => a + GRADE_PT[i[1]], 0) / u.items.length; return { name: u.name, me, avg: u.avg, d: Math.round((me - u.avg) * 10) / 10 }; }));
-  const up = rows.filter(r => r.d > 0).length, dn = rows.filter(r => r.d < 0).length, eq = rows.length - up - dn, pos = v => (v / 3 * 100).toFixed(1);
-  const word = r => r.d > 0 ? `<span class="gd up"><i aria-hidden="true">▲</i>평균보다 높음</span>` : r.d < 0 ? `<span class="gd dn"><i aria-hidden="true">▼</i>평균보다 낮음</span>` : `<span class="gd"><i aria-hidden="true">＝</i>평균과 같음</span>`;
-  return `<div class="gchart"><div><h3>과목별 한눈에 보기</h3><div class="gper">${rows.length}개 과목 중 ${up}개는 반 평균보다 높고${eq ? `, ${eq}개는 같고` : ""}, ${dn}개는 낮습니다.</div></div>
-    <div class="gkey"><span class="k1">${esc(KID.name)}</span><span class="k2">반 평균</span></div>
-    <div class="gplot" role="img" aria-label="과목별 점수와 반 평균 비교 그래프. 아래 항목별 평가에 같은 내용이 글로 나옵니다.">
-      ${rows.map(r => `<div class="gr" title="${esc(r.name)} · ${esc(KID.name)} ${r.me.toFixed(1)} · 반 평균 ${r.avg.toFixed(1)}"><b>${esc(r.name)}</b><div class="gt"><i class="gb" style="width:${pos(r.me)}%"></i><i class="ga" style="left:${pos(r.avg)}%"></i></div>${word(r)}</div>`).join("")}
-      <div class="gr gax" aria-hidden="true"><b></b><div class="gt"><span style="left:33.3%">1</span><span style="left:66.7%">2</span><span style="left:100%">3</span></div><span class="gd"></span></div>
+  const up = rows.filter(r => r.d > 0).length, dn = rows.filter(r => r.d < 0).length, eq = rows.length - up - dn;
+  const span = Math.max(1, ...rows.map(r => Math.abs(r.d))), w = d => (Math.abs(d) / span * 50).toFixed(1);
+  const val = r => r.d > 0 ? "+" + r.d.toFixed(1) : r.d < 0 ? "−" + Math.abs(r.d).toFixed(1) : "0";
+  const say = r => r.d > 0 ? "평균보다 높음" : r.d < 0 ? "평균보다 낮음" : "평균과 같음";
+  return `<div class="gchart"><div><h3>과목별 한눈에 보기</h3><div class="gper">가운데 선이 반 평균입니다. ${rows.length}개 과목 중 ${up}개는 평균보다 높고${eq ? `, ${eq}개는 같고` : ""}, ${dn}개는 낮습니다.</div></div>
+    <div class="gplot" role="img" aria-label="과목별로 반 평균과의 차이를 보여 주는 그래프. 아래 항목별 평가에 같은 내용이 글로 나옵니다.">
+      <div class="gr ghead" aria-hidden="true"><b></b><div class="gt"><span class="l">▼ 평균보다 낮음</span><span class="r">평균보다 높음 ▲</span></div><span class="gv"></span></div>
+      ${rows.map(r => `<div class="gr" title="${esc(r.name)} · ${esc(KID.name)} ${r.me.toFixed(1)} · 반 평균 ${r.avg.toFixed(1)} · ${say(r)}"><b>${esc(r.name)}</b><div class="gt">${r.d > 0 ? `<i class="gb up" style="width:${w(r.d)}%"></i>` : r.d < 0 ? `<i class="gb dn" style="width:${w(r.d)}%"></i>` : `<i class="gb eq"></i>`}</div><span class="gv${r.d < 0 ? " dn" : ""}">${val(r)}</span></div>`).join("")}
+      <div class="gr gax" aria-hidden="true"><b></b><div class="gt"><span>반 평균</span></div><span class="gv"></span></div>
     </div>
-    <div class="gnote">3 = Exceeds expectations · 2 = Meets expectations. 등급을 점수로 바꾼 값이며, 이 예시의 반 평균은 가상의 값입니다.</div></div>`;
+    <div class="gnote">숫자는 반 평균과의 차이입니다. 등급을 점수로 바꿔 계산했습니다(Exceeds 3 · Meets 2). 이 예시의 반 평균은 가상의 값입니다.</div></div>`;
 }
 function renderGrade() {
   const el = $("grade-body"); if (!el) return; const g = GRADE_SAMPLE;
