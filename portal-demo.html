@@ -253,6 +253,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .tile{border:0;background:var(--paper);border-radius:20px;padding:16px;min-height:132px;text-align:left;display:flex;flex-direction:column;gap:6px;justify-content:flex-start}
 .tile .ti{width:48px;height:48px;border-radius:20px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
 .tile b{font-size:17px;color:var(--ink)}
+.tile.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px}.tile.wide .ti{margin-bottom:0}.tile.wide .tt{display:flex;flex-direction:column;gap:4px}
 
 .tile span{font-size:12.5px;color:var(--muted)}
 .notecard{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
@@ -278,6 +279,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .agree input{width:22px;height:22px;flex:none;margin-top:1px}
+.chips-sel{display:flex;flex-wrap:wrap;gap:8px}.chips-sel button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:700}.chips-sel button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}.field label small{font-weight:400;color:var(--muted)}
 .okbox{background:var(--paper);border:1.5px solid var(--blue);color:var(--ink);border-radius:20px;padding:14px 16px;font-size:14px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--paper);border-radius:20px;padding:6px}
 .seg button{border:0;border-radius:8px;background:none;min-height:44px;font-weight:500;color:var(--muted)}
@@ -384,9 +386,39 @@ button.rowlink:first-child{border-top:0}
       <button type="button" class="tile" data-v="v-cal"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>학사일정</b><span>휴강 · 행사 · 체험학습</span></button>
       <button type="button" class="tile" data-v="v-grade"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><b>성적표</b><span>월별 평가 · 선생님 코멘트</span></button>
       <button type="button" class="tile" data-v="v-award"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg></span><b>독서 기록</b><span>읽은 책 · 뱃지 · 메달</span></button>
+      <button type="button" class="tile wide" data-v="v-att"><span class="ti"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h11M11 8l4 4-4 4M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/></svg></span><span class="tt"><b>결석 · 등하원 알림</b><span>결석 · 자가 등하원 · 방과후 등하원을 원에 알립니다</span></span></button>
     </div>
     <button class="link" type="button" data-go="v-staff">교직원 화면 미리보기</button>
     <button class="link" id="logout" type="button">나가기</button>
+  </div>
+  <div class="body view" id="v-att">
+    <div class="mode">예시 화면 · 아직 원에 전달되지 않습니다</div>
+    <div class="okbox" id="att-ok" hidden></div>
+    <form class="form" id="att-form" novalidate>
+      <div class="field"><label>아이</label><div class="fixed" id="att-child"></div></div>
+      <div class="two">
+        <div class="field"><label for="a-from">날짜</label><input id="a-from" type="date" required></div>
+        <div class="field"><label for="a-to">끝나는 날 <small>(여러 날일 때)</small></label><input id="a-to" type="date"></div>
+      </div>
+      <div class="field"><label id="a-kind-l">무엇을 알리시나요 <small>(여러 개 선택 가능)</small></label>
+        <div class="chips-sel" id="a-kinds" role="group" aria-labelledby="a-kind-l">
+          <button type="button" data-k="결석" aria-pressed="false">결석</button>
+          <button type="button" data-k="자가등원" aria-pressed="false">자가등원</button>
+          <button type="button" data-k="자가하원" aria-pressed="false">자가하원</button>
+          <button type="button" data-k="방과후 등원" aria-pressed="false">방과후 등원</button>
+          <button type="button" data-k="방과후 하원" aria-pressed="false">방과후 하원</button>
+        </div></div>
+      <div class="field" id="a-in-f" hidden><label for="a-in">도착 예정 시각</label><input id="a-in" type="time"></div>
+      <div class="two" id="a-out-f" hidden>
+        <div class="field"><label for="a-out">하원 시각</label><input id="a-out" type="time"></div>
+        <div class="field"><label for="a-who">데리러 오시는 분</label><input id="a-who" type="text" autocomplete="off" placeholder="예: 어머니, 할머니"></div>
+      </div>
+      <div class="field"><label for="a-why">상세 사유</label><textarea id="a-why" placeholder="예: 병원 진료 후 등원합니다." required></textarea></div>
+      <button class="primary" id="att-btn" type="submit">원에 알리기</button>
+      <div class="msg" id="att-msg" aria-live="polite"></div>
+    </form>
+    <p class="sec">보낸 알림</p>
+    <div id="att-sent" style="display:flex;flex-direction:column;gap:10px"><p class="foot" style="text-align:left">아직 보낸 알림이 없습니다.</p></div>
   </div>
   <div class="body view" id="v-grade">
     <div class="mode">예시 화면 · 가상의 원아 "김아가" · 실제 평가표 형식 그대로</div>
@@ -747,7 +779,7 @@ $("meal-past").onclick = e => { const b = e.target.closest("button[data-iso]"); 
 $("meal-day").onclick = e => { const b = e.target.closest("[data-zoom]"); if (!b) return; const z = document.createElement("button"); z.type = "button"; z.className = "zoom"; z.innerHTML = `<span>닫기</span><img src="${b.dataset.zoom}" alt="급식 사진 크게 보기">`; z.onclick = () => z.remove(); document.body.appendChild(z); z.focus(); };
 $("meal-cal").onclick = e => { const b = e.target.closest("button[data-iso]"); if (!b) return; mealIso = b.dataset.iso; renderMeal(); window.scrollTo(0, 0); };
 /* ----- 화면 이동: 로그인 직후에는 과제 · 진도만 보이고, 나머지는 "전체 메뉴"에서 고른다 ----- */
-const TITLES = { "v-apply": "아이 정보", "v-cal": "학사일정", "v-notice": "공지사항", "v-grade": "성적표", "v-award": "독서 기록", "v-staff": "교직원", "v-plan": "과제 · 진도", "v-menu": "전체 메뉴", "v-notes": "알림장", "v-med": "투약의뢰서", "v-meal": "식단", "v-learn": "학습", "v-online": "온라인 과제", "v-class": "우리 반" };
+const TITLES = { "v-apply": "아이 정보", "v-cal": "학사일정", "v-notice": "공지사항", "v-att": "결석 · 등하원 알림", "v-grade": "성적표", "v-award": "독서 기록", "v-staff": "교직원", "v-plan": "과제 · 진도", "v-menu": "전체 메뉴", "v-notes": "알림장", "v-med": "투약의뢰서", "v-meal": "식단", "v-learn": "학습", "v-online": "온라인 과제", "v-class": "우리 반" };
 let userCode = "";
 const SK = CONFIG.PUBLIC_DEMO ? "demo-" : "";
 function keep(k, v) { try { if (v == null) return sessionStorage.getItem(SK + k); sessionStorage.setItem(SK + k, v); } catch (e) { return null; } }
@@ -756,6 +788,7 @@ function goto(v) {
   if (v === "v-cal") { renderCal(); const n = document.getElementById("cal-now"); if (n) setTimeout(() => n.scrollIntoView({ block: "start" }), 0); }
   if (v === "v-notice") renderNotice();
   if (v === "v-grade") renderGrade();
+  if (v === "v-att") initAtt();
   if (v === "v-award") renderAward();
   if (v === "v-class") renderTeachers();
   if (v === "v-apply") renderApply();
@@ -1177,6 +1210,35 @@ async function loadNotes() {
   try { const d = await api({ action: "notes" }); box.innerHTML = d.ok && d.notes.length ? d.notes.map(noteCard).join("") : `<p class="foot">${d.ok ? "등록된 알림장이 없습니다." : "불러오지 못했습니다."}</p>`; }
   catch (e) { box.innerHTML = `<p class="foot">연결하지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>`; }
 }
+/* ----- 결석 · 등하원 알림 (예시) -----
+   학부모가 날짜, 종류(결석 / 자가등원 / 자가하원 / 방과후 등원 / 방과후 하원), 상세 사유를 보내면 ON데스크 스케줄러·일일통지에 반영되는 것이 목표다.
+   서버 연결 전이라 지금은 이 기기 화면에만 쌓인다. 서버에 보낼 값: { student, date_from, date_to, kinds[], arrive_time, leave_time, pickup, reason }. */
+let attSent = [];
+function attKinds() { return [...$("a-kinds").querySelectorAll('button[aria-pressed="true"]')].map(b => b.dataset.k); }
+function attSync() { const k = attKinds(); $("a-in-f").hidden = !k.includes("자가등원"); $("a-out-f").hidden = !k.includes("자가하원"); }
+function initAtt() {
+  $("att-child").textContent = KID.name + " · " + CONFIG.CLASS_NAME;
+  if (!$("a-from").value) { const d = new Date(todayIso() + "T00:00:00"); d.setDate(d.getDate() + 1); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); $("a-from").value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  $("a-from").min = todayIso(); $("a-to").min = $("a-from").value;
+}
+$("a-from").addEventListener("change", () => { $("a-to").min = $("a-from").value; if ($("a-to").value && $("a-to").value < $("a-from").value) $("a-to").value = ""; });
+$("a-kinds").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
+  /* 결석은 다른 항목과 함께 고를 수 없다. */
+  if (on) $("a-kinds").querySelectorAll("button").forEach(x => { if (x !== b && (b.dataset.k === "결석" || x.dataset.k === "결석")) x.setAttribute("aria-pressed", "false"); });
+  attSync(); });
+function renderAttSent() {
+  const md = s => { const p = s.split("-"); return Number(p[1]) + "/" + Number(p[2]); };
+  $("att-sent").innerHTML = attSent.map(f => `<div class="notecard"><div class="meta">${md(f.from)}${f.to && f.to !== f.from ? " ~ " + md(f.to) : ""} · ${esc(f.kinds.join(" · "))} · <span class="st s0">접수</span></div><p>${[f.kinds.includes("자가등원") && f.arrive ? "도착 예정 " + esc(f.arrive) : "", f.kinds.includes("자가하원") && f.leave ? "하원 " + esc(f.leave) : "", f.kinds.includes("자가하원") && f.who ? "데리러 오시는 분: " + esc(f.who) : ""].filter(Boolean).join(" · ")}${"\n"}${esc(f.why)}</p></div>`).join("");
+}
+$("att-form").addEventListener("submit", e => {
+  e.preventDefault(); const msg = $("att-msg"), k = attKinds(), why = $("a-why").value.trim(); msg.textContent = ""; $("att-ok").hidden = true;
+  if (!$("a-from").value) { msg.textContent = "날짜를 골라 주세요."; return; }
+  if (!k.length) { msg.textContent = "결석, 자가등원 등 알리실 내용을 하나 이상 골라 주세요."; return; }
+  if (!why) { msg.textContent = "상세 사유를 적어 주세요."; $("a-why").focus(); return; }
+  attSent.unshift({ from: $("a-from").value, to: $("a-to").value, kinds: k, arrive: $("a-in").value, leave: $("a-out").value, who: $("a-who").value.trim(), why });
+  renderAttSent(); $("att-form").reset(); $("a-kinds").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false")); attSync(); initAtt();
+  $("att-ok").textContent = "예시 화면이라 실제로 전달되지는 않았습니다. 연결 후에는 이 내용이 원에 바로 전달되고, 원에서 확인하면 '확인'으로 바뀝니다."; $("att-ok").hidden = false; window.scrollTo(0, 0);
+});
 /* ----- 투약의뢰서 ----- */
 let medSent = [];
 /* 교직원 화면 미리보기용 자료. 실제 연결 후에는 "투약의뢰" 시트에서 읽는다. */
