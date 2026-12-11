@@ -137,6 +137,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .gbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface)}.gbar i{display:block;height:100%}.gbar .ex{background:var(--blue)}.gbar .me{background:#8FA6D3}.gbar .ni{background:#D6336C}.gbar i+i{box-shadow:-2px 0 0 var(--paper)}
 .gleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}.gleg span{display:inline-flex;align-items:center;gap:6px}.gleg span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}.gleg .me::before{background:#8FA6D3}.gleg b{font-family:var(--en);font-weight:600}
 .gpick{display:flex;flex-direction:column;gap:10px}.pmode.p3{grid-template-columns:repeat(3,1fr)}
+.ghi{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.ghi h3{margin:0;font-size:17px}.ghi h3 small{font-family:var(--en);font-weight:500;font-size:12.5px;color:var(--muted);margin-left:4px}.ghi .gper{font-size:12.5px;color:var(--muted)}
+.ghi h5{margin:0 0 6px;font-size:13.5px;color:var(--blue)}.ghi .pk h5{color:#B02A5B}
+.ghi ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.ghi li{font-size:14px;line-height:1.5;padding-left:14px;position:relative}.ghi li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.ghi .pk li::before{background:#D6336C}.ghi li small{display:block;font-family:var(--en);font-size:11.5px;color:var(--muted)}
+.ghi .up{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--blue);background:var(--surface);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.ghi .ph{border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.55}
+.ghi .none{font-size:13.5px;color:var(--muted)}
+.gmean{display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.55}.gmean div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.gmean em{font-style:normal;font-family:var(--en);font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;min-width:64px;text-align:center}
+.gmean .ex{background:var(--blue);color:#fff}.gmean .me{border:1.5px solid var(--blue);color:var(--blue);padding:1.5px 8.5px}.gmean .ni{border:1.5px solid #D6336C;color:#B02A5B;background:#FCEBF1;padding:1.5px 8.5px}
+.grow .gup{display:block;margin-top:4px;font-size:11px;font-weight:700;color:var(--blue);text-align:right;white-space:nowrap}.grow .gr{flex:none;display:flex;flex-direction:column;align-items:flex-end}
+.gmiss{background:var(--paper);border-radius:20px;padding:14px 16px;font-size:13px;line-height:1.6}.gmiss b{display:block;margin-bottom:4px;font-size:13.5px}.gmiss span{font-family:var(--en)}.gmiss i{font-style:normal;white-space:nowrap}.gmiss p{margin:6px 0 0;color:var(--muted);font-size:12.5px}
 .gsum h3 small{font-family:var(--en);font-weight:500;font-size:12.5px;color:var(--muted);margin-left:4px}
 .gleg .ni::before{background:#D6336C}
 .gtrend{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px}
@@ -1225,6 +1239,11 @@ const G_DB = {
       ["Suggestion", "Before handing in her work, Aga can reread each sentence once and check capital letters, periods, and verb forms. When she writes at home, ask her to explain how each detail supports her topic sentence. Reading a short book aloud every day will keep her fluency strong."]] }
 };
 /* 반 평균과의 비교는 넣지 않는다(2026-12-11 원장 결정: 유아 대상 정책을 고려해 아이끼리 견주는 표시를 두지 않음). */
+/* 커리큘럼 표에는 있지만 평가표에 항목이 없는 과목(i5 트랙 2학기 기준). 안내 문구는 원에서 확정한다. */
+const G_MISS = { 5: ["CK Robo", "Language Arts (Wonders)", "Reading Project", "Discover Explorer", "Speaking / Speech", "i-Write"],
+  6: ["Language Arts (Wonders)", "Reading Project", "Discover Explorer", "Grammar", "Speaking / Speech", "i-Write"],
+  7: ["Language Arts (Wonders)", "Discover Explorer", "Grammar", "i-Write"] };
+const GRADE_MEAN = { E: "이 시기에 기대하는 수준을 넘어, 도움 없이 꾸준히 해냅니다.", M: "이 시기에 기대하는 수준에 도달했습니다. 잘 배우고 있다는 뜻입니다.", N: "아직 익히는 중입니다. 수업에서 더 살피고, 가정에서 함께 연습하면 좋습니다." };
 const GRADE_LV = { E: ["ex", "Exceeds expectations", "Exceeds"], M: ["me", "Meets expectations", "Meets"], N: ["ni", "Needs improvement", "Needs improvement"] };
 const GRADE_PT = { E: 3, M: 2, N: 1 };
 let gAge = 6, gMon = 2;
@@ -1235,9 +1254,9 @@ function gQuizAvg(d, mo) { const t = gQuizTotals(d, mo); if (!t) return null; co
 /* 퀴즈 · 테스트 (6세: 회차별 총점, 7세: 영역별 + Monthly Test). */
 function gradeScores(d, mo) {
   const tot = gQuizTotals(d, mo); if (!tot) return "";
-  const avg = gQuizAvg(d, mo), prev = gMon > 0 ? gQuizAvg(d, d.months[gMon - 1]) : null, diff = prev == null || avg == null ? null : avg - prev;
+  const done = tot.filter(x => x != null), got = gsum(done), max = done.length * d.quizMax;
   const bar = (v, max) => `<div class="sbar"><i style="width:${v == null ? 0 : Math.round(v / max * 100)}%"></i></div>`;
-  let h = `<div class="gscore"><div class="gs-top"><div><h3 lang="en">CK ESL Lesson Quiz</h3><div class="gper">이번 달 평균 (100점 환산)${diff == null ? "" : ` · 지난달보다 ${diff > 0 ? diff + "점 오름" : diff < 0 ? Math.abs(diff) + "점 내림" : "같음"}`}</div></div><div class="gs-num"><b>${avg == null ? "–" : avg}</b><span>점</span></div></div>
+  let h = `<div class="gscore"><div class="gs-top"><div><h3 lang="en">CK ESL Lesson Quiz</h3><div class="gper">이번 달 응시한 ${done.length}회 · 회당 ${d.quizMax}문항</div></div><div class="gs-num"><b>${got}</b><span>/ ${max}문항</span></div></div>
     <div class="qcols">${tot.map((v, i) => `<div class="qcol"><div class="qbar"><i style="height:${v == null ? 0 : Math.round(v / d.quizMax * 100)}%"></i></div><b>${v == null ? "미응시" : v + "/" + d.quizMax}</b><span lang="en">Lesson ${i + 1}</span></div>`).join("")}</div>`;
   if (d.quizCats && mo.quizC) { const done = mo.quizC.filter(Boolean);
     h += `<div class="srows"><div class="srow-h">영역별 (응시한 ${done.length}회 합계)</div>${d.quizCats.map((c, i) => { const got = gsum(done.map(l => l[i])), max = c[1] * done.length; return `<div class="srow"><span lang="en">${esc(c[0])}</span>${bar(got, max)}<b>${got}/${max}</b></div>`; }).join("")}</div>`; }
@@ -1268,20 +1287,26 @@ function renderGrade() {
   const el = $("grade-body"); if (!el) return; const d = G_DB[gAge]; gMon = Math.min(gMon, d.months.length - 1); const mo = d.months[gMon], items = gItems(d, mo);
   const n = items.length, cnt = k => items.filter(i => i.lv === k).length, nE = cnt("E"), nM = cnt("M"), nN = cnt("N");
   const need = items.filter(i => i.lv === "N");
-  const trend = d.months.map((x, i) => { const it = gItems(d, x); return { m: x.m, E: it.filter(k => k.lv === "E").length, M: it.filter(k => k.lv === "M").length, N: it.filter(k => k.lv === "N").length, on: i === gMon }; });
-  const row = i => `<div class="grow"><span>${i.tag ? `<small lang="en">${esc(i.tag)}</small>` : ""}${esc(i.text)}</span><em class="${GRADE_LV[i.lv][0]}" title="${GRADE_LV[i.lv][1]}">${GRADE_LV[i.lv][2]}</em></div>`;
+  /* 아이 자신의 지난달 등급과만 견준다(다른 아이 · 반 평균과는 견주지 않는다). */
+  const prevLv = gMon > 0 ? d.months[gMon - 1].lv : null; items.forEach((it, i) => { it.up = !!prevLv && GRADE_PT[it.lv] > GRADE_PT[prevLv.charAt(i)]; });
+  const ups = items.filter(i => i.up), good = [...items.filter(i => i.up && i.lv === "E"), ...items.filter(i => !i.up && i.lv === "E")].slice(0, 3);
+  const row = i => `<div class="grow"><span>${i.tag ? `<small lang="en">${esc(i.tag)}</small>` : ""}${esc(i.text)}</span><span class="gr"><em class="${GRADE_LV[i.lv][0]}" title="${GRADE_LV[i.lv][1]}">${GRADE_LV[i.lv][2]}</em>${i.up ? `<span class="gup">지난달보다 오름</span>` : ""}</span></div>`;
+  const li = i => `<li><small lang="en">${esc(i.subj)}${i.tag ? " · " + esc(i.tag) : ""}</small><span lang="en">${esc(i.text)}</span>${i.up ? `<span class="up">지난달보다 오름</span>` : ""}</li>`;
   el.innerHTML = `<div class="gpick"><div class="pmode p3" id="g-age" role="group" aria-label="연령 예시 선택">${[5, 6, 7].map(a => `<button type="button" data-a="${a}" aria-pressed="${a === gAge}">${a}세 예시</button>`).join("")}</div>
       <div class="weeks" id="g-mon" role="group" aria-label="월 선택">${d.months.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === gMon}">${x.m}</button>`).join("")}</div></div>
-    <div class="gsum"><div><h3>${esc(mo.m)} 월별 평가 <small lang="en">${esc(d.cls)}</small></h3><div class="gper">${esc(mo.period)} · 평가 항목 ${n}개</div></div>
-      <div class="gbar" role="img" aria-label="Exceeds ${nE}개, Meets ${nM}개, Needs improvement ${nN}개"><i class="ex" style="width:${nE / n * 100}%"></i><i class="me" style="width:${nM / n * 100}%"></i><i class="ni" style="width:${nN / n * 100}%"></i></div>
-      <div class="gleg"><span class="ex"><b>Exceeds</b> ${nE}개</span><span class="me"><b>Meets</b> ${nM}개</span><span class="ni"><b>Needs improvement</b> ${nN}개</span></div>
-      <div class="gtrend" role="img" aria-label="최근 ${trend.length}개월 등급 분포">${trend.map(t => `<div class="gtr${t.on ? " on" : ""}"><span>${t.m}</span><div class="gbar"><i class="ex" style="width:${t.E / n * 100}%"></i><i class="me" style="width:${t.M / n * 100}%"></i><i class="ni" style="width:${t.N / n * 100}%"></i></div><b>${t.E}</b></div>`).join("")}<div class="gnote">오른쪽 숫자는 Exceeds 개수입니다.</div></div></div>` +
-    (need.length ? `<div class="gneed"><h3>집에서 함께 연습하면 좋은 항목 ${need.length}개</h3>${need.map(i => `<div class="grow"><span><small lang="en">${esc(i.subj)}${i.tag ? " · " + esc(i.tag) : ""}</small>${esc(i.text)}</span></div>`).join("")}</div>` : "") +
+    <div class="ghi"><div><h3>${esc(mo.m)} 월별 평가 <small lang="en">${esc(d.cls)}</small></h3><div class="gper">${esc(mo.period)}</div></div>
+      <div><h5>이번 달 잘한 것</h5>${good.length ? `<ul>${good.map(li).join("")}</ul>` : `<div class="none">이번 달에는 기대 수준에 맞게 고르게 배우고 있습니다.</div>`}</div>
+      <div class="pk"><h5>집에서 함께 연습하면 좋은 것</h5>${need.length ? `<ul>${need.map(li).join("")}</ul>` : `<div class="none">이번 달에는 따로 없습니다.</div>`}</div>
+      <div><h5>다음 달에 배울 것</h5><div class="ph">담임 선생님이 다음 달 학습 내용을 두세 줄로 적는 칸입니다. 예시 화면이라 비워 두었습니다.</div></div></div>` +
     gradeScores(d, mo) + gradeSkills(d, mo, items) +
     `<div class="gcom"><h3>담임 선생님 코멘트</h3>${d.comment.map(c => `<div><h5>${esc(c[0])}</h5><p lang="en">${esc(c[1])}</p></div>`).join("")}</div>` +
-    `<p class="sec" style="margin-top:4px">과목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>` +
+    `<p class="sec" style="margin-top:4px">과목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>
+    <div class="gsum"><div class="gper">평가 항목 ${n}개${prevLv ? ` · 지난달보다 오른 항목 ${ups.length}개` : ""}</div>
+      <div class="gbar" role="img" aria-label="Exceeds ${nE}개, Meets ${nM}개, Needs improvement ${nN}개"><i class="ex" style="width:${nE / n * 100}%"></i><i class="me" style="width:${nM / n * 100}%"></i><i class="ni" style="width:${nN / n * 100}%"></i></div>
+      <div class="gmean">${["E", "M", "N"].map(k => `<div><em class="${GRADE_LV[k][0]}" lang="en">${k === "N" ? "Needs" : GRADE_LV[k][2]}</em><span><b>${cnt(k)}개</b> · ${GRADE_MEAN[k]}</span></div>`).join("")}</div></div>` +
     [...new Set(items.map(i => i.subj))].sort((x, y) => G_SUBJ.indexOf(x) - G_SUBJ.indexOf(y)).map(u => { const it = items.filter(i => i.subj === u);
-      return `<details class="gsec"><summary><h4 lang="en">${esc(u)}</h4><span>${it.length}개 항목</span></summary><div class="gsub">${it.map(row).join("")}</div></details>`; }).join("");
+      return `<details class="gsec"><summary><h4 lang="en">${esc(u)}</h4><span>${it.length}개 항목</span></summary><div class="gsub">${it.map(row).join("")}</div></details>`; }).join("") +
+    (G_MISS[gAge] ? `<div class="gmiss"><b>이번 달 평가표에 없는 과목</b><span lang="en">${G_MISS[gAge].map(x => `<i>${esc(x)}</i>`).join(" · ")}</span><p>수업은 진행하고 있으며, 이 과목들의 평가를 어떻게 안내드릴지는 정하는 중입니다. (예시 문구 · 확정 필요)</p></div>` : "");
 }
 document.addEventListener("click", e => { const a = e.target.closest("#g-age button"), m = e.target.closest("#g-mon button"); if (a) { gAge = Number(a.dataset.a); gMon = 2; renderGrade(); } else if (m) { gMon = Number(m.dataset.i); renderGrade(); } });
 /* 독서 기록(iGround Reading Award) 예시. 기준은 '2027 재원생 간담회' 슬라이드 68: 캐릭터 뱃지 3년 누적(100·200·300·400·600·800·1,000권), 메달은 매년 3월~다음 해 2월(동 200 · 은 350 · 금 500). 권수는 가상의 값. 실제 운영 때는 종이책(Book Report, 담임 확인) + e-Library(본사 ERP) + BOOKR Class(LMS 내보내기)를 서버에서 더해 받는다. */
