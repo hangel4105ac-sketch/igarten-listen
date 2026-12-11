@@ -1160,27 +1160,24 @@ function renderTeachers() {
    - 7세: CK ESL Lesson Quiz(영역별) + Monthly Test(Listening · Reading) + Report Card + Teacher's Comment
    평가 문장은 실제 리포트의 문장이고, 등급 · 점수 · 코멘트는 모두 가상의 값이다(실제 아이의 것이 아니다).
    서버 연결 뒤에는 학생별 · 월별로 같은 구조의 값을 받아 그린다. */
-const G_SEC = ["Cognition (Multi-literacy)", "Convergence (Imagination)", "Communication (Storytelling)"];
+/* 영역 · 과목 이름과 순서는 커리큘럼 슬라이드(커리큘럼 3: i5 · i6 커리큘럼 표)를 따른다. 그 학기에 운영하지 않는 과목(N/A)과 표에 없는 과목은 넣지 않는다. */
+const G_SEC = ["Cognition", "Convergence", "Communication"];
 const G_COMMON = [
-  [1, "i-Play", "", "Cooperates with peers during imaginary play."], [1, "i-Play", "", "Creates their own props for imaginary play."],
-  [1, "The Classic", "", "Demonstrates creative thinking and develops self-expression."], [1, "The Classic", "", "Expresses ideas and feelings through play, art, or physical movement (dance)."]];
-const G_RP = [[2, "Rhythm & Play", "", "Demonstrates gross-motor skills: hopping, jumping, running."], [2, "Rhythm & Play", "", "Demonstrates fine-motor skills: using scissors, using smaller-sized manipulatives, using a variety of writing instruments."]];
-const G_IMG = [[1, "Imagination", "", "Identifies character emotions through key scenes of a short clip with two given questions."], [1, "Imagination", "", "Creates a futuristic scene or character based on student's imagination with drawing."]];
+  [1, "i-Play", "", "Cooperates with peers during imaginary play."], [1, "i-Play", "", "Creates their own props for imaginary play."]];
+const G_RP = [[2, "Rhythm & Movement", "", "Demonstrates gross-motor skills: hopping, jumping, running."], [2, "Rhythm & Movement", "", "Demonstrates fine-motor skills: using scissors, using smaller-sized manipulatives, using a variety of writing instruments."]];
 const G_ROBO = [[0, "CK Robo", "CT Elements", "Decomposition: Solve the problem by dividing the complex problem into smaller parts."], [0, "CK Robo", "CT Elements", "Pattern Recognition: Find and predict patterns that are repeated regularly."], [0, "CK Robo", "CT Elements", "Algorithms: Design problem-solving processes sequentially."], [0, "CK Robo", "CT Elements", "Automation: Input the designed algorithm into a robot to solve problems."]];
 const G_DB = {
   5: { cls: "i5-1", label: "5세", std: [
       [0, "CK ESL", "Literacy Skills", "Names upper and lowercase letters."], [0, "CK ESL", "Literacy Skills", "Connects letters and sounds."],
       [0, "CK ESL", "Writing Skills", "Writes the letters of the alphabet by correctly tracing dotted lines."], [0, "CK ESL", "Listening & Speaking Skills", "Recognizes target words when heard in a story."],
-      [0, "UCREA", "Number & Operations", "Attempts simple addition and subtraction."], [0, "UCREA", "Analyzing", "Understands and identifies repeating patterns."],
+      [0, "Number Adventure", "Number & Operations", "Attempts simple addition and subtraction."], [0, "Number Adventure", "Analyzing", "Understands and identifies repeating patterns."],
       [0, "Society & Me", "", "Takes turns and shares with classmates."], [0, "Society & Me", "", "Empathizes with others by relating another's experiences to one's own."],
-      ...G_IMG, ...G_COMMON,
-      [2, "CK Time", "Self-Awareness", "Expresses what one likes and dislikes through body language and words."], [2, "CK Time", "Self-Management", "Makes an effort to complete tasks with the teacher's support and take turns during activities."],
-      [2, "CK Time", "Social Awareness", "Recognizes the emotions of others and makes an effort to listen when others are talking."], [2, "CK Time", "Relationship Skills", "Attempts to express one's thoughts using simple words and gestures and collaborates with others in activities."],
-      [2, "CK Time", "Responsible Decision Making", "Attempts to understand and solve problems with guidance."], ...G_RP],
+      ...G_COMMON,
+      ...G_RP],
     months: [
-      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMNMMMEMMMEMMMMMEMMMN" },
-      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMMMMMEMMMEMMMMEEMMMN" },
-      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EMMMMMEMMMEMMEMEEEMMM" }],
+      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMNMMMEMEMMN" },
+      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMMMMMEMEMMN" },
+      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EMMMMMEMEMMM" }],
     comment: [
       ["Progress", "Aga has settled into the daily routine and joins every activity with a smile. She names most upper and lowercase letters and is beginning to connect letters with their sounds. She listens carefully during story time and enjoys repeating new words."],
       ["Areas for Improvement", "Aga is still building hand strength for tracing and cutting. She sometimes rushes through tracing lines and needs a reminder to slow down."],
@@ -1191,14 +1188,13 @@ const G_DB = {
       [0, "CK Algo", "Number & Operations", "Identifies the numbers and the order of numbers up to 30."], [0, "CK Algo", "Geometry", "Completes different pictures using the pattern blocks."],
       [0, "CK Algo", "Number & Operations", "Identifies one more or one less and compares the size of numbers up to 30."], [0, "CK Algo", "Logic", "Identifies the whole from the parts of pictures."],
       ...G_ROBO,
-      [0, "CK Finance", "", "Actively participates in classroom discussions and activities."], [0, "CK Finance", "", "Practices responsible spending habits by choosing items based on one's needs."], [0, "CK Finance", "", "Works well with others and expresses ideas and opinions respectfully."],
       [0, "Society & Me", "", "Works and plays cooperatively with classmates."], [0, "Society & Me", "", "Demonstrates respect/consideration for self and others."],
-      ...G_IMG, ...G_COMMON, ...G_RP],
+      ...G_COMMON, ...G_RP],
     quizMax: 14,
     months: [
-      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMMNMMMMMMMMEMEEEMMEMMMEM", quiz: [10, 9, 12, 11] },
-      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMEMMEMMMMMMEMEEEMMEMMEEM", quiz: [12, 11, null, 13] },
-      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EEEEEEEEMMMMEEEEEEEEEEEEE", quiz: [13, 12, 14, 13] }],
+      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMMNMMMMMMMMEEEMEM", quiz: [10, 9, 12, 11] },
+      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMEMMEMMMMMMEEEMEM", quiz: [12, 11, null, 13] },
+      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EEEEEEEEMMMMEEEEEE", quiz: [13, 12, 14, 13] }],
     comment: [
       ["Progress", "It was so nice meeting Aga's mom at our parent-teacher conference! Aga continues to be a very strong and well-rounded student in Berkeley class. She consistently demonstrates strong reading, writing, speaking, and comprehension skills and does a great job with the material we study. Aga also did a wonderful job presenting her speech in the Speech Contest! She spoke confidently and showed that she had prepared carefully. I am very happy with her continued progress. Keep up the great work, Aga!"],
       ["Areas for Improvement", "Aga does not have any major academic difficulties at this time, so I would like her to continue challenging herself with more advanced English material. As her skills continue to grow, working with longer texts and more difficult vocabulary can help her strengthen her reading comprehension and expand the range of English she is comfortable using."],
@@ -1209,16 +1205,15 @@ const G_DB = {
       [0, "CK Algo", "Number & Operations", "Subtracts two-digit numbers without regrouping."], [0, "CK Algo", "Number & Operations", "Writes the subtraction shown by a picture."],
       [0, "CK Algo", "Number & Operations", "Adds and subtracts in different ways."], [0, "CK Algo", "Number & Operations", "Identifies the relationship between addition and subtraction."],
       ...G_ROBO,
-      [0, "CK Finance", "", "Actively participates in classroom discussions and activities."], [0, "CK Finance", "", "Practices planning and self-control when making spending choices based on needs."], [0, "CK Finance", "", "Works well with others and expresses ideas and opinions respectfully."],
       [0, "Society & Me", "", "Takes turns and shares with classmates."], [0, "Society & Me", "", "Empathizes with others by relating another's experiences to one's own."],
-      ...G_IMG, ...G_COMMON, ...G_RP],
+      ...G_COMMON, ...G_RP],
     quizMax: 14, quizCats: [["Word", 4], ["Reading Comprehension", 3], ["Grammar", 4], ["Spelling", 3]],
     testL: [["Vocabulary Listening", 3], ["Sentence Comprehension", 2], ["Dialogue Comprehension", 3], ["Passage Comprehension", 2]],
     testR: [["Vocabulary Reading", 4], ["Grammar", 4], ["Passage Comprehension", 2]],
     months: [
-      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMNMMMNMMMMMMMMMMMMMMMMMM", quizC: [[4, 3, 3, 2], [4, 3, 2, 3], [4, 2, 3, 3], [4, 3, 3, 2]], tL: [3, 2, 3, 1], tR: [4, 2, 1] },
-      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMMMMMMMMMMMEMMEMMMEMMMMM", quizC: [[4, 3, 3, 3], [4, 3, 4, 2], null, [4, 3, 3, 3]], tL: [3, 2, 3, 2], tR: [4, 3, 1] },
-      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EMNEMMMMMMMMEMEEMMMEMEMMM", quizC: [[4, 3, 3, 3], [4, 3, 2, 3], [4, 3, 4, 3], [4, 2, 3, 3]], tL: [3, 2, 3, 2], tR: [4, 3, 1] }],
+      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMNMMMNMMMMMMMMMMM", quizC: [[4, 3, 3, 2], [4, 3, 2, 3], [4, 2, 3, 3], [4, 3, 3, 2]], tL: [3, 2, 3, 1], tR: [4, 2, 1] },
+      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMMMMMMMMMMMEMEMMM", quizC: [[4, 3, 3, 3], [4, 3, 4, 2], null, [4, 3, 3, 3]], tL: [3, 2, 3, 2], tR: [4, 3, 1] },
+      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EMNEMMMMMMMMEMEMMM", quizC: [[4, 3, 3, 3], [4, 3, 2, 3], [4, 3, 4, 3], [4, 2, 3, 3]], tL: [3, 2, 3, 2], tR: [4, 3, 1] }],
     comment: [
       ["Progress", "Aga reads grade-level texts independently and shares clear, complete answers in class discussion. Her essay writing is developing well: she now plans an introduction, body, and conclusion before she writes. She was well prepared for this month's Monthly Test and did especially well in listening."],
       ["Areas for Improvement", "Aga sometimes loses points on grammar questions because she moves on without checking her answer. In writing, her supporting details do not always connect back to her main idea."],
