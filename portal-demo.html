@@ -1162,7 +1162,7 @@ function renderTeachers() {
    서버 연결 뒤에는 학생별 · 월별로 같은 구조의 값을 받아 그린다. */
 /* 영역 · 과목 이름과 순서는 커리큘럼 슬라이드(커리큘럼 3: i5 · i6 커리큘럼 표)를 따른다. 그 학기에 운영하지 않는 과목(N/A)과 표에 없는 과목은 넣지 않는다. */
 const G_SEC = ["Cognition", "Convergence", "Communication"];
-/* 과목 순서(슬라이드 표 순서). Writing · Listening & Speaking 평가는 슬라이드대로 Communication의 i-Write · Speaking / Speech에 둔다(2026-12-11 원장 결정). */
+/* 과목 순서(슬라이드 표 순서). 화면에는 영역(Cognition 등)으로 나누지 않고 과목별로만 보여 주며, Writing · Listening & Speaking 평가는 CK ESL 아래에 둔다(2026-12-11 원장 결정). */
 const G_SUBJ = ["CK ESL", "Number Adventure", "CK Algo", "CK Robo", "CK Finance", "Language Arts", "Reading Project", "Discover Explorer", "Grammar", "Society & Me", "i-Play", "Speaking / Speech", "i-Write", "Rhythm & Movement"];
 const G_COMMON = [
   /* Imagination 평가는 i-Play에 표시 없이 함께 두고, 또래 협동 항목을 마지막에 둔다(2026-12-11 원장 결정). */
@@ -1174,7 +1174,7 @@ const G_ROBO = [[0, "CK Robo", "CT Elements", "Decomposition: Solve the problem 
 const G_DB = {
   5: { cls: "i5-1", label: "5세", std: [
       [0, "CK ESL", "Literacy Skills", "Names upper and lowercase letters."], [0, "CK ESL", "Literacy Skills", "Connects letters and sounds."],
-      [2, "i-Write", "Writing Skills", "Writes the letters of the alphabet by correctly tracing dotted lines."], [2, "Speaking / Speech", "Listening & Speaking Skills", "Recognizes target words when heard in a story."],
+      [0, "CK ESL", "Writing Skills", "Writes the letters of the alphabet by correctly tracing dotted lines."], [0, "CK ESL", "Listening & Speaking Skills", "Recognizes target words when heard in a story."],
       [0, "Number Adventure", "Number & Operations", "Attempts simple addition and subtraction."], [0, "Number Adventure", "Analyzing", "Understands and identifies repeating patterns."],
       [0, "Society & Me", "", "Takes turns and shares with classmates."], [0, "Society & Me", "", "Empathizes with others by relating another's experiences to one's own."],
       ...G_COMMON,
@@ -1188,8 +1188,8 @@ const G_DB = {
       ["Areas for Improvement", "Aga is still building hand strength for tracing and cutting. She sometimes rushes through tracing lines and needs a reminder to slow down."],
       ["Suggestion", "Short, playful practice at home will help: drawing lines and circles, cutting along thick lines with safety scissors, and singing the alphabet song together. A few minutes each day is enough."]] },
   6: { cls: "i6-2", label: "6세", std: [
-      [2, "i-Write", "Writing Skills", "Writes simple sentences about a given topic."], [0, "CK ESL", "Reading Skills", "Identifies the beginning, middle, and end of a story as well as its characters and setting."],
-      [2, "Speaking / Speech", "Listening & Speaking Skills", "Demonstrates understanding of the topic through role-play."], [0, "CK ESL", "Reading Skills", "Can respond to \"wh-\" questions (who, what, where, when, and why) after reading a story."],
+      [0, "CK ESL", "Writing Skills", "Writes simple sentences about a given topic."], [0, "CK ESL", "Reading Skills", "Identifies the beginning, middle, and end of a story as well as its characters and setting."],
+      [0, "CK ESL", "Listening & Speaking Skills", "Demonstrates understanding of the topic through role-play."], [0, "CK ESL", "Reading Skills", "Can respond to \"wh-\" questions (who, what, where, when, and why) after reading a story."],
       [0, "CK Algo", "Number & Operations", "Identifies the numbers and the order of numbers up to 30."], [0, "CK Algo", "Geometry", "Completes different pictures using the pattern blocks."],
       [0, "CK Algo", "Number & Operations", "Identifies one more or one less and compares the size of numbers up to 30."], [0, "CK Algo", "Logic", "Identifies the whole from the parts of pictures."],
       ...G_ROBO,
@@ -1206,7 +1206,7 @@ const G_DB = {
       ["Suggestion", "At home, Aga can continue reading age-appropriate books that provide a little more challenge than her usual material. When she encounters unfamiliar words or expressions, encourage her to use the surrounding sentences to think about their meaning before asking for help. After reading, she can also practice summarizing the story or explaining the main idea in her own words. These activities can help Aga continue developing her vocabulary, comprehension, and overall English ability."]] },
   7: { cls: "i7-3", label: "7세", std: [
       [0, "CK ESL", "Reading Skills", "Recognizes important events and turning points in a story."], [0, "CK ESL", "Reading Skills", "Practices sequencing and summarizing the events of a story."],
-      [2, "i-Write", "Writing Skills", "Writes relevant and complete sentences about a given topic."], [2, "Speaking / Speech", "Listening & Speaking Skills", "Participates in oral class activities and expresses ideas, thoughts, and feelings in complete, coherent sentences."],
+      [0, "CK ESL", "Writing Skills", "Writes relevant and complete sentences about a given topic."], [0, "CK ESL", "Listening & Speaking Skills", "Participates in oral class activities and expresses ideas, thoughts, and feelings in complete, coherent sentences."],
       [0, "CK Algo", "Number & Operations", "Subtracts two-digit numbers without regrouping."], [0, "CK Algo", "Number & Operations", "Writes the subtraction shown by a picture."],
       [0, "CK Algo", "Number & Operations", "Adds and subtracts in different ways."], [0, "CK Algo", "Number & Operations", "Identifies the relationship between addition and subtraction."],
       ...G_ROBO,
@@ -1279,9 +1279,9 @@ function renderGrade() {
     (need.length ? `<div class="gneed"><h3>집에서 함께 연습하면 좋은 항목 ${need.length}개</h3>${need.map(i => `<div class="grow"><span><small lang="en">${esc(i.subj)}${i.tag ? " · " + esc(i.tag) : ""}</small>${esc(i.text)}</span></div>`).join("")}</div>` : "") +
     gradeScores(d, mo) + gradeSkills(d, mo, items) +
     `<div class="gcom"><h3>담임 선생님 코멘트</h3>${d.comment.map(c => `<div><h5>${esc(c[0])}</h5><p lang="en">${esc(c[1])}</p></div>`).join("")}</div>` +
-    `<p class="sec" style="margin-top:4px">항목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>` +
-    G_SEC.map((s, si) => { const it = items.filter(i => i.sec === si); if (!it.length) return ""; const subs = [...new Set(it.map(i => i.subj))].sort((x, y) => G_SUBJ.indexOf(x) - G_SUBJ.indexOf(y));
-      return `<details class="gsec"><summary><h4>${esc(s)}</h4><span>${it.length}개 항목</span></summary>${subs.map(u => `<div class="gsub"><b>${esc(u)}</b>${it.filter(i => i.subj === u).map(row).join("")}</div>`).join("")}</details>`; }).join("");
+    `<p class="sec" style="margin-top:4px">과목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>` +
+    [...new Set(items.map(i => i.subj))].sort((x, y) => G_SUBJ.indexOf(x) - G_SUBJ.indexOf(y)).map(u => { const it = items.filter(i => i.subj === u);
+      return `<details class="gsec"><summary><h4 lang="en">${esc(u)}</h4><span>${it.length}개 항목</span></summary><div class="gsub">${it.map(row).join("")}</div></details>`; }).join("");
 }
 document.addEventListener("click", e => { const a = e.target.closest("#g-age button"), m = e.target.closest("#g-mon button"); if (a) { gAge = Number(a.dataset.a); gMon = 2; renderGrade(); } else if (m) { gMon = Number(m.dataset.i); renderGrade(); } });
 /* 독서 기록(iGround Reading Award) 예시. 기준은 '2027 재원생 간담회' 슬라이드 68: 캐릭터 뱃지 3년 누적(100·200·300·400·600·800·1,000권), 메달은 매년 3월~다음 해 2월(동 200 · 은 350 · 금 500). 권수는 가상의 값. 실제 운영 때는 종이책(Book Report, 담임 확인) + e-Library(본사 ERP) + BOOKR Class(LMS 내보내기)를 서버에서 더해 받는다. */
