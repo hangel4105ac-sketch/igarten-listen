@@ -1159,7 +1159,7 @@ function renderTeachers() {
    - 5세: Report Card + Teacher's Comment
    - 6세: CK ESL Lesson Quiz(회차별 총점) + Report Card + Teacher's Comment
    - 7세: CK ESL Lesson Quiz(영역별) + Monthly Test(Listening · Reading) + Report Card + Teacher's Comment
-   평가 문장은 실제 리포트의 문장이고, 등급 · 점수 · 코멘트 · 반 평균은 모두 가상의 값이다(실제 아이의 것이 아니다).
+   평가 문장은 실제 리포트의 문장이고, 등급 · 점수 · 코멘트는 모두 가상의 값이다(실제 아이의 것이 아니다).
    서버 연결 뒤에는 학생별 · 월별로 같은 구조의 값을 받아 그린다. */
 const G_SEC = ["Cognition (Multi-literacy)", "Convergence (Imagination)", "Communication (Storytelling)"];
 const G_COMMON = [
@@ -1225,8 +1225,7 @@ const G_DB = {
       ["Areas for Improvement", "Aga sometimes loses points on grammar questions because she moves on without checking her answer. In writing, her supporting details do not always connect back to her main idea."],
       ["Suggestion", "Before handing in her work, Aga can reread each sentence once and check capital letters, periods, and verb forms. When she writes at home, ask her to explain how each detail supports her topic sentence. Reading a short book aloud every day will keep her fluency strong."]] }
 };
-/* 가상의 반 평균(과목별, Exceeds 3 · Meets 2 · Needs improvement 1 환산). */
-const G_AVG = { "CK ESL": 2.1, "CK Algo": 2.0, "UCREA": 2.0, "CK Robo": 2.0, "CK Finance": 2.2, "Society & Me": 2.3, "Imagination": 2.0, "i-Play": 2.2, "The Classic": 2.1, "Rhythm & Play": 2.1, "CK Time": 2.2 };
+/* 반 평균과의 비교는 넣지 않는다(2026-12-11 원장 결정: 유아 대상 정책을 고려해 아이끼리 견주는 표시를 두지 않음). */
 const GRADE_LV = { E: ["ex", "Exceeds expectations", "Exceeds"], M: ["me", "Meets expectations", "Meets"], N: ["ni", "Needs improvement", "Needs improvement"] };
 const GRADE_PT = { E: 3, M: 2, N: 1 };
 let gAge = 6, gMon = 2;
@@ -1234,20 +1233,6 @@ const gsum = a => a.reduce((x, y) => x + y, 0);
 function gItems(d, mo) { return d.std.map((s, i) => ({ sec: s[0], subj: s[1], tag: s[2], text: s[3], lv: mo.lv.charAt(i) })); }
 function gQuizTotals(d, mo) { return mo.quizC ? mo.quizC.map(l => l ? gsum(l) : null) : (mo.quiz || null); }
 function gQuizAvg(d, mo) { const t = gQuizTotals(d, mo); if (!t) return null; const v = t.filter(x => x != null); return v.length ? Math.round(gsum(v) / (v.length * d.quizMax) * 100) : null; }
-/* 과목별 그래프: 가운데 선이 반 평균, 오른쪽이 평균보다 높음, 왼쪽이 낮음. */
-function gradeChart(items) {
-  const names = [...new Set(items.map(i => i.subj))];
-  const rows = names.map(n => { const it = items.filter(i => i.subj === n), me = gsum(it.map(i => GRADE_PT[i.lv])) / it.length, avg = G_AVG[n] || 2; return { name: n, d: Math.round((me - avg) * 10) / 10 }; });
-  const up = rows.filter(r => r.d > 0).length, dn = rows.filter(r => r.d < 0).length, eq = rows.length - up - dn;
-  const span = Math.max(0.5, ...rows.map(r => Math.abs(r.d))), w = d => (Math.abs(d) / span * 44).toFixed(1);
-  const say = r => r.d > 0 ? "반 평균보다 높음" : r.d < 0 ? "반 평균보다 낮음" : "반 평균과 같음";
-  return `<div class="gchart"><div><h3>과목별 한눈에 보기</h3><div class="gper">${rows.length}개 과목 중 ${up}개는 반 평균보다 높고${eq ? `, ${eq}개는 같고` : ""}, ${dn}개는 낮습니다.</div></div>
-    <div class="gplot" role="img" aria-label="과목별로 반 평균보다 높은지 낮은지 보여 주는 그래프. 아래 항목별 평가에 같은 내용이 글로 나옵니다.">
-      <div class="gr ghead" aria-hidden="true"><b></b><div class="gt"><span class="l" title="반 평균보다 낮음"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span><span class="c">반 평균</span><span class="r" title="반 평균보다 높음"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
-      ${rows.map(r => `<div class="gr" title="${esc(r.name)} · ${say(r)}"><b>${esc(r.name)}</b><div class="gt">${r.d > 0 ? `<i class="gb up" style="width:${w(r.d)}%"></i>` : r.d < 0 ? `<i class="gb dn" style="width:${w(r.d)}%"></i>` : `<i class="gb eq"></i>`}</div></div>`).join("")}
-    </div>
-    <div class="gnote">막대가 오른쪽으로 길수록 반 평균보다 높고, 왼쪽으로 길수록 낮습니다. 이 예시의 반 평균은 가상의 값입니다.</div></div>`;
-}
 /* 퀴즈 · 테스트 (6세: 회차별 총점, 7세: 영역별 + Monthly Test). */
 function gradeScores(d, mo) {
   const tot = gQuizTotals(d, mo); if (!tot) return "";
@@ -1293,7 +1278,7 @@ function renderGrade() {
       <div class="gleg"><span class="ex"><b>Exceeds</b> ${nE}개</span><span class="me"><b>Meets</b> ${nM}개</span><span class="ni"><b>Needs improvement</b> ${nN}개</span></div>
       <div class="gtrend" role="img" aria-label="최근 ${trend.length}개월 등급 분포">${trend.map(t => `<div class="gtr${t.on ? " on" : ""}"><span>${t.m}</span><div class="gbar"><i class="ex" style="width:${t.E / n * 100}%"></i><i class="me" style="width:${t.M / n * 100}%"></i><i class="ni" style="width:${t.N / n * 100}%"></i></div><b>${t.E}</b></div>`).join("")}<div class="gnote">오른쪽 숫자는 Exceeds 개수입니다.</div></div></div>` +
     (need.length ? `<div class="gneed"><h3>집에서 함께 연습하면 좋은 항목 ${need.length}개</h3>${need.map(i => `<div class="grow"><span><small lang="en">${esc(i.subj)}${i.tag ? " · " + esc(i.tag) : ""}</small>${esc(i.text)}</span></div>`).join("")}</div>` : "") +
-    gradeScores(d, mo) + gradeSkills(d, mo, items) + gradeChart(items) +
+    gradeScores(d, mo) + gradeSkills(d, mo, items) +
     `<div class="gcom"><h3>담임 선생님 코멘트</h3>${d.comment.map(c => `<div><h5>${esc(c[0])}</h5><p lang="en">${esc(c[1])}</p></div>`).join("")}</div>` +
     `<p class="sec" style="margin-top:4px">항목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>` +
     G_SEC.map((s, si) => { const it = items.filter(i => i.sec === si); if (!it.length) return ""; const subs = [...new Set(it.map(i => i.subj))];
