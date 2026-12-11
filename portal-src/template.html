@@ -135,8 +135,28 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .rowlink:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .gsum{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .gsum h3{margin:0;font-size:17px}.gsum .gper{font-size:12.5px;color:var(--muted)}
-.gbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface)}.gbar i{display:block;height:100%}.gbar .ex{background:var(--blue)}.gbar .me{background:#8FA6D3}
+.gbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface)}.gbar i{display:block;height:100%}.gbar .ex{background:var(--blue)}.gbar .me{background:#8FA6D3}.gbar .ni{background:#D6336C}.gbar i+i{box-shadow:-2px 0 0 var(--paper)}
 .gleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}.gleg span{display:inline-flex;align-items:center;gap:6px}.gleg span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}.gleg .me::before{background:#8FA6D3}.gleg b{font-family:var(--en);font-weight:600}
+.gpick{display:flex;flex-direction:column;gap:10px}.pmode.p3{grid-template-columns:repeat(3,1fr)}
+.gsum h3 small{font-family:var(--en);font-weight:500;font-size:12.5px;color:var(--muted);margin-left:4px}
+.gleg .ni::before{background:#D6336C}
+.gtrend{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.gtr{display:grid;grid-template-columns:38px minmax(0,1fr) 22px;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}.gtr .gbar{height:8px}.gtr b{font-family:var(--en);font-weight:600;color:var(--ink);text-align:right}.gtr.on span{color:var(--ink);font-weight:700}
+.gneed{background:#FCEBF1;border:1px solid #F3C1D2;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}.gneed h3{margin:0 0 4px;font-size:15px}.gneed .grow{font-family:var(--en)}
+.gscore,.gskill{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.gscore h3,.gskill h3{margin:0;font-size:16px}.gscore h3[lang=en]{font-family:var(--en);font-weight:600}.gscore .gper,.gskill .gper{font-size:12.5px;color:var(--muted);margin-top:2px}
+.gs-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.gs-num{flex:none;display:flex;align-items:baseline;gap:3px}.gs-num b{font-family:var(--en);font-weight:600;font-size:32px;line-height:1;color:var(--blue)}.gs-num span{font-size:13px;color:var(--muted);font-family:var(--en)}
+.qcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.qcol{display:flex;flex-direction:column;align-items:center;gap:4px}
+.qbar{width:100%;height:76px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center}.qbar i{display:block;width:26px;background:var(--blue);border-radius:4px 4px 0 0}
+.qcol b{font-family:var(--en);font-weight:600;font-size:13px}.qcol span{font-size:11.5px;color:var(--muted);font-family:var(--en)}
+.srows{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--line);padding-top:12px}.srow-h{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink)}.srow-h b{font-family:var(--en)}
+.srow{display:grid;grid-template-columns:132px minmax(0,1fr) 44px;align-items:center;gap:8px;font-size:12.5px}.srow span{font-family:var(--en);line-height:1.2}.srow b{font-family:var(--en);font-weight:600;text-align:right}
+.sbar{height:10px;border-radius:999px;background:var(--surface);overflow:hidden}.sbar i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.sk{display:grid;grid-template-columns:104px minmax(0,1fr) 40px 66px;align-items:center;gap:8px;font-size:13px}.sk b{font-family:var(--en);font-weight:500;line-height:1.2}.sk .skn{font-family:var(--en);font-weight:600;font-size:12.5px;text-align:right}.sk .skfill{grid-column:2/4}
+.sk em{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:3px 0;white-space:nowrap;font-family:var(--en);justify-self:stretch;text-align:center}.sk em.none{color:var(--muted);border:1px dashed var(--line);font-family:inherit;font-weight:500}
+details.gsec>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;cursor:pointer}details.gsec>summary::-webkit-details-marker{display:none}
+details.gsec>summary h4{margin:0;font-size:13px;color:var(--blue);font-family:var(--en);font-weight:600}details.gsec>summary span{flex:none;font-family:var(--en);font-size:12px;color:var(--muted)}details.gsec>summary span::after{content:"▾";margin-left:8px;color:var(--blue)}details.gsec[open]>summary span::after{content:"▴"}
+details.gsec>summary+.gsub{border-top:1px solid var(--line)}
 .gchart{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}.gchart h3{margin:0;font-size:16px}.gchart .gper{font-size:12.5px;color:var(--muted);margin-top:2px}
 .gplot{display:flex;flex-direction:column}
 .gr{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch;gap:10px}
@@ -159,7 +179,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .gsub>b{display:block;font-family:var(--en);font-weight:600;font-size:15px;margin-bottom:6px}
 .grow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:5px 0;font-size:13.5px}
 .grow span{min-width:0}.grow em{flex:none;font-style:normal;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;font-family:var(--en)}
-.grow em.ex{background:var(--blue);color:#fff}.grow em.me{background:var(--paper);color:var(--blue);border:1px solid var(--blue)}
+.grow em.ex,.sk em.ex{background:var(--blue);color:#fff}.grow em.me,.sk em.me{background:var(--paper);color:var(--blue);border:1px solid var(--blue)}.grow em.ni,.sk em.ni{background:#FCEBF1;color:#A61E4D;border:1px solid #D6336C}
+.grow small{display:block;font-size:11px;color:var(--muted);font-family:var(--en)}
 .gcom{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px}
 .gcom h3{margin:0;font-size:16px}.gcom h5{margin:0 0 4px;font-size:12.5px;color:var(--blue);font-family:var(--en);font-weight:600}.gcom p{margin:0;font-size:14px;line-height:1.6;font-family:var(--en)}
 .aw{background:var(--paper);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -1134,29 +1155,89 @@ function renderTeachers() {
   box.innerHTML = TEACHERS_PILOT.map(t => teacherCard(t, false)).join("");
 }
 /* ----- 공지사항: 원에서 여러 반에 함께 알리는 글. 알림장(담임 → 우리 반)과 메뉴를 나눈다. 서버 기능(A-2)이 열리면 연결한다. ----- */
-/* 성적표(월별 평가표) 예시. 본사 ERP '월별 평가표 > Monthly Report Card'의 실제 한 건(i6, 2026년 11월)을 가상의 원아 이름으로 바꾼 것. 항목 구성·등급·코멘트 세 칸은 ERP 형식 그대로. 서버 연결 전까지는 이 예시만 보인다. */
-const GRADE_SAMPLE = { title: "11월 월별 평가", period: "2026. 10. 28 ~ 11. 24", cls: "i6", sections: [
-  { name: "Cognition (Multi-literacy)", subjects: [
-    { name: "CK ESL", avg: 2.6, items: [["주제에 관해서 간단한 문장을 쓴다.", "E"], ["책의 주인공, 배경 및 이야기의 흐름을 이해한다.", "E"], ["책을 읽고, 내용을 순서에 맞게 정리할 수 있다.", "E"], ["책을 읽으며 뒤의 내용을 추측해 본다.", "E"]] },
-    { name: "CK Algo", avg: 2.5, items: [["합이 10인 수를 묶고 다양한 덧셈 상황을 이해한다.", "E"], ["쌓기나무 블록을 사용하여 여러 가지 입체 모양을 만든다.", "E"], ["규칙성을 이해하고, 반복되는 마디를 알고 규칙을 완성한다.", "E"], ["주어진 조건을 이용하여 문제를 해결한다.", "E"]] },
-    { name: "CK Robo", avg: 2.4, items: [["분해: 복잡한 문제를 작게 나누어 문제를 해결할 수 있다.", "M"], ["패턴: 규칙적으로 반복되는 패턴을 찾고 예측할 수 있다.", "M"], ["알고리즘: 문제 해결 과정을 순차적으로 설계할 수 있다.", "M"], ["자동화: 설계한 알고리즘을 로봇에 입력하여 문제를 해결할 수 있다.", "M"]] },
-    { name: "CK Finance", avg: 2.7, items: [["학습에 적극적으로 참여한다.", "E"], ["자신이 필요한 물건이 무엇인지 구별하고 선택함으로써 책임 있는 소비를 실천한다.", "E"], ["다른 학생들과 잘 협력하고 아이디어와 의견을 정중하게 표현한다.", "E"]] },
-    { name: "Society & Me", avg: 2.8, items: [["교우들과 협력하여 학업과 놀이를 한다.", "E"], ["자신과 타인을 존중/배려한다.", "E"]] } ] },
-  { name: "Communication (Storytelling)", subjects: [
-    { name: "Rhythm & Play", avg: 2.7, items: [["대근육 운동 기술을 보여준다.", "E"], ["소근육 운동 기술을 보여준다.", "E"]] } ] },
-  { name: "Convergence (Imagination)", subjects: [
-    { name: "Imagination", avg: 2.6, items: [["주인공의 감정을 나타내는 핵심 장면을 보고 그에 대한 2가지 질문에 답을 한다.", "E"], ["다음 장면 또는 캐릭터를 상상하여 그림으로 표현한다.", "E"]] },
-    { name: "i-Play", avg: 2.8, items: [["상상 놀이를 하는 동안 친구들과 협력한다.", "E"], ["상상 놀이를 위한 나만의 소품을 만든다.", "E"]] },
-    { name: "The Classic", avg: 2.6, items: [["창의적인 사고를 보여주고 자기 표현을 발전시킨다.", "E"], ["놀이, 미술, 혹은 몸 동작(춤)으로 생각과 감정을 표현한다.", "E"]] } ] } ],
-  comment: [
-    ["Progress", "It was so nice meeting Aga's mom at our parent-teacher conference! Aga continues to be a very strong and well-rounded student in Berkeley class. She consistently demonstrates strong reading, writing, speaking, and comprehension skills and does a great job with the material we study. Aga also did a wonderful job presenting her speech in the Speech Contest! She spoke confidently and showed that she had prepared carefully. I am very happy with her continued progress. Keep up the great work, Aga!"],
-    ["Areas for Improvement", "Aga does not have any major academic difficulties at this time, so I would like her to continue challenging herself with more advanced English material. As her skills continue to grow, working with longer texts and more difficult vocabulary can help her strengthen her reading comprehension and expand the range of English she is comfortable using."],
-    ["Suggestion", "At home, Aga can continue reading age-appropriate books that provide a little more challenge than her usual material. When she encounters unfamiliar words or expressions, encourage her to use the surrounding sentences to think about their meaning before asking for help. After reading, she can also practice summarizing the story or explaining the main idea in her own words. These activities can help Aga continue developing her vocabulary, comprehension, and overall English ability."] ] };
-const GRADE_LV = { E: ["ex", "Exceeds expectations", "Exceeds"], M: ["me", "Meets expectations", "Meets"] };
-/* 과목별 그래프: 등급을 점수로 바꿔(Exceeds 3 · Meets 2 · 그 아래 1) 과목 평균을 막대로, 반 평균을 세로 눈금으로 겹쳐 보여 준다. 예시의 반 평균은 가상의 값이며 그래프 안에 그렇게 적는다. */
-const GRADE_PT = { E: 3, M: 2, B: 1 };
-function gradeChart(g) {
-  const rows = g.sections.flatMap(s => s.subjects.map(u => { const me = u.items.reduce((a, i) => a + GRADE_PT[i[1]], 0) / u.items.length; return { name: u.name, me, avg: u.avg, d: Math.round((me - u.avg) * 10) / 10 }; }));
+/* 성적표 예시. 원에서 연령별로 쓰는 Monthly Report 형식을 그대로 따른다.
+   - 5세: Report Card + Teacher's Comment
+   - 6세: CK ESL Lesson Quiz(회차별 총점) + Report Card + Teacher's Comment
+   - 7세: CK ESL Lesson Quiz(영역별) + Monthly Test(Listening · Reading) + Report Card + Teacher's Comment
+   평가 문장은 실제 리포트의 문장이고, 등급 · 점수 · 코멘트 · 반 평균은 모두 가상의 값이다(실제 아이의 것이 아니다).
+   서버 연결 뒤에는 학생별 · 월별로 같은 구조의 값을 받아 그린다. */
+const G_SEC = ["Cognition (Multi-literacy)", "Convergence (Imagination)", "Communication (Storytelling)"];
+const G_COMMON = [
+  [1, "i-Play", "", "Cooperates with peers during imaginary play."], [1, "i-Play", "", "Creates their own props for imaginary play."],
+  [1, "The Classic", "", "Demonstrates creative thinking and develops self-expression."], [1, "The Classic", "", "Expresses ideas and feelings through play, art, or physical movement (dance)."]];
+const G_RP = [[2, "Rhythm & Play", "", "Demonstrates gross-motor skills: hopping, jumping, running."], [2, "Rhythm & Play", "", "Demonstrates fine-motor skills: using scissors, using smaller-sized manipulatives, using a variety of writing instruments."]];
+const G_IMG = [[1, "Imagination", "", "Identifies character emotions through key scenes of a short clip with two given questions."], [1, "Imagination", "", "Creates a futuristic scene or character based on student's imagination with drawing."]];
+const G_ROBO = [[0, "CK Robo", "CT Elements", "Decomposition: Solve the problem by dividing the complex problem into smaller parts."], [0, "CK Robo", "CT Elements", "Pattern Recognition: Find and predict patterns that are repeated regularly."], [0, "CK Robo", "CT Elements", "Algorithms: Design problem-solving processes sequentially."], [0, "CK Robo", "CT Elements", "Automation: Input the designed algorithm into a robot to solve problems."]];
+const G_DB = {
+  5: { cls: "i5-1", label: "5세", std: [
+      [0, "CK ESL", "Literacy Skills", "Names upper and lowercase letters."], [0, "CK ESL", "Literacy Skills", "Connects letters and sounds."],
+      [0, "CK ESL", "Writing Skills", "Writes the letters of the alphabet by correctly tracing dotted lines."], [0, "CK ESL", "Listening & Speaking Skills", "Recognizes target words when heard in a story."],
+      [0, "UCREA", "Number & Operations", "Attempts simple addition and subtraction."], [0, "UCREA", "Analyzing", "Understands and identifies repeating patterns."],
+      [0, "Society & Me", "", "Takes turns and shares with classmates."], [0, "Society & Me", "", "Empathizes with others by relating another's experiences to one's own."],
+      ...G_IMG, ...G_COMMON,
+      [2, "CK Time", "Self-Awareness", "Expresses what one likes and dislikes through body language and words."], [2, "CK Time", "Self-Management", "Makes an effort to complete tasks with the teacher's support and take turns during activities."],
+      [2, "CK Time", "Social Awareness", "Recognizes the emotions of others and makes an effort to listen when others are talking."], [2, "CK Time", "Relationship Skills", "Attempts to express one's thoughts using simple words and gestures and collaborates with others in activities."],
+      [2, "CK Time", "Responsible Decision Making", "Attempts to understand and solve problems with guidance."], ...G_RP],
+    months: [
+      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMNMMMEMMMEMMMMMEMMMN" },
+      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMMMMMEMMMEMMMMEEMMMN" },
+      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EMMMMMEMMMEMMEMEEEMMM" }],
+    comment: [
+      ["Progress", "Aga has settled into the daily routine and joins every activity with a smile. She names most upper and lowercase letters and is beginning to connect letters with their sounds. She listens carefully during story time and enjoys repeating new words."],
+      ["Areas for Improvement", "Aga is still building hand strength for tracing and cutting. She sometimes rushes through tracing lines and needs a reminder to slow down."],
+      ["Suggestion", "Short, playful practice at home will help: drawing lines and circles, cutting along thick lines with safety scissors, and singing the alphabet song together. A few minutes each day is enough."]] },
+  6: { cls: "i6-2", label: "6세", std: [
+      [0, "CK ESL", "Writing Skills", "Writes simple sentences about a given topic."], [0, "CK ESL", "Reading Skills", "Identifies the beginning, middle, and end of a story as well as its characters and setting."],
+      [0, "CK ESL", "Listening & Speaking Skills", "Demonstrates understanding of the topic through role-play."], [0, "CK ESL", "Reading Skills", "Can respond to \"wh-\" questions (who, what, where, when, and why) after reading a story."],
+      [0, "CK Algo", "Number & Operations", "Identifies the numbers and the order of numbers up to 30."], [0, "CK Algo", "Geometry", "Completes different pictures using the pattern blocks."],
+      [0, "CK Algo", "Number & Operations", "Identifies one more or one less and compares the size of numbers up to 30."], [0, "CK Algo", "Logic", "Identifies the whole from the parts of pictures."],
+      ...G_ROBO,
+      [0, "CK Finance", "", "Actively participates in classroom discussions and activities."], [0, "CK Finance", "", "Practices responsible spending habits by choosing items based on one's needs."], [0, "CK Finance", "", "Works well with others and expresses ideas and opinions respectfully."],
+      [0, "Society & Me", "", "Works and plays cooperatively with classmates."], [0, "Society & Me", "", "Demonstrates respect/consideration for self and others."],
+      ...G_IMG, ...G_COMMON, ...G_RP],
+    quizMax: 14,
+    months: [
+      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMMNMMMMMMMMEMEEEMMEMMMEM", quiz: [10, 9, 12, 11] },
+      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMEMMEMMMMMMEMEEEMMEMMEEM", quiz: [12, 11, null, 13] },
+      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EEEEEEEEMMMMEEEEEEEEEEEEE", quiz: [13, 12, 14, 13] }],
+    comment: [
+      ["Progress", "It was so nice meeting Aga's mom at our parent-teacher conference! Aga continues to be a very strong and well-rounded student in Berkeley class. She consistently demonstrates strong reading, writing, speaking, and comprehension skills and does a great job with the material we study. Aga also did a wonderful job presenting her speech in the Speech Contest! She spoke confidently and showed that she had prepared carefully. I am very happy with her continued progress. Keep up the great work, Aga!"],
+      ["Areas for Improvement", "Aga does not have any major academic difficulties at this time, so I would like her to continue challenging herself with more advanced English material. As her skills continue to grow, working with longer texts and more difficult vocabulary can help her strengthen her reading comprehension and expand the range of English she is comfortable using."],
+      ["Suggestion", "At home, Aga can continue reading age-appropriate books that provide a little more challenge than her usual material. When she encounters unfamiliar words or expressions, encourage her to use the surrounding sentences to think about their meaning before asking for help. After reading, she can also practice summarizing the story or explaining the main idea in her own words. These activities can help Aga continue developing her vocabulary, comprehension, and overall English ability."]] },
+  7: { cls: "i7-3", label: "7세", std: [
+      [0, "CK ESL", "Reading Skills", "Recognizes important events and turning points in a story."], [0, "CK ESL", "Reading Skills", "Practices sequencing and summarizing the events of a story."],
+      [0, "CK ESL", "Writing Skills", "Writes relevant and complete sentences about a given topic."], [0, "CK ESL", "Listening & Speaking Skills", "Participates in oral class activities and expresses ideas, thoughts, and feelings in complete, coherent sentences."],
+      [0, "CK Algo", "Number & Operations", "Subtracts two-digit numbers without regrouping."], [0, "CK Algo", "Number & Operations", "Writes the subtraction shown by a picture."],
+      [0, "CK Algo", "Number & Operations", "Adds and subtracts in different ways."], [0, "CK Algo", "Number & Operations", "Identifies the relationship between addition and subtraction."],
+      ...G_ROBO,
+      [0, "CK Finance", "", "Actively participates in classroom discussions and activities."], [0, "CK Finance", "", "Practices planning and self-control when making spending choices based on needs."], [0, "CK Finance", "", "Works well with others and expresses ideas and opinions respectfully."],
+      [0, "Society & Me", "", "Takes turns and shares with classmates."], [0, "Society & Me", "", "Empathizes with others by relating another's experiences to one's own."],
+      ...G_IMG, ...G_COMMON, ...G_RP],
+    quizMax: 14, quizCats: [["Word", 4], ["Reading Comprehension", 3], ["Grammar", 4], ["Spelling", 3]],
+    testL: [["Vocabulary Listening", 3], ["Sentence Comprehension", 2], ["Dialogue Comprehension", 3], ["Passage Comprehension", 2]],
+    testR: [["Vocabulary Reading", 4], ["Grammar", 4], ["Passage Comprehension", 2]],
+    months: [
+      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMNMMMNMMMMMMMMMMMMMMMMMM", quizC: [[4, 3, 3, 2], [4, 3, 2, 3], [4, 2, 3, 3], [4, 3, 3, 2]], tL: [3, 2, 3, 1], tR: [4, 2, 1] },
+      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMMMMMMMMMMMEMMEMMMEMMMMM", quizC: [[4, 3, 3, 3], [4, 3, 4, 2], null, [4, 3, 3, 3]], tL: [3, 2, 3, 2], tR: [4, 3, 1] },
+      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EMNEMMMMMMMMEMEEMMMEMEMMM", quizC: [[4, 3, 3, 3], [4, 3, 2, 3], [4, 3, 4, 3], [4, 2, 3, 3]], tL: [3, 2, 3, 2], tR: [4, 3, 1] }],
+    comment: [
+      ["Progress", "Aga reads grade-level texts independently and shares clear, complete answers in class discussion. Her essay writing is developing well: she now plans an introduction, body, and conclusion before she writes. She was well prepared for this month's Monthly Test and did especially well in listening."],
+      ["Areas for Improvement", "Aga sometimes loses points on grammar questions because she moves on without checking her answer. In writing, her supporting details do not always connect back to her main idea."],
+      ["Suggestion", "Before handing in her work, Aga can reread each sentence once and check capital letters, periods, and verb forms. When she writes at home, ask her to explain how each detail supports her topic sentence. Reading a short book aloud every day will keep her fluency strong."]] }
+};
+/* 가상의 반 평균(과목별, Exceeds 3 · Meets 2 · Needs improvement 1 환산). */
+const G_AVG = { "CK ESL": 2.1, "CK Algo": 2.0, "UCREA": 2.0, "CK Robo": 2.0, "CK Finance": 2.2, "Society & Me": 2.3, "Imagination": 2.0, "i-Play": 2.2, "The Classic": 2.1, "Rhythm & Play": 2.1, "CK Time": 2.2 };
+const GRADE_LV = { E: ["ex", "Exceeds expectations", "Exceeds"], M: ["me", "Meets expectations", "Meets"], N: ["ni", "Needs improvement", "Needs improvement"] };
+const GRADE_PT = { E: 3, M: 2, N: 1 };
+let gAge = 6, gMon = 2;
+const gsum = a => a.reduce((x, y) => x + y, 0);
+function gItems(d, mo) { return d.std.map((s, i) => ({ sec: s[0], subj: s[1], tag: s[2], text: s[3], lv: mo.lv.charAt(i) })); }
+function gQuizTotals(d, mo) { return mo.quizC ? mo.quizC.map(l => l ? gsum(l) : null) : (mo.quiz || null); }
+function gQuizAvg(d, mo) { const t = gQuizTotals(d, mo); if (!t) return null; const v = t.filter(x => x != null); return v.length ? Math.round(gsum(v) / (v.length * d.quizMax) * 100) : null; }
+/* 과목별 그래프: 가운데 선이 반 평균, 오른쪽이 평균보다 높음, 왼쪽이 낮음. */
+function gradeChart(items) {
+  const names = [...new Set(items.map(i => i.subj))];
+  const rows = names.map(n => { const it = items.filter(i => i.subj === n), me = gsum(it.map(i => GRADE_PT[i.lv])) / it.length, avg = G_AVG[n] || 2; return { name: n, d: Math.round((me - avg) * 10) / 10 }; });
   const up = rows.filter(r => r.d > 0).length, dn = rows.filter(r => r.d < 0).length, eq = rows.length - up - dn;
   const span = Math.max(0.5, ...rows.map(r => Math.abs(r.d))), w = d => (Math.abs(d) / span * 44).toFixed(1);
   const say = r => r.d > 0 ? "반 평균보다 높음" : r.d < 0 ? "반 평균보다 낮음" : "반 평균과 같음";
@@ -1167,17 +1248,58 @@ function gradeChart(g) {
     </div>
     <div class="gnote">막대가 오른쪽으로 길수록 반 평균보다 높고, 왼쪽으로 길수록 낮습니다. 이 예시의 반 평균은 가상의 값입니다.</div></div>`;
 }
-function renderGrade() {
-  const el = $("grade-body"); if (!el) return; const g = GRADE_SAMPLE;
-  const all = g.sections.flatMap(s => s.subjects.flatMap(u => u.items)), nE = all.filter(i => i[1] === "E").length, nM = all.filter(i => i[1] === "M").length, n = all.length;
-  el.innerHTML = `<div class="gsum"><div><h3>${esc(g.title)}</h3><div class="gper">${esc(g.period)} · 평가 항목 ${n}개</div></div>
-    <div class="gbar" role="img" aria-label="Exceeds expectations ${nE}개, Meets expectations ${nM}개"><i class="ex" style="width:${nE / n * 100}%"></i><i class="me" style="width:${nM / n * 100}%"></i></div>
-    <div class="gleg"><span class="ex"><b>Exceeds expectations</b> ${nE}개</span><span class="me"><b>Meets expectations</b> ${nM}개</span></div></div>` +
-    gradeChart(g) +
-    `<p class="sec" style="margin-top:4px">항목별 평가</p>` +
-    g.sections.map(s => `<div class="gsec"><h4>${esc(s.name)}</h4>${s.subjects.map(u => `<div class="gsub"><b>${esc(u.name)}</b>${u.items.map(i => `<div class="grow"><span>${esc(i[0])}</span><em class="${GRADE_LV[i[1]][0]}" title="${GRADE_LV[i[1]][1]}">${GRADE_LV[i[1]][2]}</em></div>`).join("")}</div>`).join("")}</div>`).join("") +
-    `<div class="gcom"><h3>담임 선생님 코멘트</h3>${g.comment.map(c => `<div><h5>${esc(c[0])}</h5><p lang="en">${esc(c[1])}</p></div>`).join("")}</div>`;
+/* 퀴즈 · 테스트 (6세: 회차별 총점, 7세: 영역별 + Monthly Test). */
+function gradeScores(d, mo) {
+  const tot = gQuizTotals(d, mo); if (!tot) return "";
+  const avg = gQuizAvg(d, mo), prev = gMon > 0 ? gQuizAvg(d, d.months[gMon - 1]) : null, diff = prev == null || avg == null ? null : avg - prev;
+  const bar = (v, max) => `<div class="sbar"><i style="width:${v == null ? 0 : Math.round(v / max * 100)}%"></i></div>`;
+  let h = `<div class="gscore"><div class="gs-top"><div><h3 lang="en">CK ESL Lesson Quiz</h3><div class="gper">이번 달 평균 (100점 환산)${diff == null ? "" : ` · 지난달보다 ${diff > 0 ? diff + "점 오름" : diff < 0 ? Math.abs(diff) + "점 내림" : "같음"}`}</div></div><div class="gs-num"><b>${avg == null ? "–" : avg}</b><span>점</span></div></div>
+    <div class="qcols">${tot.map((v, i) => `<div class="qcol"><div class="qbar"><i style="height:${v == null ? 0 : Math.round(v / d.quizMax * 100)}%"></i></div><b>${v == null ? "미응시" : v + "/" + d.quizMax}</b><span lang="en">Lesson ${i + 1}</span></div>`).join("")}</div>`;
+  if (d.quizCats && mo.quizC) { const done = mo.quizC.filter(Boolean);
+    h += `<div class="srows"><div class="srow-h">영역별 (응시한 ${done.length}회 합계)</div>${d.quizCats.map((c, i) => { const got = gsum(done.map(l => l[i])), max = c[1] * done.length; return `<div class="srow"><span lang="en">${esc(c[0])}</span>${bar(got, max)}<b>${got}/${max}</b></div>`; }).join("")}</div>`; }
+  h += `</div>`;
+  if (mo.tL) { const L = gsum(mo.tL), R = gsum(mo.tR), LM = gsum(d.testL.map(x => x[1])), RM = gsum(d.testR.map(x => x[1]));
+    const part = (title, defs, vals, got, max, cls) => `<div class="srows ${cls}"><div class="srow-h"><span lang="en">${title}</span><b>${got}/${max}</b></div>${defs.map((c, i) => `<div class="srow"><span lang="en">${esc(c[0])}</span>${bar(vals[i], c[1])}<b>${vals[i]}/${c[1]}</b></div>`).join("")}</div>`;
+    h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Monthly Test</h3><div class="gper">Listening ${LM}문항 · Reading ${RM}문항</div></div><div class="gs-num"><b>${L + R}</b><span>/ ${LM + RM}</span></div></div>${part("Listening", d.testL, mo.tL, L, LM, "tl")}${part("Reading", d.testR, mo.tR, R, RM, "tr")}</div>`; }
+  return h;
 }
+/* 영어 네 영역: CK ESL 평가 문장의 분류 표시([Reading Skills] 등)와 퀴즈 · 테스트의 영역 점수를 한 줄씩 모아 보여 준다. */
+function gradeSkills(d, mo, items) {
+  const esl = items.filter(i => i.subj === "CK ESL"), done = mo.quizC ? mo.quizC.filter(Boolean) : [];
+  const q = i => done.length ? [gsum(done.map(l => l[i])), d.quizCats[i][1] * done.length] : null, t = (arr, i, defs) => arr ? [arr[i], defs[i][1]] : null;
+  const rate = re => { const it = esl.filter(i => re.test(i.tag)); if (!it.length) return null; const p = gsum(it.map(i => GRADE_PT[i.lv])) / it.length; return p >= 2.5 ? "E" : p >= 1.5 ? "M" : "N"; };
+  const sc = (...ps) => { const v = ps.filter(Boolean); return v.length ? [gsum(v.map(x => x[0])), gsum(v.map(x => x[1]))] : null; };
+  const defs = d.quizCats ? [
+    ["Reading", rate(/Reading|Literacy/), sc(q(1), t(mo.tR, 2, d.testR), t(mo.tR, 0, d.testR))],
+    ["Writing", rate(/Writing/), sc(q(3))],
+    ["Listening & Speaking", rate(/Listening/), sc(mo.tL ? [gsum(mo.tL), gsum(d.testL.map(x => x[1]))] : null)],
+    ["Grammar", null, sc(q(2), t(mo.tR, 1, d.testR))],
+    ["Vocabulary", null, sc(q(0))]]
+    : [[gAge === 5 ? "Literacy" : "Reading", rate(/Reading|Literacy/), null], ["Writing", rate(/Writing/), null], ["Listening & Speaking", rate(/Listening/), null]];
+  return `<div class="gskill"><div><h3>영어 영역별</h3><div class="gper">${d.quizCats ? "선생님 평가와 퀴즈 · 테스트 점수를 영역별로 모았습니다." : "CK ESL 평가를 영역별로 모았습니다."}</div></div>
+    ${defs.map(x => `<div class="sk"><b lang="en">${x[0]}</b>${x[2] ? `<div class="sbar"><i style="width:${Math.round(x[2][0] / x[2][1] * 100)}%"></i></div><span class="skn">${x[2][0]}/${x[2][1]}</span>` : `<span class="skfill"></span>`}${x[1] ? `<em class="${GRADE_LV[x[1]][0]}" title="${GRADE_LV[x[1]][1]}">${x[1] === "N" ? "Needs" : GRADE_LV[x[1]][2]}</em>` : `<em class="none">점수만</em>`}</div>`).join("")}
+    ${d.quizCats ? `<div class="gnote">Spelling 점수는 Writing에, 지문 이해와 읽기 어휘는 Reading에 넣었습니다.</div>` : ""}</div>`;
+}
+function renderGrade() {
+  const el = $("grade-body"); if (!el) return; const d = G_DB[gAge]; gMon = Math.min(gMon, d.months.length - 1); const mo = d.months[gMon], items = gItems(d, mo);
+  const n = items.length, cnt = k => items.filter(i => i.lv === k).length, nE = cnt("E"), nM = cnt("M"), nN = cnt("N");
+  const need = items.filter(i => i.lv === "N");
+  const trend = d.months.map((x, i) => { const it = gItems(d, x); return { m: x.m, E: it.filter(k => k.lv === "E").length, M: it.filter(k => k.lv === "M").length, N: it.filter(k => k.lv === "N").length, on: i === gMon }; });
+  const row = i => `<div class="grow"><span>${i.tag ? `<small lang="en">${esc(i.tag)}</small>` : ""}${esc(i.text)}</span><em class="${GRADE_LV[i.lv][0]}" title="${GRADE_LV[i.lv][1]}">${GRADE_LV[i.lv][2]}</em></div>`;
+  el.innerHTML = `<div class="gpick"><div class="pmode p3" id="g-age" role="group" aria-label="연령 예시 선택">${[5, 6, 7].map(a => `<button type="button" data-a="${a}" aria-pressed="${a === gAge}">${a}세 예시</button>`).join("")}</div>
+      <div class="weeks" id="g-mon" role="group" aria-label="월 선택">${d.months.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === gMon}">${x.m}</button>`).join("")}</div></div>
+    <div class="gsum"><div><h3>${esc(mo.m)} 월별 평가 <small lang="en">${esc(d.cls)}</small></h3><div class="gper">${esc(mo.period)} · 평가 항목 ${n}개</div></div>
+      <div class="gbar" role="img" aria-label="Exceeds ${nE}개, Meets ${nM}개, Needs improvement ${nN}개"><i class="ex" style="width:${nE / n * 100}%"></i><i class="me" style="width:${nM / n * 100}%"></i><i class="ni" style="width:${nN / n * 100}%"></i></div>
+      <div class="gleg"><span class="ex"><b>Exceeds</b> ${nE}개</span><span class="me"><b>Meets</b> ${nM}개</span><span class="ni"><b>Needs improvement</b> ${nN}개</span></div>
+      <div class="gtrend" role="img" aria-label="최근 ${trend.length}개월 등급 분포">${trend.map(t => `<div class="gtr${t.on ? " on" : ""}"><span>${t.m}</span><div class="gbar"><i class="ex" style="width:${t.E / n * 100}%"></i><i class="me" style="width:${t.M / n * 100}%"></i><i class="ni" style="width:${t.N / n * 100}%"></i></div><b>${t.E}</b></div>`).join("")}<div class="gnote">오른쪽 숫자는 Exceeds 개수입니다.</div></div></div>` +
+    (need.length ? `<div class="gneed"><h3>집에서 함께 연습하면 좋은 항목 ${need.length}개</h3>${need.map(i => `<div class="grow"><span><small lang="en">${esc(i.subj)}${i.tag ? " · " + esc(i.tag) : ""}</small>${esc(i.text)}</span></div>`).join("")}</div>` : "") +
+    gradeScores(d, mo) + gradeSkills(d, mo, items) + gradeChart(items) +
+    `<div class="gcom"><h3>담임 선생님 코멘트</h3>${d.comment.map(c => `<div><h5>${esc(c[0])}</h5><p lang="en">${esc(c[1])}</p></div>`).join("")}</div>` +
+    `<p class="sec" style="margin-top:4px">항목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>` +
+    G_SEC.map((s, si) => { const it = items.filter(i => i.sec === si); if (!it.length) return ""; const subs = [...new Set(it.map(i => i.subj))];
+      return `<details class="gsec"><summary><h4>${esc(s)}</h4><span>${it.length}개 항목</span></summary>${subs.map(u => `<div class="gsub"><b>${esc(u)}</b>${it.filter(i => i.subj === u).map(row).join("")}</div>`).join("")}</details>`; }).join("");
+}
+document.addEventListener("click", e => { const a = e.target.closest("#g-age button"), m = e.target.closest("#g-mon button"); if (a) { gAge = Number(a.dataset.a); gMon = 2; renderGrade(); } else if (m) { gMon = Number(m.dataset.i); renderGrade(); } });
 /* 독서 기록(iGround Reading Award) 예시. 기준은 '2027 재원생 간담회' 슬라이드 68: 캐릭터 뱃지 3년 누적(100·200·300·400·600·800·1,000권), 메달은 매년 3월~다음 해 2월(동 200 · 은 350 · 금 500). 권수는 가상의 값. 실제 운영 때는 종이책(Book Report, 담임 확인) + e-Library(본사 ERP) + BOOKR Class(LMS 내보내기)를 서버에서 더해 받는다. */
 const AWARD_SAMPLE = { asOf: "2027. 6. 30 기준", paper: 41, elib: 96, bookr: 58, yearLabel: "2027년 3월 ~ 2028년 2월" };
 const AWARD_BADGES = [[100, "리치", "__B_100__"], [200, "루비", "__B_200__"], [300, "루루", "__B_300__"], [400, "오토", "__B_400__"], [600, "피비", "__B_600__"], [800, "윌리스", "__B_800__"], [1000, "스위티 쿠니오", "__B_1000__"]];
