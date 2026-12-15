@@ -146,6 +146,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .ghi .up{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--blue);background:var(--surface);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .ghi .ph{border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.55}
 .ghi .none{font-size:13.5px;color:var(--muted)}
+.grow small.gen,.ghi li small.gen{display:block;margin-top:1px;font-family:var(--en);font-size:11.5px;line-height:1.45;color:var(--muted)}
 .ghi ul+.gtc{margin-top:10px}.gtc{background:var(--surface);border-radius:8px;padding:10px 12px}.gtc b{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
 .gtc p{margin:0;font-family:var(--en);font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.gtc.open p{display:block}
 .gtc .gmore{margin-top:6px;border:0;background:none;padding:4px 0;min-height:32px;font:inherit;font-size:12.5px;font-weight:700;color:var(--blue);cursor:pointer}
@@ -1212,11 +1213,12 @@ const G_DB = {
       ...G_ROBO,
       [0, "Society & Me", "", "Works and plays cooperatively with classmates."], [0, "Society & Me", "", "Demonstrates respect/consideration for self and others."],
       ...G_COMMON, ...G_RP],
-    quizMax: 14,
+    /* 6세 2년차 실제 Monthly Report(2026-12-15 확인): Lesson Quiz가 영역별로 나오고, Monthly Test 칸은 있으나 점수가 없다(0/0) → 포털에는 표시하지 않는다. */
+    quizMax: 14, quizCats: [["Word", 4], ["Reading Comprehension", 3], ["Grammar", 4], ["Spelling", 3]],
     months: [
-      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMMNMMMMMMMMEEMMMEEM", quiz: [10, 9, 12, 11] },
-      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMEMMEMMMMMMEEMMMEEM", quiz: [12, 11, null, 13] },
-      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EEEEEEEEMMMMEEEEEEEE", quiz: [13, 12, 14, 13] }],
+      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMMNMMMMMMMMEEMMMEEM", quizC: [[3, 2, 3, 2], [3, 2, 2, 2], [4, 2, 3, 3], [3, 3, 3, 2]] },
+      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMEMMEMMMMMMEEMMMEEM", quizC: [[4, 2, 3, 3], [3, 3, 3, 2], null, [4, 3, 3, 3]] },
+      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EEEEEEEEMMMMEEEEEEEE", quizC: [[4, 3, 3, 3], [4, 2, 3, 3], [4, 3, 4, 3], [4, 3, 3, 3]] }],
     comment: [
       ["Progress", "It was so nice meeting Aga's mom at our parent-teacher conference! Aga continues to be a very strong and well-rounded student in Berkeley class. She consistently demonstrates strong reading, writing, speaking, and comprehension skills and does a great job with the material we study. Aga also did a wonderful job presenting her speech in the Speech Contest! She spoke confidently and showed that she had prepared carefully. I am very happy with her continued progress. Keep up the great work, Aga!"],
       ["Areas for Improvement", "Aga does not have any major academic difficulties at this time, so I would like her to continue challenging herself with more advanced English material. As her skills continue to grow, working with longer texts and more difficult vocabulary can help her strengthen her reading comprehension and expand the range of English she is comfortable using."],
@@ -1247,6 +1249,29 @@ const G_MISS = { 5: ["CK Robo", "Language Arts (Wonders)", "Reading Project", "D
   6: ["Language Arts (Wonders)", "Reading Project", "Discover Explorer", "Grammar", "Speaking / Speech", "i-Write"],
   7: ["Language Arts (Wonders)", "Discover Explorer", "Grammar", "i-Write"] };
 const GRADE_MEAN = { E: "이 시기에 기대하는 수준을 넘어, 도움 없이 꾸준히 해냅니다.", M: "이 시기에 기대하는 수준에 도달했습니다. 잘 배우고 있다는 뜻입니다.", N: "아직 익히는 중입니다. 수업에서 더 살피고, 가정에서 함께 연습하면 좋습니다." };
+/* 학부모용 Monthly Report에 실제로 나가는 한국어 평가 문장(본사 문장 그대로). 한국어가 있으면 한국어를 크게, 영어를 작게 보여 준다. */
+const G_KO = {
+  "Writes simple sentences about a given topic.": "주제에 관해서 간단한 문장을 쓴다.",
+  "Identifies the beginning, middle, and end of a story as well as its characters and setting.": "책의 주인공, 배경 및 이야기의 흐름을 이해한다.",
+  "Demonstrates understanding of the topic through role-play.": "역할극을 통해 주제에 관한 이해를 보여준다.",
+  "Can respond to \"wh-\" questions (who, what, where, when, and why) after reading a story.": "책을 읽고, 내용에 대한 \"wh-\" 질문들을 대답할 수 있다.",
+  "Identifies the numbers and the order of numbers up to 30.": "1부터 30까지의 수와 수의 순서를 인지한다.",
+  "Completes different pictures using the pattern blocks.": "패턴블록을 사용하여 여러 가지 그림을 완성한다.",
+  "Identifies one more or one less and compares the size of numbers up to 30.": "1부터 30까지의 수 안에서 1 큰 수, 1 작은 수를 인지하고, 수의 크기를 비교한다.",
+  "Identifies the whole from the parts of pictures.": "그림의 부분을 보고 전체를 인지한다.",
+  "Decomposition: Solve the problem by dividing the complex problem into smaller parts.": "분해: 복잡한 문제를 작게 나누어 문제를 해결할 수 있다.",
+  "Pattern Recognition: Find and predict patterns that are repeated regularly.": "패턴: 규칙적으로 반복되는 패턴을 찾고 예측할 수 있다.",
+  "Algorithms: Design problem-solving processes sequentially.": "알고리즘: 문제 해결 과정을 순차적으로 설계할 수 있다.",
+  "Automation: Input the designed algorithm into a robot to solve problems.": "자동화: 설계한 알고리즘을 로봇에 입력하여 문제를 해결할 수 있다.",
+  "Works and plays cooperatively with classmates.": "교우들과 협력하여 학업과 놀이를 한다.",
+  "Demonstrates respect/consideration for self and others.": "자신과 타인을 존중/배려한다.",
+  "Identifies character emotions through key scenes of a short clip with two given questions.": "주인공의 감정을 나타내는 키신을 보고 그에 대한 2가지 질문에 답을 한다.",
+  "Creates a futuristic scene or character based on student's imagination with drawing.": "다음 장면 또는 캐릭터를 상상하여 그림으로 표현한다.",
+  "Cooperates with peers during imaginary play.": "상상 놀이를 하는 동안 친구들과 협력한다.",
+  "Creates their own props for imaginary play.": "상상 놀이를 위한 나만의 소품을 만든다.",
+  "Demonstrates gross-motor skills: hopping, jumping, running.": "대근육 운동 기술을 보여준다.",
+  "Demonstrates fine-motor skills: using scissors, using smaller-sized manipulatives, using a variety of writing instruments.": "소근육 운동 기술을 보여준다." };
+const gTxt = i => G_KO[i.text] ? `${esc(G_KO[i.text])}<small class="gen" lang="en">${esc(i.text)}</small>` : `<span lang="en">${esc(i.text)}</span>`;
 const GRADE_LV = { E: ["ex", "Exceeds expectations", "Exceeds"], M: ["me", "Meets expectations", "Meets"], N: ["ni", "Needs improvement", "Needs improvement"] };
 const GRADE_PT = { E: 3, M: 2, N: 1 };
 let gAge = 6, gMon = 2;
@@ -1282,9 +1307,9 @@ function gradeSkills(d, mo, items) {
     ["Grammar", null, sc(q(2), t(mo.tR, 1, d.testR))],
     ["Vocabulary", null, sc(q(0))]]
     : [[gAge === 5 ? "Literacy" : "Reading", rate(/Reading|Literacy/), null], ["Writing", rate(/Writing/), null], ["Listening & Speaking", rate(/Listening/), null]];
-  return `<div class="gskill"><div><h3>영어 영역별</h3><div class="gper">${d.quizCats ? "선생님 평가와 퀴즈 · 테스트 점수를 영역별로 모았습니다." : "선생님 평가를 영역별로 모았습니다."}</div></div>
+  return `<div class="gskill"><div><h3>영어 영역별</h3><div class="gper">${d.quizCats ? (d.testL ? "선생님 평가와 퀴즈 · 테스트 점수를 영역별로 모았습니다." : "선생님 평가와 퀴즈 점수를 영역별로 모았습니다.") : "선생님 평가를 영역별로 모았습니다."}</div></div>
     ${defs.map(x => `<div class="sk"><b lang="en">${x[0]}</b>${x[2] ? `<div class="sbar"><i style="width:${Math.round(x[2][0] / x[2][1] * 100)}%"></i></div><span class="skn">${x[2][0]}/${x[2][1]}</span>` : `<span class="skfill"></span>`}${x[1] ? `<em class="${GRADE_LV[x[1]][0]}" title="${GRADE_LV[x[1]][1]}">${x[1] === "N" ? "Needs" : GRADE_LV[x[1]][2]}</em>` : `<em class="none">점수만</em>`}</div>`).join("")}
-    ${d.quizCats ? `<div class="gnote">Spelling 점수는 Writing에, 지문 이해와 읽기 어휘는 Reading에 넣었습니다.</div>` : ""}</div>`;
+    ${d.quizCats ? `<div class="gnote">${d.testL ? "Spelling 점수는 Writing에, 지문 이해와 읽기 어휘는 Reading에 넣었습니다." : "Spelling 점수는 Writing에, Reading Comprehension 점수는 Reading에 넣었습니다."}</div>` : ""}</div>`;
 }
 function renderGrade() {
   const el = $("grade-body"); if (!el) return; const d = G_DB[gAge]; gMon = Math.min(gMon, d.months.length - 1); const mo = d.months[gMon], items = gItems(d, mo);
@@ -1293,10 +1318,10 @@ function renderGrade() {
   /* 아이 자신의 지난달 등급과만 견준다(다른 아이 · 반 평균과는 견주지 않는다). */
   const prevLv = gMon > 0 ? d.months[gMon - 1].lv : null; items.forEach((it, i) => { it.up = !!prevLv && GRADE_PT[it.lv] > GRADE_PT[prevLv.charAt(i)]; });
   const ups = items.filter(i => i.up), good = [...items.filter(i => i.up && i.lv === "E"), ...items.filter(i => !i.up && i.lv === "E")].slice(0, 3);
-  const row = i => `<div class="grow"><span>${i.tag ? `<small lang="en">${esc(i.tag)}</small>` : ""}${esc(i.text)}</span><span class="gr"><em class="${GRADE_LV[i.lv][0]}" title="${GRADE_LV[i.lv][1]}">${GRADE_LV[i.lv][2]}</em>${i.up ? `<span class="gup">지난달보다 오름</span>` : ""}</span></div>`;
+  const row = i => `<div class="grow"><span>${i.tag ? `<small lang="en">${esc(i.tag)}</small>` : ""}${gTxt(i)}</span><span class="gr"><em class="${GRADE_LV[i.lv][0]}" title="${GRADE_LV[i.lv][1]}">${GRADE_LV[i.lv][2]}</em>${i.up ? `<span class="gup">지난달보다 오름</span>` : ""}</span></div>`;
   /* 맨 위 카드는 ERP 월별 평가표에 있는 것만으로 만든다: 등급이 매겨진 평가 항목 + 담임 코멘트 세 칸(Progress / Areas for Improvement / Suggestion). */
   const tc = k => { const c = d.comment[k]; return c ? `<div class="gtc"><b lang="en">담임 선생님 · ${esc(c[0])}</b><p lang="en">${esc(c[1])}</p><button type="button" class="gmore" aria-expanded="false">전체 보기</button></div>` : ""; };
-  const li = i => `<li><small lang="en">${esc(i.subj)}${i.tag ? " · " + esc(i.tag) : ""}</small><span lang="en">${esc(i.text)}</span>${i.up ? `<span class="up">지난달보다 오름</span>` : ""}</li>`;
+  const li = i => `<li><small lang="en">${esc(i.subj)}${i.tag ? " · " + esc(i.tag) : ""}</small>${gTxt(i)}${i.up ? `<span class="up">지난달보다 오름</span>` : ""}</li>`;
   el.innerHTML = `<div class="gpick"><div class="pmode p3" id="g-age" role="group" aria-label="연령 예시 선택">${[5, 6, 7].map(a => `<button type="button" data-a="${a}" aria-pressed="${a === gAge}">${a}세 예시</button>`).join("")}</div>
       <div class="weeks" id="g-mon" role="group" aria-label="월 선택">${d.months.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === gMon}">${x.m}</button>`).join("")}</div></div>
     <div class="ghi"><div><h3>${esc(mo.m)} 월별 평가 <small lang="en">${esc(d.cls)}</small></h3><div class="gper">${esc(mo.period)}</div></div>
