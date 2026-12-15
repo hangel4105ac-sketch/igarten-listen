@@ -147,6 +147,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .ghi .up{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--blue);background:var(--surface);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .ghi .ph{border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.55}
 .ghi .none{font-size:13.5px;color:var(--muted)}
+.srow-h small{font-weight:400;font-size:12px;color:var(--muted)}.gscore>.gnote{margin-top:10px}
 .grow small.gen,.ghi li small.gen{display:block;margin-top:1px;font-family:var(--en);font-size:11.5px;line-height:1.45;color:var(--muted)}
 .ghi ul+.gtc{margin-top:10px}.gtc{background:var(--surface);border-radius:8px;padding:10px 12px}.gtc b{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
 .gtc p{margin:0;font-family:var(--en);font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.gtc.open p{display:block}
@@ -1290,6 +1291,28 @@ const G_DB = {
       ["Areas for Improvement", "Aga sometimes loses points on grammar questions because she moves on without checking her answer. In writing, her supporting details do not always connect back to her main idea."],
       ["Suggestion", "Before handing in her work, Aga can reread each sentence once and check capital letters, periods, and verb forms. When she writes at home, ask her to explain how each detail supports her topic sentence. Reading a short book aloud every day will keep her fluency strong."]] }
 };
+/* Monthly Report에 없는 평가(2026-12-15 원장 요청으로 추가). 시기는 입학설명회 자료 "Quiz & Test — 연차별 평가" 표를 따른다.
+   결과 형식(주간 퀴즈 10문항, Star Reading의 GE 표시)은 실제 자료를 받기 전의 가정이며 값은 모두 가상이다. 등수 · 백분위처럼 다른 아이와 견주는 값은 넣지 않는다.
+   wk: 달마다 [Vocabulary Quiz 4주, Spell Check 4주] (null = 미응시), sr: Star Reading [시기, GE] — 9월 화면에는 앞의 2회, 11월 화면에는 3회를 보여 준다. */
+const G_EXTRA = {
+  "i5": { ach: true },
+  "i6-1": { ach: true, wkMax: 10, wk: [[[7, 8, 8, 9], [6, 7, 8, 8]], [[8, 9, 9, null], [8, 8, 9, 9]], [[9, 9, 10, 9], [8, 9, 9, 10]]] },
+  "i6-2": { ach: true, wkMax: 10, wk: [[[8, 9, 8, 9], [7, 8, 8, 9]], [[9, 9, null, 10], [8, 9, 9, 9]], [[10, 9, 10, 10], [9, 9, 10, 9]]], sr: [["2026년 7월", 1.5], ["2026년 9월", 1.7], ["2026년 11월", 1.9]] },
+  "i7-2": { ach: true, wkMax: 10, wk: [[[8, 9, 9, 8], [8, 8, 9, 9]], [[9, 9, 10, 9], [9, 8, 9, 10]], [[9, 10, 10, 10], [9, 10, 9, 10]]], sr: [["2026년 7월", 2.1], ["2026년 9월", 2.3], ["2026년 11월", 2.6]] },
+  "i7-3": { ach: true, wkMax: 10, wk: [[[9, 8, 9, 9], [8, 9, 8, 9]], [[9, 9, null, 10], [9, 9, 9, 8]], [[10, 9, 10, 9], [9, 10, 9, 10]]], sr: [["2026년 7월", 3.0], ["2026년 9월", 3.2], ["2026년 11월", 3.5]] } };
+function gradeExtra() {
+  const x = G_EXTRA[gAge]; if (!x) return ""; let h = "";
+  const bar = (v, max) => `<div class="sbar"><i style="width:${v == null ? 0 : Math.round(v / max * 100)}%"></i></div>`;
+  if (x.wk) { const w = x.wk[gMon];
+    const part = (title, sub, vals) => `<div class="srows"><div class="srow-h"><span lang="en">${title}</span><small>${sub}</small></div>${vals.map((v, i) => `<div class="srow"><span>${i + 1}주</span>${bar(v, x.wkMax)}<b>${v == null ? "미응시" : v + "/" + x.wkMax}</b></div>`).join("")}</div>`;
+    h += `<div class="gscore"><div class="gs-top"><div><h3>주간 퀴즈</h3><div class="gper">매주 보는 단어 · 철자 확인 · 회당 ${x.wkMax}문항</div></div></div>${part("Vocabulary Quiz", "이번 주 단어의 뜻", w[0])}${part("Spell Check", "이번 주 단어의 철자", w[1])}</div>`; }
+  if (x.sr) { const t = x.sr.slice(0, gMon >= 2 ? 3 : 2), last = t[t.length - 1], prev = t[t.length - 2], up = Math.round((last[1] - prev[1]) * 10) / 10;
+    h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Renaissance Star Reading</h3><div class="gper">2개월마다 보는 읽기 수준 진단 · 최근 ${esc(last[0])}</div></div><div class="gs-num"><b>${last[1].toFixed(1)}</b><span>GE</span></div></div>
+      <div class="srows"><div class="srow-h"><span>지난 진단 기록</span><small>${up > 0 ? `지난번보다 ${up.toFixed(1)} 올랐습니다` : ""}</small></div>${t.map(r => `<div class="srow"><span>${esc(r[0])}</span>${bar(r[1], 5)}<b>${r[1].toFixed(1)}</b></div>`).join("")}</div>
+      <div class="gnote">GE(Grade Equivalent)는 미국 학년 기준의 읽기 수준입니다. ${last[1].toFixed(1)}은 미국 ${Math.floor(last[1])}학년 ${Math.round(last[1] * 10) % 10}개월 수준의 글을 읽을 수 있다는 뜻입니다.</div></div>`; }
+  if (x.ach) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Achievement Test</h3><div class="gper">학기말 성취도 평가</div></div></div><div class="gnote">학기말에 진행합니다. 결과가 나오면 이곳에 표시됩니다.</div></div>`;
+  return h;
+}
 /* 반 평균과의 비교는 넣지 않는다(2026-12-11 원장 결정: 유아 대상 정책을 고려해 아이끼리 견주는 표시를 두지 않음). */
 /* 커리큘럼 표에는 있지만 평가표에 항목이 없는 과목(반별, 2학기 기준). 안내 문구는 원에서 확정한다. */
 const G_MISS = { "i5": ["Language Arts (Wonders)", "Reading Project", "Discover Explorer", "Speaking / Speech", "i-Write"],
@@ -1394,7 +1417,7 @@ function renderGrade() {
       <div><h5>이번 달 잘한 것</h5>${good.length ? `<ul>${good.map(li).join("")}</ul>` : ""}${tc(0)}</div>
       <div class="pk"><h5>더 키워 갈 부분</h5>${need.length ? `<ul>${need.map(li).join("")}</ul>` : ""}${tc(1)}</div>
       <div><h5>집에서 함께 연습하면 좋은 것</h5>${tc(2)}</div></div>` +
-    gradeScores(d, mo) + gradeSkills(d, mo, items) +
+    gradeScores(d, mo) + gradeExtra() + gradeSkills(d, mo, items) +
     `<p class="sec" style="margin-top:4px">과목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>
     <div class="gsum"><div class="gper">평가 항목 ${n}개${prevLv ? ` · 지난달보다 오른 항목 ${ups.length}개` : ""}</div>
       <div class="gbar" role="img" aria-label="Exceeds ${nE}개, Meets ${nM}개, Needs improvement ${nN}개"><i class="ex" style="width:${nE / n * 100}%"></i><i class="me" style="width:${nM / n * 100}%"></i><i class="ni" style="width:${nN / n * 100}%"></i></div>
