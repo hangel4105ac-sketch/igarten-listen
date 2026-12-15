@@ -1456,12 +1456,9 @@ function renderGrade() {
     gradeScores(d, mo) + gradeExtra(d, mo) + gradeSkills(d, mo, items) +
     `<p class="sec" style="margin-top:4px">담임 선생님 코멘트 <small lang="en" style="font-family:var(--en);font-weight:400;color:var(--muted)">Teacher's Comment</small></p>
     <div class="ghi" style="gap:8px">${tc(0)}${tc(1)}${tc(2)}</div>
-    <p class="sec" style="margin-top:4px">과목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>
-    <div class="gsum"><div class="gper">평가 항목 ${n}개${prevLv ? ` · 지난달보다 오른 항목 ${ups.length}개` : ""}</div>
-      <div class="gbar" role="img" aria-label="Exceeds ${nE}개, Meets ${nM}개, Needs improvement ${nN}개"><i class="ex" style="width:${nE / n * 100}%"></i><i class="me" style="width:${nM / n * 100}%"></i><i class="ni" style="width:${nN / n * 100}%"></i></div>
-      <div class="gmean">${["E", "M", "N"].map(k => `<div><em class="${GRADE_LV[k][0]}" lang="en">${k === "N" ? "Needs" : GRADE_LV[k][2]}</em><span><b>${cnt(k)}개</b> · ${GRADE_MEAN[k]}</span></div>`).join("")}</div></div>` +
+    <p class="sec" style="margin-top:4px">과목별 평가</p>` +
     [...new Set(items.map(i => i.subj))].sort((x, y) => G_SUBJ.indexOf(x) - G_SUBJ.indexOf(y)).map(u => { const it = items.filter(i => i.subj === u);
-      return `<details class="gsec"><summary><h4 lang="en">${esc(u)}</h4><span>${it.length}개 항목</span></summary><div class="gsub">${it.map(row).join("")}</div></details>`; }).join("") +
+      return `<details class="gsec" open><summary><h4 lang="en">${esc(u)}</h4><span>${it.length}개 항목</span></summary><div class="gsub">${it.map(row).join("")}</div></details>`; }).join("") +
     (G_MISS[gAge] ? `<div class="gmiss"><b>이번 달 평가표에 없는 과목</b><span lang="en">${G_MISS[gAge].map(x => `<i>${esc(x)}</i>`).join(" · ")}</span><p>수업은 진행하고 있으며, 이 과목들의 평가를 어떻게 안내드릴지는 정하는 중입니다. (예시 문구 · 확정 필요)</p></div>` : "") + gradeExtra(d, mo, true);
   
 }
