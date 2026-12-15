@@ -151,6 +151,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .sdom em{font-style:normal;font-family:var(--en);font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 0;text-align:center}.sdom em.ex{background:var(--blue);color:#fff}.sdom em.me{border:1.5px solid var(--blue);color:var(--blue)}.sdom em.ni{border:1.5px solid #D6336C;color:#B02A5B;background:#FCEBF1}
 .srline{display:block;width:100%;height:auto;margin-top:4px}.srline polyline{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}.srline circle{fill:var(--blue);stroke:var(--paper);stroke-width:2}.srline text{text-anchor:middle;font-family:var(--en)}.srline text.v{font-size:12px;font-weight:700;fill:var(--ink)}.srline text.d{font-size:10.5px;fill:var(--muted)}
 .skv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;font-size:13.5px}.skv small{font-family:var(--en);font-size:11.5px;color:var(--muted);margin-left:4px}.skv b{font-family:var(--en);font-size:14px;white-space:nowrap}.srow-h small{font-weight:400;font-size:12px;color:var(--muted)}.gscore>.gnote{margin-top:10px}
+details.gfold>summary{list-style:none;cursor:pointer}details.gfold>summary::-webkit-details-marker{display:none}.gfm::after{content:"눌러서 자세히 보기 ▾";display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--blue)}details.gfold[open] .gfm::after{content:"접기 ▴"}.gfb{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .bmw{position:relative;padding-top:26px}.bmm{position:absolute;top:0;transform:translateX(-50%);font-family:var(--en);font-size:13px}.bmbar{position:relative;display:flex;height:22px;border-radius:8px;overflow:hidden;gap:2px;background:var(--paper)}.bmbar i{display:block;height:100%}.bmbar u{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #fff}.bmax{position:relative;height:16px;margin-top:3px}.bmax span{position:absolute;transform:translateX(-50%);font-family:var(--en);font-size:10px;color:var(--muted)}.bmleg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.bmleg div{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;color:var(--muted)}.bmleg div.on{color:var(--ink);font-weight:700}.bmleg i{flex:none;width:10px;height:10px;border-radius:2px;margin-top:3px}.bmleg small{display:block;font-weight:400;font-size:10.5px;color:var(--muted)}
 .srgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.srbox{border:1px solid var(--line);border-radius:8px;padding:10px}.srb-t{display:flex;justify-content:space-between;align-items:center;gap:6px}.srb-t b{display:block;font-family:var(--en);font-size:15px}.srb-t small{display:block;font-family:var(--en);font-size:10px;color:var(--muted);line-height:1.25}.srb-t em{flex:none;font-style:normal;font-family:var(--en);font-weight:700;font-size:15px;color:var(--blue);border:1.5px solid var(--blue);border-radius:999px;padding:2px 9px;white-space:nowrap}.srbox p{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}.srbox p strong{color:var(--ink)}
 .srsk h4{margin:0 0 4px;font-family:var(--en);font-size:12.5px}.srsk ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}.srsk li{display:flex;gap:8px;align-items:baseline;font-family:var(--en);font-size:12.5px}.srsk li em{flex:none;font-style:normal;font-weight:700;font-size:10.5px;color:#fff;background:var(--ink);border-radius:999px;padding:1px 7px}
@@ -1315,14 +1316,14 @@ const G_EXTRA = {
   "i7-3": { ach: true, lqMax: 10, lq: [[[9, 8, 9, 9], [8, 9, 8, 9]], [[9, 9, null, 10], [9, 9, 9, 8]], [[10, 9, 10, 9], [9, 10, 9, 10]]],
     wd: [[["Vocabulary Test · Shared Reading", 13, 15], ["Vocabulary Test · Paired Reading", 6, 7], ["Genre Study Assessment", 18, 20]], [["Vocabulary Test · Shared Reading", 14, 15], ["Vocabulary Test · Paired Reading", 7, 7], ["Genre Study Assessment", 19, 20]], [["Vocabulary Test · Shared Reading", 15, 15], ["Vocabulary Test · Paired Reading", 7, 7], ["Genre Study Assessment", 19, 20]]],
     sr: [["2026. 4. 28", 917, 2.8, "2.4", "2.5 – 3.5", 93], ["2026. 6. 25", 931, 3.0, "2.6", "2.6 – 3.6", 93], ["2026. 8. 27", 945, 3.2, "2.9", "2.7 – 3.8", 94], ["2026. 10. 23", 965, 3.5, "3.2", "2.8 – 4.0", 95]], srDom: [[91, 88, 93, 90, 88], [94, 91, 95, 92, 90]] } };
-function gradeExtra(d, mo) {
+function gradeExtra(d, mo, late) {
   const x = G_EXTRA[gAge]; if (!x) return ""; let h = "";
   const bar = (v, max) => `<div class="sbar"><i style="width:${v == null ? 0 : Math.round(v / max * 100)}%"></i></div>`;
-  if (x.lq) { const w = x.lq[gMon];
+  if (x.lq && !late) { const w = x.lq[gMon];
     const part = (title, sub, vals) => `<div class="srows"><div class="srow-h"><span lang="en">${title}</span><small>${sub}</small></div>${vals.map((v, i) => `<div class="srow"><span lang="en">${esc(mo.ql ? mo.ql[i] : "Lesson " + (i + 1))}</span>${bar(v, x.lqMax)}<b>${v == null ? "미응시" : v + "/" + x.lqMax}</b></div>`).join("")}</div>`;
     h += `<div class="gscore"><div class="gs-top"><div><h3>레슨별 단어 · 철자 퀴즈</h3><div class="gper">CK ESL 레슨마다 한 번 · 회당 ${x.lqMax}문항</div></div></div>${part("Vocabulary Quiz", "레슨 단어의 뜻", w[0])}${part("Spell Check", "레슨 단어의 철자", w[1])}</div>`; }
-  if (x.wd) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Wonders</h3><div class="gper">Language Arts 단어 · 단원 확인</div></div></div><div class="srows">${x.wd[gMon].map(r => `<div class="srow wide"><span lang="en">${esc(r[0])}</span>${bar(r[1], r[2])}<b>${r[1]}/${r[2]}</b></div>`).join("")}</div></div>`;
-  if (x.sr) { const t = x.sr.slice(0, gMon >= 1 ? 4 : 3), last = t[t.length - 1], prev = t[t.length - 2], up = last[1] - prev[1];
+  if (x.wd && !late) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Wonders</h3><div class="gper">Language Arts 단어 · 단원 확인</div></div></div><div class="srows">${x.wd[gMon].map(r => `<div class="srow wide"><span lang="en">${esc(r[0])}</span>${bar(r[1], r[2])}<b>${r[1]}/${r[2]}</b></div>`).join("")}</div></div>`;
+  if (x.sr && late) { const t = x.sr.slice(0, gMon >= 1 ? 4 : 3), last = t[t.length - 1], prev = t[t.length - 2], up = last[1] - prev[1];
     const dom = x.srDom ? x.srDom[gMon >= 1 ? 1 : 0] : null, lvl = v => v >= 80 ? ["ex", "Secure"] : v >= 60 ? ["me", "Developing"] : ["ni", "Beginning"];
     /* 진단일별 환산 점수: 점 4개짜리 꺾은선(막대는 0에서 시작하지 않으면 크기를 잘못 읽게 되어 쓰지 않는다) */
     const W = 320, H = 96, lo = Math.min(...t.map(r => r[1])) - 12, hi = Math.max(...t.map(r => r[1])) + 12;
@@ -1337,7 +1338,7 @@ function gradeExtra(d, mo) {
     const box = (k, full, ko, v, txt) => `<div class="srbox"><div class="srb-t"><span lang="en"><b>${k}</b><small>${full}</small></span><em lang="en">${esc(String(v))}</em></div><p><strong>${ko}</strong> ${txt}</p></div>`;
     const irl = last[3], irlT = /^\d/.test(irl) ? `미국 ${Math.floor(parseFloat(irl))}학년 수준으로 만든 교재가 가장 잘 맞습니다.` : irl === "PP" ? "Pre-Primer, 1학년 입문 전 단계의 교재가 가장 잘 맞습니다." : "Primer, 1학년 입문 단계의 교재가 가장 잘 맞습니다.";
     const sk = x.srSk ? x.srSk[gMon >= 1 ? 1 : 0] : null;
-    h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Renaissance Star Reading</h3><div class="gper">2개월마다 보는 읽기 수준 진단 · 최근 ${esc(last[0])}</div></div><div class="gs-num"><b>${last[1]}</b><span>SS</span></div></div>
+    h += `<details class="gscore gfold"><summary class="gs-top"><div><h3 lang="en">Renaissance Star Reading</h3><div class="gper">2개월마다 보는 읽기 수준 진단 · 최근 ${esc(last[0])}</div><div class="gfm"></div></div><div class="gs-num"><b>${last[1]}</b><span>SS</span></div></summary><div class="gfb">
       ${bmH}
       <div class="srows"><div class="srow-h"><span lang="en">Star Reading Tests Results</span></div><div class="srgrid">
         ${box("SS", "Scaled Score", "환산 점수", last[1], (cat != null ? `<span lang="en">${BMN[cat][0]}</span> 구간입니다. ` : "") + "Star Unified 척도(600–1400) 기준입니다.")}
@@ -1345,9 +1346,9 @@ function gradeExtra(d, mo) {
         ${box("IRL", "Instructional Reading Level", "지도 읽기 수준", irl, irlT)}
         ${box("ZPD", "Zone of Proximal Development", "권장 독서 범위", last[4], "어렵지 않으면서 실력이 자라는 책 수준입니다. arbookfind.com에서 이 범위의 책을 찾으실 수 있습니다.")}</div></div>
       ${sk ? `<div class="srows"><div class="srow-h"><span>다음에 배우기 좋은 기술 <small lang="en">Suggested Skills</small></span></div>${sk.map(g => `<div class="srsk"><h4 lang="en">${esc(g[0])}</h4><ul lang="en">${g[2].map(s => `<li><em>${esc(g[1])}</em>${esc(s)}</li>`).join("")}</ul></div>`).join("")}<div class="gnote">이번 점수로 볼 때 조금 어렵지만 지금 배우기 알맞은 기술입니다. 앞의 표시는 그 기술을 배우는 미국 학년입니다(PK 유치 전, K 유치, 숫자는 학년).</div></div>` : ""}
-      <div class="srows"><div class="srow-h"><span>환산 점수 변화</span><small>${up > 0 ? `지난번보다 ${up}점 올랐습니다` : ""}</small></div>${line}</div></div>`; }
-  if (x.ach) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Achievement Test</h3><div class="gper">학기말 성취도 평가</div></div></div><div class="gnote">학기말에 진행합니다. 결과가 나오면 이곳에 표시됩니다.</div></div>`;
-  return h;
+      <div class="srows"><div class="srow-h"><span>환산 점수 변화</span><small>${up > 0 ? `지난번보다 ${up}점 올랐습니다` : ""}</small></div>${line}</div></div></details>`; }
+  if (x.ach && late) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Achievement Test</h3><div class="gper">학기말 성취도 평가</div></div></div><div class="gnote">학기말에 진행합니다. 결과가 나오면 이곳에 표시됩니다.</div></div>`;
+  return h && late ? `<p class="sec" style="margin-top:4px">매월 보지 않는 평가</p>` + h : h;
 }
 /* 반 평균과의 비교는 넣지 않는다(2026-12-11 원장 결정: 유아 대상 정책을 고려해 아이끼리 견주는 표시를 두지 않음). */
 /* 커리큘럼 표에는 있지만 평가표에 항목이 없는 과목(반별, 2학기 기준). 안내 문구는 원에서 확정한다. */
@@ -1451,15 +1452,17 @@ function renderGrade() {
   el.innerHTML = `<div class="gpick"><div class="pmode p5" id="g-age" role="group" aria-label="반 예시 선택">${Object.keys(G_DB).map(a => `<button type="button" data-a="${a}" aria-pressed="${a === gAge}" lang="en">${a}</button>`).join("")}</div>
       <div class="weeks" id="g-mon" role="group" aria-label="월 선택">${d.months.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === gMon}">${x.m}</button>`).join("")}</div></div>
     <div class="ghi"><div><h3>${esc(mo.m)} 월별 평가 <small>${esc(d.label)} 예시 · <span lang="en">${esc(d.cls)}</span></small></h3><div class="gper">${esc(mo.period)}</div></div>
-      <div><h5>담임 선생님 코멘트 <small lang="en" style="font-family:var(--en);font-weight:500;color:var(--muted)">Teacher's Comment</small></h5><div style="display:flex;flex-direction:column;gap:8px">${tc(0)}${tc(1)}${tc(2)}</div></div></div>` +
+</div>` +
     gradeScores(d, mo) + gradeExtra(d, mo) + gradeSkills(d, mo, items) +
-    `<p class="sec" style="margin-top:4px">과목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>
+    `<p class="sec" style="margin-top:4px">담임 선생님 코멘트 <small lang="en" style="font-family:var(--en);font-weight:400;color:var(--muted)">Teacher's Comment</small></p>
+    <div class="ghi" style="gap:8px">${tc(0)}${tc(1)}${tc(2)}</div>
+    <p class="sec" style="margin-top:4px">과목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>
     <div class="gsum"><div class="gper">평가 항목 ${n}개${prevLv ? ` · 지난달보다 오른 항목 ${ups.length}개` : ""}</div>
       <div class="gbar" role="img" aria-label="Exceeds ${nE}개, Meets ${nM}개, Needs improvement ${nN}개"><i class="ex" style="width:${nE / n * 100}%"></i><i class="me" style="width:${nM / n * 100}%"></i><i class="ni" style="width:${nN / n * 100}%"></i></div>
       <div class="gmean">${["E", "M", "N"].map(k => `<div><em class="${GRADE_LV[k][0]}" lang="en">${k === "N" ? "Needs" : GRADE_LV[k][2]}</em><span><b>${cnt(k)}개</b> · ${GRADE_MEAN[k]}</span></div>`).join("")}</div></div>` +
     [...new Set(items.map(i => i.subj))].sort((x, y) => G_SUBJ.indexOf(x) - G_SUBJ.indexOf(y)).map(u => { const it = items.filter(i => i.subj === u);
       return `<details class="gsec"><summary><h4 lang="en">${esc(u)}</h4><span>${it.length}개 항목</span></summary><div class="gsub">${it.map(row).join("")}</div></details>`; }).join("") +
-    (G_MISS[gAge] ? `<div class="gmiss"><b>이번 달 평가표에 없는 과목</b><span lang="en">${G_MISS[gAge].map(x => `<i>${esc(x)}</i>`).join(" · ")}</span><p>수업은 진행하고 있으며, 이 과목들의 평가를 어떻게 안내드릴지는 정하는 중입니다. (예시 문구 · 확정 필요)</p></div>` : "");
+    (G_MISS[gAge] ? `<div class="gmiss"><b>이번 달 평가표에 없는 과목</b><span lang="en">${G_MISS[gAge].map(x => `<i>${esc(x)}</i>`).join(" · ")}</span><p>수업은 진행하고 있으며, 이 과목들의 평가를 어떻게 안내드릴지는 정하는 중입니다. (예시 문구 · 확정 필요)</p></div>` : "") + gradeExtra(d, mo, true);
   
 }
 document.addEventListener("click", e => { const g = e.target.closest(".gmore"); if (g) { const o = g.parentNode.classList.toggle("open"); g.textContent = o ? "접기" : "전체 보기"; g.setAttribute("aria-expanded", o); } });
