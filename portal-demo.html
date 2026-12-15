@@ -146,7 +146,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .ghi .up{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--blue);background:var(--surface);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .ghi .ph{border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.55}
 .ghi .none{font-size:13.5px;color:var(--muted)}
-.srow.wide{grid-template-columns:170px minmax(0,1fr) 44px}.qcol span{white-space:nowrap}.srow-h small{font-weight:400;font-size:12px;color:var(--muted)}.gscore>.gnote{margin-top:10px}
+.srow.wide{grid-template-columns:170px minmax(0,1fr) 44px}.qcol span{white-space:nowrap}.skv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;font-size:13.5px}.skv small{font-family:var(--en);font-size:11.5px;color:var(--muted);margin-left:4px}.skv b{font-family:var(--en);font-size:14px;white-space:nowrap}.srow-h small{font-weight:400;font-size:12px;color:var(--muted)}.gscore>.gnote{margin-top:10px}
 .grow small.gen,.ghi li small.gen{display:block;margin-top:1px;font-family:var(--en);font-size:11.5px;line-height:1.45;color:var(--muted)}
 .ghi ul+.gtc{margin-top:10px}.gtc{background:var(--surface);border-radius:8px;padding:10px 12px}.gtc b{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
 .gtc p{margin:0;font-family:var(--en);font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.gtc.open p{display:block}
@@ -1292,20 +1292,20 @@ const G_DB = {
 /* Monthly Report에 없는 평가(2026-12-15 원장 요청으로 추가). 형식은 담임 기록(반별 구글 시트 "Quizzes/Tests" 탭)을 따른다:
    Vocabulary Quiz · Spell Check는 CK ESL 레슨마다 한 번(6세 1년차 9–11월은 8문항, 그 밖에는 10문항),
    Wonders는 i6-2 · i7-2가 주차별 Word Test(12문항)와 석 달마다 Unit Test(40점, i7-2), i7-3이 매달 Vocabulary Test(Shared 15 · Paired 7)와 Genre Study Assessment(20점).
-   Star Reading은 르네상스 사이트에서 가져올 값(GE 표시는 가정). 값은 모두 가상이며, 등수 · 백분위처럼 다른 아이와 견주는 값은 넣지 않는다.
-   lq: 달마다 [Vocabulary Quiz, Spell Check] (null = 미응시), wd: 달마다 Wonders 기록 [이름, 점수, 만점], sr: Star Reading [시기, GE]. */
+   Star Reading은 르네상스 사이트의 Star Summary Report 형식(2026-12-15 확인: Test Date, SS, GE, IRL, ZPD. 같은 표의 Rank by SS · PR · NCE는 다른 아이와 견주는 값이라 쓰지 않는다). 값은 모두 가상이며, 등수 · 백분위처럼 다른 아이와 견주는 값은 넣지 않는다.
+   lq: 달마다 [Vocabulary Quiz, Spell Check] (null = 미응시), wd: 달마다 Wonders 기록 [이름, 점수, 만점], sr: Star Reading [진단일, SS, GE, IRL, ZPD]. */
 const G_EXTRA = {
   "i5": { ach: true },
   "i6-1": { ach: true, lqMax: 8, lq: [[[7, 6], [6, 5]], [[7, 8, 8, 8], [6, 7, 7, null]], [[8, 7, 8, 8, 7], [7, 7, 8, 6, 8]]] },
   "i6-2": { ach: true, lqMax: 10, lq: [[[8, 9, 8, 9], [7, 8, 8, 9]], [[9, 9, null, 10], [8, 9, 9, 9]], [[10, 9, 10, 10], [9, 9, 10, 9]]],
     wd: [[["Word Test · Week 1", 10, 12]], [["Word Test · Week 2", 11, 12], ["Word Test · Week 3", 9, 12]], [["Word Test · Week 4", 11, 12], ["Word Test · Week 5", 12, 12]]],
-    sr: [["2026년 7월", 1.5], ["2026년 9월", 1.7], ["2026년 11월", 1.9]] },
+    sr: [["2026. 6. 17", 801, 1.3, "PP", "1.3 – 2.3"], ["2026. 8. 27", 825, 1.6, "PP", "1.6 – 2.6"], ["2026. 10. 28", 853, 1.9, "P", "1.9 – 2.9"]] },
   "i7-2": { ach: true, lqMax: 10, lq: [[[8, 9, 9, 8], [8, 8, 9, 9]], [[9, 9, 10, 9], [9, 8, 9, 10]], [[9, 10, 10, 10], [9, 10, 9, 10]]],
     wd: [[["Word Test · Week 1", 10, 12]], [["Word Test · Week 2", 10, 12], ["Word Test · Week 3", 11, 12]], [["Word Test · Week 4", 11, 12], ["Word Test · Week 5", 12, 12], ["Unit Test", 36, 40]]],
-    sr: [["2026년 7월", 2.1], ["2026년 9월", 2.3], ["2026년 11월", 2.6]] },
+    sr: [["2026. 6. 17", 868, 2.1, "1.5", "2.1 – 3.1"], ["2026. 8. 27", 882, 2.3, "1.9", "2.2 – 3.2"], ["2026. 10. 28", 903, 2.6, "2.2", "2.4 – 3.4"]] },
   "i7-3": { ach: true, lqMax: 10, lq: [[[9, 8, 9, 9], [8, 9, 8, 9]], [[9, 9, null, 10], [9, 9, 9, 8]], [[10, 9, 10, 9], [9, 10, 9, 10]]],
     wd: [[["Vocabulary Test · Shared Reading", 13, 15], ["Vocabulary Test · Paired Reading", 6, 7], ["Genre Study Assessment", 18, 20]], [["Vocabulary Test · Shared Reading", 14, 15], ["Vocabulary Test · Paired Reading", 7, 7], ["Genre Study Assessment", 19, 20]], [["Vocabulary Test · Shared Reading", 15, 15], ["Vocabulary Test · Paired Reading", 7, 7], ["Genre Study Assessment", 19, 20]]],
-    sr: [["2026년 7월", 3.0], ["2026년 9월", 3.2], ["2026년 11월", 3.5]] } };
+    sr: [["2026. 6. 17", 931, 3.0, "2.6", "2.6 – 3.6"], ["2026. 8. 27", 945, 3.2, "2.9", "2.7 – 3.8"], ["2026. 10. 28", 965, 3.5, "3.2", "2.8 – 4.0"]] } };
 function gradeExtra(d, mo) {
   const x = G_EXTRA[gAge]; if (!x) return ""; let h = "";
   const bar = (v, max) => `<div class="sbar"><i style="width:${v == null ? 0 : Math.round(v / max * 100)}%"></i></div>`;
@@ -1313,10 +1313,15 @@ function gradeExtra(d, mo) {
     const part = (title, sub, vals) => `<div class="srows"><div class="srow-h"><span lang="en">${title}</span><small>${sub}</small></div>${vals.map((v, i) => `<div class="srow"><span lang="en">${esc(mo.ql ? mo.ql[i] : "Lesson " + (i + 1))}</span>${bar(v, x.lqMax)}<b>${v == null ? "미응시" : v + "/" + x.lqMax}</b></div>`).join("")}</div>`;
     h += `<div class="gscore"><div class="gs-top"><div><h3>레슨별 단어 · 철자 퀴즈</h3><div class="gper">CK ESL 레슨마다 한 번 · 회당 ${x.lqMax}문항</div></div></div>${part("Vocabulary Quiz", "레슨 단어의 뜻", w[0])}${part("Spell Check", "레슨 단어의 철자", w[1])}</div>`; }
   if (x.wd) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Wonders</h3><div class="gper">Language Arts 단어 · 단원 확인</div></div></div><div class="srows">${x.wd[gMon].map(r => `<div class="srow wide"><span lang="en">${esc(r[0])}</span>${bar(r[1], r[2])}<b>${r[1]}/${r[2]}</b></div>`).join("")}</div></div>`;
-  if (x.sr) { const t = x.sr.slice(0, gMon >= 2 ? 3 : 2), last = t[t.length - 1], prev = t[t.length - 2], up = Math.round((last[1] - prev[1]) * 10) / 10;
-    h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Renaissance Star Reading</h3><div class="gper">2개월마다 보는 읽기 수준 진단 · 최근 ${esc(last[0])}</div></div><div class="gs-num"><b>${last[1].toFixed(1)}</b><span>GE</span></div></div>
-      <div class="srows"><div class="srow-h"><span>지난 진단 기록</span><small>${up > 0 ? `지난번보다 ${up.toFixed(1)} 올랐습니다` : ""}</small></div>${t.map(r => `<div class="srow"><span>${esc(r[0])}</span>${bar(r[1], 5)}<b>${r[1].toFixed(1)}</b></div>`).join("")}</div>
-      <div class="gnote">GE(Grade Equivalent)는 미국 학년 기준의 읽기 수준입니다. ${last[1].toFixed(1)}은 미국 ${Math.floor(last[1])}학년 ${Math.round(last[1] * 10) % 10}개월 수준의 글을 읽을 수 있다는 뜻입니다.</div></div>`; }
+  if (x.sr) { const t = x.sr.slice(0, gMon >= 2 ? 3 : 2), last = t[t.length - 1], prev = t[t.length - 2], up = Math.round((last[2] - prev[2]) * 10) / 10;
+    const irl = v => v === "PP" ? "PP (Pre-Primer)" : v === "P" ? "P (Primer)" : v;
+    h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Renaissance Star Reading</h3><div class="gper">읽기 수준 진단 · 최근 진단일 ${esc(last[0])}</div></div><div class="gs-num"><b>${last[2].toFixed(1)}</b><span>GE</span></div></div>
+      <div class="srows"><div class="srow-h"><span>이번 진단 결과</span></div>
+        <div class="skv"><span>권장 독서 범위 <small lang="en">ZPD</small></span><b>${esc(last[4])}</b></div>
+        <div class="skv"><span>지도 읽기 수준 <small lang="en">IRL</small></span><b lang="en">${esc(irl(last[3]))}</b></div>
+        <div class="skv"><span>환산 점수 <small lang="en">Scaled Score</small></span><b>${last[1]}</b></div></div>
+      <div class="srows"><div class="srow-h"><span>지난 진단 기록 <small lang="en">GE</small></span><small>${up > 0 ? `지난번보다 ${up.toFixed(1)} 올랐습니다` : ""}</small></div>${t.map(r => `<div class="srow"><span>${esc(r[0])}</span>${bar(r[2], 5)}<b>${r[2].toFixed(1)}</b></div>`).join("")}</div>
+      <div class="gnote">GE(Grade Equivalent)는 미국 학년 기준의 읽기 수준입니다. ${last[2].toFixed(1)}은 미국 ${Math.floor(last[2])}학년 ${Math.round(last[2] * 10) % 10}개월 수준이라는 뜻입니다. 권장 독서 범위(ZPD)는 아이가 혼자 읽으며 실력이 자라는 책 수준으로, AR 책을 고를 때 Book Level이 이 범위에 드는 책을 고르시면 됩니다.</div></div>`; }
   if (x.ach) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Achievement Test</h3><div class="gper">학기말 성취도 평가</div></div></div><div class="gnote">학기말에 진행합니다. 결과가 나오면 이곳에 표시됩니다.</div></div>`;
   return h;
 }
