@@ -146,7 +146,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .ghi .up{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--blue);background:var(--surface);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .ghi .ph{border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.55}
 .ghi .none{font-size:13.5px;color:var(--muted)}
-.srow-h small{font-weight:400;font-size:12px;color:var(--muted)}.gscore>.gnote{margin-top:10px}
+.srow.wide{grid-template-columns:170px minmax(0,1fr) 44px}.qcol span{white-space:nowrap}.srow-h small{font-weight:400;font-size:12px;color:var(--muted)}.gscore>.gnote{margin-top:10px}
 .grow small.gen,.ghi li small.gen{display:block;margin-top:1px;font-family:var(--en);font-size:11.5px;line-height:1.45;color:var(--muted)}
 .ghi ul+.gtc{margin-top:10px}.gtc{background:var(--surface);border-radius:8px;padding:10px 12px}.gtc b{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
 .gtc p{margin:0;font-family:var(--en);font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.gtc.open p{display:block}
@@ -1208,8 +1208,9 @@ const G_DB = {
       ["Progress", "Aga has settled into the daily routine and joins every activity with a smile. She connects most letters with their sounds and traces the letters of the alphabet carefully. She listens carefully during story time and enjoys repeating new words."],
       ["Areas for Improvement", "Aga is still building hand strength for tracing and cutting. She sometimes rushes through tracing lines and needs a reminder to slow down."],
       ["Suggestion", "Short, playful practice at home will help: drawing lines and circles, cutting along thick lines with safety scissors, and singing the alphabet song together. A few minutes each day is enough."]] },
-  /* 6세 1년차: 입학설명회 자료 "Quiz & Test — 연차별 평가" 표 기준으로 Lesson Quiz는 2학기 9월부터 매주, Monthly Test는 9–11월 격월 · 12–2월 매월.
-     (실제 9월 ERP 리포트에는 퀴즈 칸이 없었다 → 원장 확인 필요.) 퀴즈 영역 구성(8문항)과 Monthly Test 만점은 다른 반 리포트를 보고 가정한 값이다. 한국어 문장만 확인된 항목은 한국어로만 둔다. */
+  /* 6세 1년차 2학기: 담임 기록(반별 구글 시트 "Quizzes/Tests" 탭, 2026-12-15 확인) 기준.
+     9–11월은 i-Spring 1A · 1B — Lesson Quiz · Vocabulary Quiz · Spell Check 모두 레슨별 8문항(총점만), Monthly Test는 11월에 한 번(100점 만점).
+     12월부터 CK English 2 — 퀴즈 10 · 10 · 14문항, Monthly Test 매월 20점. ERP 리포트에는 이 반의 퀴즈가 없다. 한국어 문장만 확인된 항목은 한국어로만 둔다. */
   "i6-1": { cls: "i6-1", label: "6세 1년차", std: [
       [0, "CK ESL", "Literacy Skills", "단모음과 장모음, 복합모음, 복합자음이 있는 단어를 읽는다."], [0, "CK ESL", "Writing Skills", "알파벳의 철자를 스스로 쓴다."],
       [0, "CK ESL", "Listening & Speaking Skills", "Recognizes target words when heard in a story."], [0, "CK ESL", "Listening & Speaking Skills", "Demonstrates understanding of the topic and responds with his/her own words or sentences."],
@@ -1218,13 +1219,11 @@ const G_DB = {
       ...G_ROBO,
       [0, "Society & Me", "", "Works and plays cooperatively with classmates."], [0, "Society & Me", "", "Demonstrates respect/consideration for self and others."],
       ...G_COMMON, ...G_RP],
-    quizMax: 8, quizCats: [["Word", 4], ["Sentence-level Reading", 2], ["Reading Comprehension", 2]],
-    testL: [["Vocabulary Listening", 3], ["Sentence Comprehension", 2], ["Dialogue Comprehension", 3], ["Short Passage Comprehension", 2]],
-    testR: [["Vocabulary Reading", 4], ["Grammar", 4], ["Short Passage Comprehension", 2]],
+    quizMax: 8,
     months: [
-      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMMMMMMMMMMMMMMMMEMM", quizC: [[3, 1, 1], [3, 2, 1], [4, 1, 2], [3, 2, 1]] },
-      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMEMMEMMMMMMEMMMMEMM", quizC: [[4, 2, 1], [3, 2, 2], [4, 1, 2], [4, 2, 1]], tL: [3, 2, 2, 1], tR: [3, 3, 1] },
-      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EMEMMEMMMMMMEEMMMEEM", quizC: [[4, 2, 2], [4, 2, 1], [4, 2, 2], [3, 2, 2]] }],
+      { m: "9월", period: "2026. 8. 26 ~ 9. 22", lv: "MMMMMMMMMMMMMMMMMEMM", ql: ["1A Lesson 2", "1A Lesson 3"], quiz: [7, 7] },
+      { m: "10월", period: "2026. 9. 23 ~ 10. 27", lv: "MMEMMEMMMMMMEMMMMEMM", ql: ["1A Lesson 4", "1A Lesson 5", "1A Lesson 6", "1B Lesson 1"], quiz: [7, 8, 7, 6] },
+      { m: "11월", period: "2026. 10. 28 ~ 11. 24", lv: "EMEMMEMMMMMMEEMMMEEM", ql: ["1B L2", "1B L3", "1B L4", "1B L5", "1B L6"], quiz: [7, 8, 8, 7, 8], tT: [85, 100], tNote: "i-Spring 1A · 1B를 마치고 보는 테스트" }],
     comment: [
       ["Progress", "Aga has adjusted well to the second semester. She reads short and long vowel words with growing confidence and writes the letters of the alphabet on her own. She volunteers to read aloud and joins class discussions with a smile."],
       ["Areas for Improvement", "Aga sometimes mixes up consonant blends when she reads quickly. She also needs a reminder to leave spaces between her words when she writes."],
@@ -1238,7 +1237,7 @@ const G_DB = {
       [0, "Society & Me", "", "Works and plays cooperatively with classmates."], [0, "Society & Me", "", "Demonstrates respect/consideration for self and others."],
       ...G_COMMON, ...G_RP],
     /* 6세 2년차: Lesson Quiz 영역별(실제 리포트 확인). Monthly Test는 "연차별 평가" 표 기준 3–5월 격월 · 6월부터 매월
-       (실제 9월 ERP 리포트에는 0/0으로 비어 있었다 → 원장 확인 필요. 만점은 7세 리포트를 보고 가정한 값). */
+       (담임 기록에는 6월부터 매월 20점 만점으로 있다. ERP 리포트에는 0/0으로 비어 있어 영역별 점수는 담임 기록에 없다 → 예시의 영역별 값은 가정). */
     quizMax: 14, quizCats: [["Word", 4], ["Reading Comprehension", 3], ["Grammar", 4], ["Spelling", 3]],
     testL: [["Vocabulary Listening", 3], ["Sentence Comprehension", 2], ["Dialogue Comprehension", 3], ["Short Passage Comprehension", 2]],
     testR: [["Vocabulary Reading", 4], ["Grammar", 4], ["Short Passage Comprehension", 2]],
@@ -1290,21 +1289,30 @@ const G_DB = {
       ["Areas for Improvement", "Aga sometimes loses points on grammar questions because she moves on without checking her answer. In writing, her supporting details do not always connect back to her main idea."],
       ["Suggestion", "Before handing in her work, Aga can reread each sentence once and check capital letters, periods, and verb forms. When she writes at home, ask her to explain how each detail supports her topic sentence. Reading a short book aloud every day will keep her fluency strong."]] }
 };
-/* Monthly Report에 없는 평가(2026-12-15 원장 요청으로 추가). 시기는 입학설명회 자료 "Quiz & Test — 연차별 평가" 표를 따른다.
-   결과 형식(주간 퀴즈 10문항, Star Reading의 GE 표시)은 실제 자료를 받기 전의 가정이며 값은 모두 가상이다. 등수 · 백분위처럼 다른 아이와 견주는 값은 넣지 않는다.
-   wk: 달마다 [Vocabulary Quiz 4주, Spell Check 4주] (null = 미응시), sr: Star Reading [시기, GE] — 9월 화면에는 앞의 2회, 11월 화면에는 3회를 보여 준다. */
+/* Monthly Report에 없는 평가(2026-12-15 원장 요청으로 추가). 형식은 담임 기록(반별 구글 시트 "Quizzes/Tests" 탭)을 따른다:
+   Vocabulary Quiz · Spell Check는 CK ESL 레슨마다 한 번(6세 1년차 9–11월은 8문항, 그 밖에는 10문항),
+   Wonders는 i6-2 · i7-2가 주차별 Word Test(12문항)와 석 달마다 Unit Test(40점, i7-2), i7-3이 매달 Vocabulary Test(Shared 15 · Paired 7)와 Genre Study Assessment(20점).
+   Star Reading은 르네상스 사이트에서 가져올 값(GE 표시는 가정). 값은 모두 가상이며, 등수 · 백분위처럼 다른 아이와 견주는 값은 넣지 않는다.
+   lq: 달마다 [Vocabulary Quiz, Spell Check] (null = 미응시), wd: 달마다 Wonders 기록 [이름, 점수, 만점], sr: Star Reading [시기, GE]. */
 const G_EXTRA = {
   "i5": { ach: true },
-  "i6-1": { ach: true, wkMax: 10, wk: [[[7, 8, 8, 9], [6, 7, 8, 8]], [[8, 9, 9, null], [8, 8, 9, 9]], [[9, 9, 10, 9], [8, 9, 9, 10]]] },
-  "i6-2": { ach: true, wkMax: 10, wk: [[[8, 9, 8, 9], [7, 8, 8, 9]], [[9, 9, null, 10], [8, 9, 9, 9]], [[10, 9, 10, 10], [9, 9, 10, 9]]], sr: [["2026년 7월", 1.5], ["2026년 9월", 1.7], ["2026년 11월", 1.9]] },
-  "i7-2": { ach: true, wkMax: 10, wk: [[[8, 9, 9, 8], [8, 8, 9, 9]], [[9, 9, 10, 9], [9, 8, 9, 10]], [[9, 10, 10, 10], [9, 10, 9, 10]]], sr: [["2026년 7월", 2.1], ["2026년 9월", 2.3], ["2026년 11월", 2.6]] },
-  "i7-3": { ach: true, wkMax: 10, wk: [[[9, 8, 9, 9], [8, 9, 8, 9]], [[9, 9, null, 10], [9, 9, 9, 8]], [[10, 9, 10, 9], [9, 10, 9, 10]]], sr: [["2026년 7월", 3.0], ["2026년 9월", 3.2], ["2026년 11월", 3.5]] } };
-function gradeExtra() {
+  "i6-1": { ach: true, lqMax: 8, lq: [[[7, 6], [6, 5]], [[7, 8, 8, 8], [6, 7, 7, null]], [[8, 7, 8, 8, 7], [7, 7, 8, 6, 8]]] },
+  "i6-2": { ach: true, lqMax: 10, lq: [[[8, 9, 8, 9], [7, 8, 8, 9]], [[9, 9, null, 10], [8, 9, 9, 9]], [[10, 9, 10, 10], [9, 9, 10, 9]]],
+    wd: [[["Word Test · Week 1", 10, 12]], [["Word Test · Week 2", 11, 12], ["Word Test · Week 3", 9, 12]], [["Word Test · Week 4", 11, 12], ["Word Test · Week 5", 12, 12]]],
+    sr: [["2026년 7월", 1.5], ["2026년 9월", 1.7], ["2026년 11월", 1.9]] },
+  "i7-2": { ach: true, lqMax: 10, lq: [[[8, 9, 9, 8], [8, 8, 9, 9]], [[9, 9, 10, 9], [9, 8, 9, 10]], [[9, 10, 10, 10], [9, 10, 9, 10]]],
+    wd: [[["Word Test · Week 1", 10, 12]], [["Word Test · Week 2", 10, 12], ["Word Test · Week 3", 11, 12]], [["Word Test · Week 4", 11, 12], ["Word Test · Week 5", 12, 12], ["Unit Test", 36, 40]]],
+    sr: [["2026년 7월", 2.1], ["2026년 9월", 2.3], ["2026년 11월", 2.6]] },
+  "i7-3": { ach: true, lqMax: 10, lq: [[[9, 8, 9, 9], [8, 9, 8, 9]], [[9, 9, null, 10], [9, 9, 9, 8]], [[10, 9, 10, 9], [9, 10, 9, 10]]],
+    wd: [[["Vocabulary Test · Shared Reading", 13, 15], ["Vocabulary Test · Paired Reading", 6, 7], ["Genre Study Assessment", 18, 20]], [["Vocabulary Test · Shared Reading", 14, 15], ["Vocabulary Test · Paired Reading", 7, 7], ["Genre Study Assessment", 19, 20]], [["Vocabulary Test · Shared Reading", 15, 15], ["Vocabulary Test · Paired Reading", 7, 7], ["Genre Study Assessment", 19, 20]]],
+    sr: [["2026년 7월", 3.0], ["2026년 9월", 3.2], ["2026년 11월", 3.5]] } };
+function gradeExtra(d, mo) {
   const x = G_EXTRA[gAge]; if (!x) return ""; let h = "";
   const bar = (v, max) => `<div class="sbar"><i style="width:${v == null ? 0 : Math.round(v / max * 100)}%"></i></div>`;
-  if (x.wk) { const w = x.wk[gMon];
-    const part = (title, sub, vals) => `<div class="srows"><div class="srow-h"><span lang="en">${title}</span><small>${sub}</small></div>${vals.map((v, i) => `<div class="srow"><span>${i + 1}주</span>${bar(v, x.wkMax)}<b>${v == null ? "미응시" : v + "/" + x.wkMax}</b></div>`).join("")}</div>`;
-    h += `<div class="gscore"><div class="gs-top"><div><h3>주간 퀴즈</h3><div class="gper">매주 보는 단어 · 철자 확인 · 회당 ${x.wkMax}문항</div></div></div>${part("Vocabulary Quiz", "이번 주 단어의 뜻", w[0])}${part("Spell Check", "이번 주 단어의 철자", w[1])}</div>`; }
+  if (x.lq) { const w = x.lq[gMon];
+    const part = (title, sub, vals) => `<div class="srows"><div class="srow-h"><span lang="en">${title}</span><small>${sub}</small></div>${vals.map((v, i) => `<div class="srow"><span lang="en">${esc(mo.ql ? mo.ql[i] : "Lesson " + (i + 1))}</span>${bar(v, x.lqMax)}<b>${v == null ? "미응시" : v + "/" + x.lqMax}</b></div>`).join("")}</div>`;
+    h += `<div class="gscore"><div class="gs-top"><div><h3>레슨별 단어 · 철자 퀴즈</h3><div class="gper">CK ESL 레슨마다 한 번 · 회당 ${x.lqMax}문항</div></div></div>${part("Vocabulary Quiz", "레슨 단어의 뜻", w[0])}${part("Spell Check", "레슨 단어의 철자", w[1])}</div>`; }
+  if (x.wd) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Wonders</h3><div class="gper">Language Arts 단어 · 단원 확인</div></div></div><div class="srows">${x.wd[gMon].map(r => `<div class="srow wide"><span lang="en">${esc(r[0])}</span>${bar(r[1], r[2])}<b>${r[1]}/${r[2]}</b></div>`).join("")}</div></div>`;
   if (x.sr) { const t = x.sr.slice(0, gMon >= 2 ? 3 : 2), last = t[t.length - 1], prev = t[t.length - 2], up = Math.round((last[1] - prev[1]) * 10) / 10;
     h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Renaissance Star Reading</h3><div class="gper">2개월마다 보는 읽기 수준 진단 · 최근 ${esc(last[0])}</div></div><div class="gs-num"><b>${last[1].toFixed(1)}</b><span>GE</span></div></div>
       <div class="srows"><div class="srow-h"><span>지난 진단 기록</span><small>${up > 0 ? `지난번보다 ${up.toFixed(1)} 올랐습니다` : ""}</small></div>${t.map(r => `<div class="srow"><span>${esc(r[0])}</span>${bar(r[1], 5)}<b>${r[1].toFixed(1)}</b></div>`).join("")}</div>
@@ -1373,13 +1381,14 @@ function gradeScores(d, mo) {
   const done = tot.filter(x => x != null), got = gsum(done), max = done.length * d.quizMax;
   const bar = (v, max) => `<div class="sbar"><i style="width:${v == null ? 0 : Math.round(v / max * 100)}%"></i></div>`;
   let h = `<div class="gscore"><div class="gs-top"><div><h3 lang="en">CK ESL Lesson Quiz</h3><div class="gper">이번 달 응시한 ${done.length}회 · 회당 ${d.quizMax}문항</div></div></div>
-    <div class="qcols">${tot.map((v, i) => `<div class="qcol"><div class="qbar"><i style="height:${v == null ? 0 : Math.round(v / d.quizMax * 100)}%"></i></div><b>${v == null ? "미응시" : v + "/" + d.quizMax}</b><span lang="en">Lesson ${i + 1}</span></div>`).join("")}</div>`;
+    <div class="qcols" style="grid-template-columns:repeat(${tot.length},minmax(0,1fr))">${tot.map((v, i) => `<div class="qcol"><div class="qbar"><i style="height:${v == null ? 0 : Math.round(v / d.quizMax * 100)}%"></i></div><b>${v == null ? "미응시" : v + "/" + d.quizMax}</b><span lang="en">${esc(mo.ql ? mo.ql[i] : "Lesson " + (i + 1))}</span></div>`).join("")}</div>`;
   if (d.quizCats && mo.quizC) { const done = mo.quizC.filter(Boolean);
     h += `<div class="srows"><div class="srow-h">영역별 (응시한 ${done.length}회 합계)</div>${d.quizCats.map((c, i) => { const got = gsum(done.map(l => l[i])), max = c[1] * done.length; return `<div class="srow"><span lang="en">${esc(c[0])}</span>${bar(got, max)}<b>${got}/${max}</b></div>`; }).join("")}</div>`; }
   h += `</div>`;
   if (mo.tL) { const L = gsum(mo.tL), R = gsum(mo.tR), LM = gsum(d.testL.map(x => x[1])), RM = gsum(d.testR.map(x => x[1]));
     const part = (title, defs, vals, got, max, cls) => `<div class="srows ${cls}"><div class="srow-h"><span lang="en">${title}</span><b>${got}/${max}</b></div>${defs.map((c, i) => `<div class="srow"><span lang="en">${esc(c[0])}</span>${bar(vals[i], c[1])}<b>${vals[i]}/${c[1]}</b></div>`).join("")}</div>`;
     h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Monthly Test</h3><div class="gper">Listening ${LM}문항 · Reading ${RM}문항</div></div><div class="gs-num"><b>${L + R}</b><span>/ ${LM + RM}</span></div></div>${part("Listening", d.testL, mo.tL, L, LM, "tl")}${part("Reading", d.testR, mo.tR, R, RM, "tr")}</div>`; }
+  else if (mo.tT) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Monthly Test</h3><div class="gper">${esc(mo.tNote || "")}</div></div><div class="gs-num"><b>${mo.tT[0]}</b><span>/ ${mo.tT[1]}</span></div></div></div>`;
   return h;
 }
 /* 영어 네 영역: CK ESL 평가 문장의 분류 표시([Reading Skills] 등)와 퀴즈 · 테스트의 영역 점수를 한 줄씩 모아 보여 준다. */
@@ -1416,7 +1425,7 @@ function renderGrade() {
       <div><h5>이번 달 잘한 것</h5>${good.length ? `<ul>${good.map(li).join("")}</ul>` : ""}${tc(0)}</div>
       <div class="pk"><h5>더 키워 갈 부분</h5>${need.length ? `<ul>${need.map(li).join("")}</ul>` : ""}${tc(1)}</div>
       <div><h5>집에서 함께 연습하면 좋은 것</h5>${tc(2)}</div></div>` +
-    gradeScores(d, mo) + gradeExtra() + gradeSkills(d, mo, items) +
+    gradeScores(d, mo) + gradeExtra(d, mo) + gradeSkills(d, mo, items) +
     `<p class="sec" style="margin-top:4px">과목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>
     <div class="gsum"><div class="gper">평가 항목 ${n}개${prevLv ? ` · 지난달보다 오른 항목 ${ups.length}개` : ""}</div>
       <div class="gbar" role="img" aria-label="Exceeds ${nE}개, Meets ${nM}개, Needs improvement ${nN}개"><i class="ex" style="width:${nE / n * 100}%"></i><i class="me" style="width:${nM / n * 100}%"></i><i class="ni" style="width:${nN / n * 100}%"></i></div>
