@@ -147,7 +147,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .ghi .up{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--blue);background:var(--surface);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .ghi .ph{border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.55}
 .ghi .none{font-size:13.5px;color:var(--muted)}
-.srow.wide{grid-template-columns:170px minmax(0,1fr) 44px}.qcol span{white-space:nowrap}.skv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;font-size:13.5px}.skv small{font-family:var(--en);font-size:11.5px;color:var(--muted);margin-left:4px}.skv b{font-family:var(--en);font-size:14px;white-space:nowrap}.srow-h small{font-weight:400;font-size:12px;color:var(--muted)}.gscore>.gnote{margin-top:10px}
+.srow.wide{grid-template-columns:170px minmax(0,1fr) 44px}.qcol span{white-space:nowrap}.sdom{display:grid;grid-template-columns:minmax(0,1fr) 54px 26px 78px;gap:8px;align-items:center;padding:6px 0;font-size:13px;line-height:1.35}.sdom small{display:block;font-family:var(--en);font-size:10.5px;color:var(--muted);line-height:1.3}.sdom b{font-family:var(--en);text-align:right}
+.sdom em{font-style:normal;font-family:var(--en);font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 0;text-align:center}.sdom em.ex{background:var(--blue);color:#fff}.sdom em.me{border:1.5px solid var(--blue);color:var(--blue)}.sdom em.ni{border:1.5px solid #D6336C;color:#B02A5B;background:#FCEBF1}
+.srline{display:block;width:100%;height:auto;margin-top:4px}.srline polyline{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}.srline circle{fill:var(--blue);stroke:var(--paper);stroke-width:2}.srline text{text-anchor:middle;font-family:var(--en)}.srline text.v{font-size:12px;font-weight:700;fill:var(--ink)}.srline text.d{font-size:10.5px;fill:var(--muted)}
+.skv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;font-size:13.5px}.skv small{font-family:var(--en);font-size:11.5px;color:var(--muted);margin-left:4px}.skv b{font-family:var(--en);font-size:14px;white-space:nowrap}.srow-h small{font-weight:400;font-size:12px;color:var(--muted)}.gscore>.gnote{margin-top:10px}
 .grow small.gen,.ghi li small.gen{display:block;margin-top:1px;font-family:var(--en);font-size:11.5px;line-height:1.45;color:var(--muted)}
 .ghi ul+.gtc{margin-top:10px}.gtc{background:var(--surface);border-radius:8px;padding:10px 12px}.gtc b{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
 .gtc p{margin:0;font-family:var(--en);font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.gtc.open p{display:block}
@@ -1293,20 +1296,22 @@ const G_DB = {
 /* Monthly Report에 없는 평가(2026-12-15 원장 요청으로 추가). 형식은 담임 기록(반별 구글 시트 "Quizzes/Tests" 탭)을 따른다:
    Vocabulary Quiz · Spell Check는 CK ESL 레슨마다 한 번(6세 1년차 9–11월은 8문항, 그 밖에는 10문항),
    Wonders는 i6-2 · i7-2가 주차별 Word Test(12문항)와 석 달마다 Unit Test(40점, i7-2), i7-3이 매달 Vocabulary Test(Shared 15 · Paired 7)와 Genre Study Assessment(20점).
-   Star Reading은 르네상스 사이트의 Star Summary Report 형식(2026-12-15 확인: Test Date, SS, GE, IRL, ZPD. 같은 표의 Rank by SS · PR · NCE는 다른 아이와 견주는 값이라 쓰지 않는다). 값은 모두 가상이며, 등수 · 백분위처럼 다른 아이와 견주는 값은 넣지 않는다.
+   Star Reading은 르네상스의 두 보고서를 따른다(2026-12-15 확인, 원장 지정): Star Family Report(환산 점수 600–1400, GE에 해당하는 설명, Domain Scores, ZPD)와 Star Student Progress Monitoring Report(진단일별 환산 점수 변화). 백분위 · SGP · 순위, 미국 학교용 개입 등급(Urgent Intervention 등)은 쓰지 않는다. 값은 모두 가상이며, 등수 · 백분위처럼 다른 아이와 견주는 값은 넣지 않는다.
    lq: 달마다 [Vocabulary Quiz, Spell Check] (null = 미응시), wd: 달마다 Wonders 기록 [이름, 점수, 만점], sr: Star Reading [진단일, SS, GE, IRL, ZPD]. */
+/* Star Family Report의 Domain Scores(0–100, 그 학년 수준의 숙달도 추정. Beginning 0–59 / Developing 60–79 / Secure 80–100). */
+const SR_DOM = [["문학 · 내용과 생각 이해", "Literature: Comprehension of Elements and Ideas"], ["문학 · 구조와 장르, 표현", "Literature: Structure, Genre, and Author's Craft"], ["어휘", "Vocabulary Development"], ["정보 글 · 정보와 생각 이해", "Informational Text: Comprehension of Information and Ideas"], ["읽기 기초", "Foundations for Reading"]];
 const G_EXTRA = {
   "i5": { ach: true },
   "i6-1": { ach: true, lqMax: 8, lq: [[[7, 6], [6, 5]], [[7, 8, 8, 8], [6, 7, 7, null]], [[8, 7, 8, 8, 7], [7, 7, 8, 6, 8]]] },
   "i6-2": { ach: true, lqMax: 10, lq: [[[8, 9, 8, 9], [7, 8, 8, 9]], [[9, 9, null, 10], [8, 9, 9, 9]], [[10, 9, 10, 10], [9, 9, 10, 9]]],
     wd: [[["Word Test · Week 1", 10, 12]], [["Word Test · Week 2", 11, 12], ["Word Test · Week 3", 9, 12]], [["Word Test · Week 4", 11, 12], ["Word Test · Week 5", 12, 12]]],
-    sr: [["2026. 4. 28", 787, 1.1, "PP", "1.1 – 2.1"], ["2026. 6. 25", 801, 1.3, "PP", "1.3 – 2.3"], ["2026. 8. 27", 825, 1.6, "PP", "1.6 – 2.6"], ["2026. 10. 23", 853, 1.9, "P", "1.9 – 2.9"]] },
+    sr: [["2026. 4. 28", 787, 1.1, "PP", "1.1 – 2.1"], ["2026. 6. 25", 801, 1.3, "PP", "1.3 – 2.3"], ["2026. 8. 27", 825, 1.6, "PP", "1.6 – 2.6"], ["2026. 10. 23", 853, 1.9, "P", "1.9 – 2.9"]], srDom: [[84, 80, 88, 82, 79], [88, 84, 90, 86, 83]] },
   "i7-2": { ach: true, lqMax: 10, lq: [[[8, 9, 9, 8], [8, 8, 9, 9]], [[9, 9, 10, 9], [9, 8, 9, 10]], [[9, 10, 10, 10], [9, 10, 9, 10]]],
     wd: [[["Word Test · Week 1", 10, 12]], [["Word Test · Week 2", 10, 12], ["Word Test · Week 3", 11, 12]], [["Word Test · Week 4", 11, 12], ["Word Test · Week 5", 12, 12], ["Unit Test", 36, 40]]],
-    sr: [["2026. 4. 28", 861, 2.0, "1.4", "2.0 – 3.0"], ["2026. 6. 25", 868, 2.1, "1.5", "2.1 – 3.1"], ["2026. 8. 27", 882, 2.3, "1.9", "2.2 – 3.2"], ["2026. 10. 23", 903, 2.6, "2.2", "2.4 – 3.4"]] },
+    sr: [["2026. 4. 28", 861, 2.0, "1.4", "2.0 – 3.0"], ["2026. 6. 25", 868, 2.1, "1.5", "2.1 – 3.1"], ["2026. 8. 27", 882, 2.3, "1.9", "2.2 – 3.2"], ["2026. 10. 23", 903, 2.6, "2.2", "2.4 – 3.4"]], srDom: [[86, 82, 89, 85, 84], [90, 86, 91, 88, 87]] },
   "i7-3": { ach: true, lqMax: 10, lq: [[[9, 8, 9, 9], [8, 9, 8, 9]], [[9, 9, null, 10], [9, 9, 9, 8]], [[10, 9, 10, 9], [9, 10, 9, 10]]],
     wd: [[["Vocabulary Test · Shared Reading", 13, 15], ["Vocabulary Test · Paired Reading", 6, 7], ["Genre Study Assessment", 18, 20]], [["Vocabulary Test · Shared Reading", 14, 15], ["Vocabulary Test · Paired Reading", 7, 7], ["Genre Study Assessment", 19, 20]], [["Vocabulary Test · Shared Reading", 15, 15], ["Vocabulary Test · Paired Reading", 7, 7], ["Genre Study Assessment", 19, 20]]],
-    sr: [["2026. 4. 28", 917, 2.8, "2.4", "2.5 – 3.5"], ["2026. 6. 25", 931, 3.0, "2.6", "2.6 – 3.6"], ["2026. 8. 27", 945, 3.2, "2.9", "2.7 – 3.8"], ["2026. 10. 23", 965, 3.5, "3.2", "2.8 – 4.0"]] } };
+    sr: [["2026. 4. 28", 917, 2.8, "2.4", "2.5 – 3.5"], ["2026. 6. 25", 931, 3.0, "2.6", "2.6 – 3.6"], ["2026. 8. 27", 945, 3.2, "2.9", "2.7 – 3.8"], ["2026. 10. 23", 965, 3.5, "3.2", "2.8 – 4.0"]], srDom: [[91, 88, 93, 90, 88], [94, 91, 95, 92, 90]] } };
 function gradeExtra(d, mo) {
   const x = G_EXTRA[gAge]; if (!x) return ""; let h = "";
   const bar = (v, max) => `<div class="sbar"><i style="width:${v == null ? 0 : Math.round(v / max * 100)}%"></i></div>`;
@@ -1314,15 +1319,19 @@ function gradeExtra(d, mo) {
     const part = (title, sub, vals) => `<div class="srows"><div class="srow-h"><span lang="en">${title}</span><small>${sub}</small></div>${vals.map((v, i) => `<div class="srow"><span lang="en">${esc(mo.ql ? mo.ql[i] : "Lesson " + (i + 1))}</span>${bar(v, x.lqMax)}<b>${v == null ? "미응시" : v + "/" + x.lqMax}</b></div>`).join("")}</div>`;
     h += `<div class="gscore"><div class="gs-top"><div><h3>레슨별 단어 · 철자 퀴즈</h3><div class="gper">CK ESL 레슨마다 한 번 · 회당 ${x.lqMax}문항</div></div></div>${part("Vocabulary Quiz", "레슨 단어의 뜻", w[0])}${part("Spell Check", "레슨 단어의 철자", w[1])}</div>`; }
   if (x.wd) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Wonders</h3><div class="gper">Language Arts 단어 · 단원 확인</div></div></div><div class="srows">${x.wd[gMon].map(r => `<div class="srow wide"><span lang="en">${esc(r[0])}</span>${bar(r[1], r[2])}<b>${r[1]}/${r[2]}</b></div>`).join("")}</div></div>`;
-  if (x.sr) { const t = x.sr.slice(0, gMon >= 1 ? 4 : 3), last = t[t.length - 1], prev = t[t.length - 2], up = Math.round((last[2] - prev[2]) * 10) / 10;
-    const irl = v => v === "PP" ? "PP (Pre-Primer)" : v === "P" ? "P (Primer)" : v;
+  if (x.sr) { const t = x.sr.slice(0, gMon >= 1 ? 4 : 3), last = t[t.length - 1], prev = t[t.length - 2], up = last[1] - prev[1];
+    const dom = x.srDom ? x.srDom[gMon >= 1 ? 1 : 0] : null, lvl = v => v >= 80 ? ["ex", "Secure"] : v >= 60 ? ["me", "Developing"] : ["ni", "Beginning"];
+    /* 진단일별 환산 점수: 점 4개짜리 꺾은선(막대는 0에서 시작하지 않으면 크기를 잘못 읽게 되어 쓰지 않는다) */
+    const W = 320, H = 96, lo = Math.min(...t.map(r => r[1])) - 12, hi = Math.max(...t.map(r => r[1])) + 12;
+    const px = i => 28 + i * (W - 56) / (t.length - 1), py = v => 18 + (H - 44) * (1 - (v - lo) / (hi - lo));
+    const line = `<svg class="srline" viewBox="0 0 ${W} ${H}" role="img" aria-label="진단일별 환산 점수: ${t.map(r => r[0] + " " + r[1]).join(", ")}"><polyline points="${t.map((r, i) => px(i) + "," + py(r[1])).join(" ")}"/>${t.map((r, i) => `<circle cx="${px(i)}" cy="${py(r[1])}" r="4.5"/><text class="v" x="${px(i)}" y="${py(r[1]) - 9}">${r[1]}</text><text class="d" x="${px(i)}" y="${H - 4}">${esc(r[0].replace(/^\d+\. /, "").replace(". ", "/"))}</text>`).join("")}</svg>`;
     h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Renaissance Star Reading</h3><div class="gper">2개월마다 보는 읽기 수준 진단 · 최근 ${esc(last[0])}</div></div><div class="gs-num"><b>${last[2].toFixed(1)}</b><span>GE</span></div></div>
       <div class="srows"><div class="srow-h"><span>이번 진단 결과</span></div>
-        <div class="skv"><span>권장 독서 범위 <small lang="en">ZPD</small></span><b>${esc(last[4])}</b></div>
-        <div class="skv"><span>지도 읽기 수준 <small lang="en">IRL</small></span><b lang="en">${esc(irl(last[3]))}</b></div>
-        <div class="skv"><span>환산 점수 <small lang="en">Scaled Score</small></span><b>${last[1]}</b></div></div>
-      <div class="srows"><div class="srow-h"><span>지난 진단 기록 <small lang="en">GE</small></span><small>${up > 0 ? `지난번보다 ${up.toFixed(1)} 올랐습니다` : ""}</small></div>${t.map(r => `<div class="srow"><span>${esc(r[0])}</span>${bar(r[2], 5)}<b>${r[2].toFixed(1)}</b></div>`).join("")}</div>
-      <div class="gnote">GE(Grade Equivalent)는 미국 학년 기준의 읽기 수준입니다. ${last[2].toFixed(1)}은 미국 ${Math.floor(last[2])}학년 ${Math.round(last[2] * 10) % 10}개월 수준이라는 뜻입니다. 권장 독서 범위(ZPD)는 아이가 혼자 읽으며 실력이 자라는 책 수준으로, AR 책을 고를 때 Book Level이 이 범위에 드는 책을 고르시면 됩니다.</div></div>`; }
+        <div class="skv"><span>환산 점수 <small lang="en">Scaled Score · 600–1400</small></span><b>${last[1]}</b></div>
+        <div class="skv"><span>권장 독서 범위 <small lang="en">ZPD</small></span><b>${esc(last[4])}</b></div></div>
+      ${dom ? `<div class="srows"><div class="srow-h"><span>영역별 숙달도 <small lang="en">Domain Scores</small></span><small>100점 기준</small></div>${SR_DOM.map((d2, i) => `<div class="sdom"><span>${d2[0]}<small lang="en">${esc(d2[1])}</small></span><div class="sbar"><i style="width:${dom[i]}%"></i></div><b>${dom[i]}</b><em class="${lvl(dom[i])[0]}" lang="en">${lvl(dom[i])[1]}</em></div>`).join("")}</div>` : ""}
+      <div class="srows"><div class="srow-h"><span>환산 점수 변화</span><small>${up > 0 ? `지난번보다 ${up}점 올랐습니다` : ""}</small></div>${line}</div>
+      <div class="gnote">GE(Grade Equivalent) ${last[2].toFixed(1)}은 미국 ${Math.floor(last[2])}학년 ${Math.round(last[2] * 10) % 10}개월을 마친 아이의 평균 점수와 비슷하다는 뜻입니다. 영역별 숙달도는 Secure(80 이상), Developing(60–79), Beginning(59 이하)으로 나뉩니다. 권장 독서 범위(ZPD)는 어렵지 않으면서 실력이 자라는 책 수준입니다. arbookfind.com에서 이 범위의 Book Level로 책을 찾으실 수 있습니다.</div></div>`; }
   if (x.ach) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Achievement Test</h3><div class="gper">학기말 성취도 평가</div></div></div><div class="gnote">학기말에 진행합니다. 결과가 나오면 이곳에 표시됩니다.</div></div>`;
   return h;
 }
