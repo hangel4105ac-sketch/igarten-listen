@@ -147,6 +147,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .ghi .up{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--blue);background:var(--surface);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .ghi .ph{border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.55}
 .ghi .none{font-size:13.5px;color:var(--muted)}
+.ghi ul+.gtc{margin-top:10px}.gtc{background:var(--surface);border-radius:8px;padding:10px 12px}.gtc b{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.gtc p{margin:0;font-family:var(--en);font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.gtc.open p{display:block}
+.gtc .gmore{margin-top:6px;border:0;background:none;padding:4px 0;min-height:32px;font:inherit;font-size:12.5px;font-weight:700;color:var(--blue);cursor:pointer}
 .gmean{display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.55}.gmean div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
 .gmean em{font-style:normal;font-family:var(--en);font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;min-width:64px;text-align:center}
 .gmean .ex{background:var(--blue);color:#fff}.gmean .me{border:1.5px solid var(--blue);color:var(--blue);padding:1.5px 8.5px}.gmean .ni{border:1.5px solid #D6336C;color:#B02A5B;background:#FCEBF1;padding:1.5px 8.5px}
@@ -1292,15 +1295,16 @@ function renderGrade() {
   const prevLv = gMon > 0 ? d.months[gMon - 1].lv : null; items.forEach((it, i) => { it.up = !!prevLv && GRADE_PT[it.lv] > GRADE_PT[prevLv.charAt(i)]; });
   const ups = items.filter(i => i.up), good = [...items.filter(i => i.up && i.lv === "E"), ...items.filter(i => !i.up && i.lv === "E")].slice(0, 3);
   const row = i => `<div class="grow"><span>${i.tag ? `<small lang="en">${esc(i.tag)}</small>` : ""}${esc(i.text)}</span><span class="gr"><em class="${GRADE_LV[i.lv][0]}" title="${GRADE_LV[i.lv][1]}">${GRADE_LV[i.lv][2]}</em>${i.up ? `<span class="gup">지난달보다 오름</span>` : ""}</span></div>`;
+  /* 맨 위 카드는 ERP 월별 평가표에 있는 것만으로 만든다: 등급이 매겨진 평가 항목 + 담임 코멘트 세 칸(Progress / Areas for Improvement / Suggestion). */
+  const tc = k => { const c = d.comment[k]; return c ? `<div class="gtc"><b lang="en">담임 선생님 · ${esc(c[0])}</b><p lang="en">${esc(c[1])}</p><button type="button" class="gmore" aria-expanded="false">전체 보기</button></div>` : ""; };
   const li = i => `<li><small lang="en">${esc(i.subj)}${i.tag ? " · " + esc(i.tag) : ""}</small><span lang="en">${esc(i.text)}</span>${i.up ? `<span class="up">지난달보다 오름</span>` : ""}</li>`;
   el.innerHTML = `<div class="gpick"><div class="pmode p3" id="g-age" role="group" aria-label="연령 예시 선택">${[5, 6, 7].map(a => `<button type="button" data-a="${a}" aria-pressed="${a === gAge}">${a}세 예시</button>`).join("")}</div>
       <div class="weeks" id="g-mon" role="group" aria-label="월 선택">${d.months.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === gMon}">${x.m}</button>`).join("")}</div></div>
     <div class="ghi"><div><h3>${esc(mo.m)} 월별 평가 <small lang="en">${esc(d.cls)}</small></h3><div class="gper">${esc(mo.period)}</div></div>
-      <div><h5>이번 달 잘한 것</h5>${good.length ? `<ul>${good.map(li).join("")}</ul>` : `<div class="none">이번 달에는 기대 수준에 맞게 고르게 배우고 있습니다.</div>`}</div>
-      <div class="pk"><h5>집에서 함께 연습하면 좋은 것</h5>${need.length ? `<ul>${need.map(li).join("")}</ul>` : `<div class="none">이번 달에는 따로 없습니다.</div>`}</div>
-      <div><h5>다음 달에 배울 것</h5><div class="ph">담임 선생님이 다음 달 학습 내용을 두세 줄로 적는 칸입니다. 예시 화면이라 비워 두었습니다.</div></div></div>` +
+      <div><h5>이번 달 잘한 것</h5>${good.length ? `<ul>${good.map(li).join("")}</ul>` : ""}${tc(0)}</div>
+      <div class="pk"><h5>더 키워 갈 부분</h5>${need.length ? `<ul>${need.map(li).join("")}</ul>` : ""}${tc(1)}</div>
+      <div><h5>집에서 함께 연습하면 좋은 것</h5>${tc(2)}</div></div>` +
     gradeScores(d, mo) + gradeSkills(d, mo, items) +
-    `<div class="gcom"><h3>담임 선생님 코멘트</h3>${d.comment.map(c => `<div><h5>${esc(c[0])}</h5><p lang="en">${esc(c[1])}</p></div>`).join("")}</div>` +
     `<p class="sec" style="margin-top:4px">과목별 평가 <small style="font-weight:400;color:var(--muted)">눌러서 펼쳐 보기</small></p>
     <div class="gsum"><div class="gper">평가 항목 ${n}개${prevLv ? ` · 지난달보다 오른 항목 ${ups.length}개` : ""}</div>
       <div class="gbar" role="img" aria-label="Exceeds ${nE}개, Meets ${nM}개, Needs improvement ${nN}개"><i class="ex" style="width:${nE / n * 100}%"></i><i class="me" style="width:${nM / n * 100}%"></i><i class="ni" style="width:${nN / n * 100}%"></i></div>
@@ -1308,7 +1312,9 @@ function renderGrade() {
     [...new Set(items.map(i => i.subj))].sort((x, y) => G_SUBJ.indexOf(x) - G_SUBJ.indexOf(y)).map(u => { const it = items.filter(i => i.subj === u);
       return `<details class="gsec"><summary><h4 lang="en">${esc(u)}</h4><span>${it.length}개 항목</span></summary><div class="gsub">${it.map(row).join("")}</div></details>`; }).join("") +
     (G_MISS[gAge] ? `<div class="gmiss"><b>이번 달 평가표에 없는 과목</b><span lang="en">${G_MISS[gAge].map(x => `<i>${esc(x)}</i>`).join(" · ")}</span><p>수업은 진행하고 있으며, 이 과목들의 평가를 어떻게 안내드릴지는 정하는 중입니다. (예시 문구 · 확정 필요)</p></div>` : "");
+  el.querySelectorAll(".gtc").forEach(t => { const p = t.querySelector("p"); if (p.scrollHeight <= p.clientHeight + 2) t.querySelector(".gmore").hidden = true; });
 }
+document.addEventListener("click", e => { const g = e.target.closest(".gmore"); if (g) { const o = g.parentNode.classList.toggle("open"); g.textContent = o ? "접기" : "전체 보기"; g.setAttribute("aria-expanded", o); } });
 document.addEventListener("click", e => { const a = e.target.closest("#g-age button"), m = e.target.closest("#g-mon button"); if (a) { gAge = Number(a.dataset.a); gMon = 2; renderGrade(); } else if (m) { gMon = Number(m.dataset.i); renderGrade(); } });
 /* 독서 기록(iGround Reading Award) 예시. 기준은 '2027 재원생 간담회' 슬라이드 68: 캐릭터 뱃지 3년 누적(100·200·300·400·600·800·1,000권), 메달은 매년 3월~다음 해 2월(동 200 · 은 350 · 금 500). 권수는 가상의 값. 실제 운영 때는 종이책(Book Report, 담임 확인) + e-Library(본사 ERP) + BOOKR Class(LMS 내보내기)를 서버에서 더해 받는다. */
 const AWARD_SAMPLE = { asOf: "2027. 6. 30 기준", paper: 41, elib: 96, bookr: 58, yearLabel: "2027년 3월 ~ 2028년 2월" };
