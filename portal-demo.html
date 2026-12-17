@@ -688,10 +688,9 @@ function buildDays(data) {
       const periods = [];
       (w.periods || []).forEach((p, n) => {
         const subj = String((p[0] || [])[i] || "").trim();
-        const lines = String((p[1] || [])[i] || "").split("\n").map(x => x.trim()).filter(Boolean);
+        const lines = String((p[1] || [])[i] || "").split("\n").map(x => x.replace(/\s*\(\s*\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}\s*\)/g, "").trim()).filter(Boolean);
         if (!subj && !lines.length) return;
-        const tm = lines.join(" ").match(TIME_RE);
-        periods.push({ n: n + 1, subj, lines, time: tm ? tm[1].replace(/\s/g, "") : "" });
+        periods.push({ n: n + 1, subj, lines, time: "" });
       });
       out.push({
         iso: yr + "-" + String(mo).padStart(2, "0") + "-" + String(dd).padStart(2, "0"),
