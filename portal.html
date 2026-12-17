@@ -1461,7 +1461,7 @@ function renderGrade() {
       <div class="weeks" id="g-mon" role="group" aria-label="월 선택">${d.months.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === gMon}">${x.m}</button>`).join("")}</div></div>
     <div class="ghi"><div><h3>${esc(mo.m)} 월별 평가 <small>${esc(d.label)} 예시 · <span lang="en">${esc(d.cls)}</span></small></h3><div class="gper">${esc(mo.period)}</div></div>
 </div>` +
-    gradeScores(d, mo) + gradeExtra(d, mo, "wd") + gradeSkills(d, mo, items) +
+    gradeScores(d, mo) + gradeExtra(d, mo, "wd") +
     `<p class="sec" style="margin-top:4px">담임 선생님 코멘트 <small lang="en" style="font-family:var(--en);font-weight:400;color:var(--muted)">Teacher's Comment</small></p>
     <div class="ghi" style="gap:8px">${tc(0)}${tc(1)}${tc(2)}</div>
     <details class="gall"><summary><div><h3>과목별 평가</h3><div class="gper">${new Set(items.map(i => i.subj)).size}개 과목 · 평가 항목 ${n}개</div></div><span class="gfm"></span></summary><div class="gfb">` +
