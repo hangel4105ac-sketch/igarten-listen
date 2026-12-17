@@ -761,7 +761,7 @@ function render() {
     const ps = periodsHtml(x.periods);
     return `<section class="wday${x.iso === t ? " today" : ""}"><h4>${x.mo}/${x.dd} (${x.dow})${x.iso === t ? "<em>오늘</em>" : ""}${x.dress ? `<span class="tag">복장 · ${esc(x.dress)}</span>` : ""}</h4><div class="wsec"><b>수업 후 과제</b>${hw}${go}</div><div class="periods">${ps}</div></section>`;
   }).join("");
-  $("when").textContent = (d.iso === t ? "오늘 · " : "") + d.mo + "월 " + d.dd + "일 (" + d.dow + ")";
+  $("when").innerHTML = esc((d.iso === t ? "오늘 · " : "") + d.mo + "월 " + d.dd + "일 (" + d.dow + ")") + (d.dress ? ` <span class="tag" style="margin-left:6px">복장 · ${esc(d.dress)}</span>` : "");
   let h = `<div class="card-top"><h3>${d.mo}/${d.dd} (${d.dow}) 수업 후 과제</h3></div>`;
   if (d.hw.items.length) h += `<ol class="hw">${d.hw.items.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
   else if (d.hw.plain) h += `<p class="plain">${esc(d.hw.plain)}</p>`;
