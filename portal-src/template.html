@@ -1413,10 +1413,8 @@ function gradeScores(d, mo) {
   const bar = (v, max) => `<div class="sbar"><i style="width:${v == null ? 0 : Math.round(v / max * 100)}%"></i></div>`;
   const x = G_EXTRA[gAge] || {}, w = x.lq ? x.lq[gMon] : null;
   const cols = (w ? [["Vocabulary Quiz", "단어의 뜻", w[0], x.lqMax], ["Spell Check", "단어의 철자", w[1], x.lqMax]] : []).concat([["Lesson Quiz", "레슨 내용", tot, d.quizMax]]);
-  const cell = (v, max) => `<div class="ckc">${v == null ? `<small>미응시</small>` : `<b>${v}<i>/${max}</i></b>`}${bar(v, max)}</div>`;
-  let h = `<div class="gscore"><div class="gs-top"><div><h3 lang="en">CK ESL</h3><div class="gper">레슨마다 보는 퀴즈 ${cols.length}가지</div></div></div>
-    <div class="ckt" style="grid-template-columns:minmax(0,1.05fr) repeat(${cols.length},minmax(0,1fr))"><span></span>${cols.map(c => `<div class="ckh"><b lang="en">${c[0]}</b><small>${c[1]}<br>${c[3]}문항</small></div>`).join("")}
-    ${tot.map((_, i) => `<span class="ckl" lang="en">${esc(mo.ql ? mo.ql[i] : "Lesson " + (i + 1))}</span>` + cols.map(c => cell(c[2][i], c[3])).join("")).join("")}</div>`;
+  const sec = c => `<div class="srows"><div class="srow-h"><span lang="en">${c[0]}</span><small>${c[1]} · ${c[3]}문항</small></div>${c[2].map((v, i) => `<div class="srow"><span lang="en">${esc(mo.ql ? mo.ql[i] : "Lesson " + (i + 1))}</span>${bar(v, c[3])}<b>${v == null ? "미응시" : v + "/" + c[3]}</b></div>`).join("")}</div>`;
+  let h = `<div class="gscore"><div class="gs-top"><div><h3 lang="en">CK ESL</h3><div class="gper">레슨마다 보는 퀴즈 ${cols.length}가지</div></div></div>${cols.map(sec).join("")}`;
   if (d.quizCats && mo.quizC) { const done = mo.quizC.filter(Boolean);
     h += `<div class="srows"><div class="srow-h"><span><span lang="en">Lesson Quiz</span> 영역별</span><small>응시한 ${done.length}회 합계</small></div>${d.quizCats.map((c, i) => { const got = gsum(done.map(l => l[i])), max = c[1] * done.length; return `<div class="srow"><span lang="en">${esc(c[0])}</span>${bar(got, max)}<b>${got}/${max}</b></div>`; }).join("")}</div>`; }
   h += `</div>`;
