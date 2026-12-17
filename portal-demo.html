@@ -1468,7 +1468,7 @@ function renderGrade() {
     <details class="gall"><summary><div><h3>과목별 평가</h3><div class="gper">${new Set(items.map(i => i.subj)).size}개 과목 · 평가 항목 ${n}개</div></div><span class="gfm"></span></summary><div class="gfb">` +
     [...new Set(items.map(i => i.subj))].sort((x, y) => G_SUBJ.indexOf(x) - G_SUBJ.indexOf(y)).map(u => { const it = items.filter(i => i.subj === u);
       return `<details class="gsec" open><summary><h4 lang="en">${esc(u)}</h4><span>${it.length}개 항목</span></summary><div class="gsub">${it.map(row).join("")}</div></details>`; }).join("") +
-    (G_MISS[gAge] ? `<div class="gmiss"><b>이번 달 평가표에 없는 과목</b><span lang="en">${G_MISS[gAge].map(x => `<i>${esc(x)}</i>`).join(" · ")}</span><p>수업은 진행하고 있으며, 이 과목들의 평가를 어떻게 안내드릴지는 정하는 중입니다. (예시 문구 · 확정 필요)</p></div>` : "") + `</div></details>` + gradeExtra(d, mo, "late");
+    `</div></details>` + gradeExtra(d, mo, "late");
   
 }
 document.addEventListener("click", e => { const g = e.target.closest(".gmore"); if (g) { const o = g.parentNode.classList.toggle("open"); g.textContent = o ? "접기" : "전체 보기"; g.setAttribute("aria-expanded", o); } });
