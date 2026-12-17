@@ -1353,7 +1353,7 @@ function gradeExtra(d, mo, part) { const late = part === "late";
       ${sk ? `<div class="srows"><div class="srow-h"><span>다음에 배우기 좋은 기술 <small lang="en">Suggested Skills</small></span></div>${sk.map(g => `<div class="srsk"><h4 lang="en">${esc(g[0])}</h4><ul lang="en">${g[2].map(s => `<li><em>${esc(g[1])}</em>${esc(s)}</li>`).join("")}</ul></div>`).join("")}<div class="gnote">이번 점수로 볼 때 조금 어렵지만 지금 배우기 알맞은 기술입니다. 앞의 표시는 그 기술을 배우는 미국 학년입니다(PK 유치 전, K 유치, 숫자는 학년).</div></div>` : ""}
       <div class="srows"><div class="srow-h"><span>환산 점수 변화</span><small>${up > 0 ? `지난번보다 ${up}점 올랐습니다` : ""}</small></div>${line}</div></div></details>`; }
   if (x.ach && late) h += `<div class="gscore"><div class="gs-top"><div><h3 lang="en">Achievement Test</h3><div class="gper">학기말 성취도 평가</div></div></div><div class="gnote">학기말에 진행합니다. 결과가 나오면 이곳에 표시됩니다.</div></div>`;
-  return h && late ? `<p class="sec" style="margin-top:4px">${x.sr ? "격월 · 학기말 평가" : "학기말 평가"}</p>` + h : h;
+  return h;
 }
 /* 반 평균과의 비교는 넣지 않는다(2026-12-11 원장 결정: 유아 대상 정책을 고려해 아이끼리 견주는 표시를 두지 않음). */
 /* 커리큘럼 표에는 있지만 평가표에 항목이 없는 과목(반별, 2학기 기준). 안내 문구는 원에서 확정한다. */
