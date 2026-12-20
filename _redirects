@@ -1,0 +1,10 @@
+# 학부모 포털 주소 (Cloudflare Worker igarten-portal 에서만 쓰임. GitHub Pages는 이 파일을 쓰지 않음)
+# 맨 앞 주소(/)는 작업 중인 포털, /demo 는 시연판, /listen 은 Wonders 듣기 페이지
+/ /portal 200
+/demo /portal-demo 200
+/listen / 200
+# 예전 주소는 새 주소로 넘김
+/portal / 301
+/portal.html / 301
+/portal-demo /demo 301
+/portal-demo.html /demo 301

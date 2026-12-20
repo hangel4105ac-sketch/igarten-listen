@@ -2,7 +2,7 @@
  "name": "아이가르텐 학부모 포털",
  "short_name": "아이가르텐",
  "lang": "ko",
- "start_url": "portal.html",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#03328D",
